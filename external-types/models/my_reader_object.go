@@ -7,6 +7,7 @@ import (
 
 	"github.com/go-openapi/strfmt"
 	"github.com/go-openapi/swag/jsonutils"
+
 	"github.com/go-swagger/examples/external-types/fred"
 	alternate "github.com/go-swagger/examples/external-types/fred"
 )

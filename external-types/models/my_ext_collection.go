@@ -10,6 +10,7 @@ import (
 	"github.com/go-openapi/errors"
 	"github.com/go-openapi/strfmt"
 	"github.com/go-openapi/swag/typeutils"
+
 	go_ext "github.com/go-swagger/examples/external-types/go-ext"
 )
 

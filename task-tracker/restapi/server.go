@@ -18,12 +18,13 @@ import (
 	"syscall"
 	"time"
 
-	flags "github.com/jessevdk/go-flags"
-	"golang.org/x/net/netutil"
-
 	"github.com/go-openapi/runtime/flagext"
 	"github.com/go-openapi/swag/netutils"
+
 	"github.com/go-swagger/examples/task-tracker/restapi/operations"
+
+	flags "github.com/jessevdk/go-flags"
+	"golang.org/x/net/netutil"
 )
 
 const (

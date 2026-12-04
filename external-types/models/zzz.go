@@ -12,6 +12,7 @@ import (
 	"github.com/go-openapi/swag/jsonutils"
 	"github.com/go-openapi/swag/typeutils"
 	"github.com/go-openapi/validate"
+
 	"github.com/go-swagger/examples/external-types/fred"
 	custom "github.com/go-swagger/examples/external-types/fred"
 )

@@ -14,6 +14,7 @@ import (
 	"github.com/go-openapi/strfmt"
 	"github.com/go-openapi/swag/jsonutils"
 	"github.com/go-openapi/validate"
+
 	"github.com/go-swagger/examples/task-tracker/models"
 )
 

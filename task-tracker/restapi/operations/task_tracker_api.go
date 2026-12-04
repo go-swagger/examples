@@ -15,6 +15,7 @@ import (
 	"github.com/go-openapi/spec"
 	"github.com/go-openapi/strfmt"
 	"github.com/go-openapi/swag/cmdutils"
+
 	"github.com/go-swagger/examples/task-tracker/restapi/operations/tasks"
 )
 
