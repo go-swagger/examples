@@ -5,9 +5,9 @@ package cli
 import (
 	"fmt"
 
-	"github.com/spf13/cobra"
-
 	"github.com/go-swagger/examples/cli/models"
+
+	"github.com/spf13/cobra"
 )
 
 // Schema cli for GithubReactions

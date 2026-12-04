@@ -9,6 +9,7 @@ import (
 	"os"
 
 	"github.com/go-openapi/loads"
+
 	"github.com/go-swagger/examples/flags/flag/restapi"
 	"github.com/go-swagger/examples/flags/flag/restapi/operations"
 )

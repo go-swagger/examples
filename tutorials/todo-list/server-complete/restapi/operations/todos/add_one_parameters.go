@@ -9,6 +9,7 @@ import (
 	"github.com/go-openapi/runtime"
 	"github.com/go-openapi/runtime/middleware"
 	"github.com/go-openapi/validate"
+
 	"github.com/go-swagger/examples/tutorials/todo-list/server-complete/models"
 )
 

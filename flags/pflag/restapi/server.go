@@ -19,12 +19,13 @@ import (
 	"syscall"
 	"time"
 
-	flag "github.com/spf13/pflag"
-	"golang.org/x/net/netutil"
-
 	"github.com/go-openapi/runtime/flagext"
 	"github.com/go-openapi/swag/netutils"
+
 	"github.com/go-swagger/examples/flags/pflag/restapi/operations"
+
+	flag "github.com/spf13/pflag"
+	"golang.org/x/net/netutil"
 )
 
 const (

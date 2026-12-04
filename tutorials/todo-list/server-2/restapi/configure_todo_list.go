@@ -9,6 +9,7 @@ import (
 	"github.com/go-openapi/errors"
 	"github.com/go-openapi/runtime"
 	"github.com/go-openapi/runtime/middleware"
+
 	"github.com/go-swagger/examples/tutorials/todo-list/server-2/restapi/operations"
 	"github.com/go-swagger/examples/tutorials/todo-list/server-2/restapi/operations/todos"
 )

@@ -10,6 +10,7 @@ import (
 	"github.com/go-openapi/errors"
 	"github.com/go-openapi/strfmt"
 	"github.com/go-openapi/validate"
+
 	alternate "github.com/go-swagger/examples/external-types/fred"
 )
 

@@ -7,11 +7,12 @@ import (
 	"log"
 	"os"
 
-	flag "github.com/spf13/pflag"
-
 	"github.com/go-openapi/loads"
+
 	"github.com/go-swagger/examples/flags/pflag/restapi"
 	"github.com/go-swagger/examples/flags/pflag/restapi/operations"
+
+	flag "github.com/spf13/pflag"
 )
 
 func main() {

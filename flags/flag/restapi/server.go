@@ -7,6 +7,7 @@ import (
 	"crypto/tls"
 	"crypto/x509"
 	"errors"
+	"flag"
 	"fmt"
 	"log"
 	"net"
@@ -14,19 +15,18 @@ import (
 	"os"
 	"os/signal"
 	"strconv"
+	"strings"
 	"sync"
 	"sync/atomic"
 	"syscall"
 	"time"
 
-	"flag"
-	"strings"
-
-	"golang.org/x/net/netutil"
-
 	"github.com/go-openapi/runtime/flagext"
 	"github.com/go-openapi/swag/netutils"
+
 	"github.com/go-swagger/examples/flags/flag/restapi/operations"
+
+	"golang.org/x/net/netutil"
 )
 
 const (
