@@ -78,5 +78,6 @@ composed-auth/keys/*.pem
 composed-auth/keys/*.prv
 composed-auth/tokens/*.jwt
 
+go.work
 go.work.sum
 .worktrees
