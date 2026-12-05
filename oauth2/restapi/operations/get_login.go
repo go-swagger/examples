@@ -54,7 +54,7 @@ func (o *GetLogin) ServeHTTP(rw http.ResponseWriter, r *http.Request) {
 
 }
 
-// GetLoginOKBody get login o k body
+// GetLoginOKBody get login OK body
 //
 // swagger:model GetLoginOKBody
 type GetLoginOKBody struct {
@@ -63,12 +63,12 @@ type GetLoginOKBody struct {
 	AccessToken string `json:"access_token,omitempty"`
 }
 
-// Validate validates this get login o k body
+// Validate validates this get login OK body
 func (o *GetLoginOKBody) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
-// ContextValidate validates this get login o k body based on context it is used
+// ContextValidate validates this get login OK body based on context it is used
 func (o *GetLoginOKBody) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }

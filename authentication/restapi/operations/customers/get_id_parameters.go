@@ -21,7 +21,7 @@ func NewGetIDParams() GetIDParams {
 	return GetIDParams{}
 }
 
-// GetIDParams contains all the bound params for the get Id operation
+// GetIDParams contains all the bound params for the get ID operation
 // typically these are obtained from a http.Request
 //
 // swagger:parameters getId

@@ -28,13 +28,13 @@ func NewGetUserByNameOK() *GetUserByNameOK {
 	return &GetUserByNameOK{}
 }
 
-// WithPayload adds the payload to the get user by name o k response
+// WithPayload adds the payload to the get user by name OK response
 func (o *GetUserByNameOK) WithPayload(payload *models.User) *GetUserByNameOK {
 	o.Payload = payload
 	return o
 }
 
-// SetPayload sets the payload to the get user by name o k response
+// SetPayload sets the payload to the get user by name OK response
 func (o *GetUserByNameOK) SetPayload(payload *models.User) {
 	o.Payload = payload
 }

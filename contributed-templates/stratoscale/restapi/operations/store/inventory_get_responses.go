@@ -26,13 +26,13 @@ func NewInventoryGetOK() *InventoryGetOK {
 	return &InventoryGetOK{}
 }
 
-// WithPayload adds the payload to the inventory get o k response
+// WithPayload adds the payload to the inventory get OK response
 func (o *InventoryGetOK) WithPayload(payload map[string]int32) *InventoryGetOK {
 	o.Payload = payload
 	return o
 }
 
-// SetPayload sets the payload to the inventory get o k response
+// SetPayload sets the payload to the inventory get OK response
 func (o *InventoryGetOK) SetPayload(payload map[string]int32) {
 	o.Payload = payload
 }

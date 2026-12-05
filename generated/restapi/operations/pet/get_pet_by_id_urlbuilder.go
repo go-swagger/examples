@@ -11,7 +11,7 @@ import (
 	"github.com/go-openapi/swag/conv"
 )
 
-// GetPetByIDURL generates an URL for the get pet by Id operation
+// GetPetByIDURL generates an URL for the get pet by ID operation
 type GetPetByIDURL struct {
 	PetID int64
 
@@ -45,7 +45,7 @@ func (o *GetPetByIDURL) Build() (*url.URL, error) {
 	if petID != "" {
 		_path = strings.ReplaceAll(_path, "{petId}", petID)
 	} else {
-		return nil, errors.New("petId is required on GetPetByIDURL")
+		return nil, errors.New("petID is required on GetPetByIDURL")
 	}
 
 	_basePath := o._basePath

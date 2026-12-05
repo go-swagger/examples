@@ -28,13 +28,13 @@ func NewFindPetsByStatusOK() *FindPetsByStatusOK {
 	return &FindPetsByStatusOK{}
 }
 
-// WithPayload adds the payload to the find pets by status o k response
+// WithPayload adds the payload to the find pets by status OK response
 func (o *FindPetsByStatusOK) WithPayload(payload []*models.Pet) *FindPetsByStatusOK {
 	o.Payload = payload
 	return o
 }
 
-// SetPayload sets the payload to the find pets by status o k response
+// SetPayload sets the payload to the find pets by status OK response
 func (o *FindPetsByStatusOK) SetPayload(payload []*models.Pet) {
 	o.Payload = payload
 }

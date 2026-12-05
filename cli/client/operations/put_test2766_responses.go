@@ -45,32 +45,32 @@ type PutTest2766OK struct {
 	Payload *models.GithubReactions
 }
 
-// IsSuccess returns true when this put test2766 o k response has a 2xx status code
+// IsSuccess returns true when this put test2766 OK response has a 2xx status code
 func (o *PutTest2766OK) IsSuccess() bool {
 	return true
 }
 
-// IsRedirect returns true when this put test2766 o k response has a 3xx status code
+// IsRedirect returns true when this put test2766 OK response has a 3xx status code
 func (o *PutTest2766OK) IsRedirect() bool {
 	return false
 }
 
-// IsClientError returns true when this put test2766 o k response has a 4xx status code
+// IsClientError returns true when this put test2766 OK response has a 4xx status code
 func (o *PutTest2766OK) IsClientError() bool {
 	return false
 }
 
-// IsServerError returns true when this put test2766 o k response has a 5xx status code
+// IsServerError returns true when this put test2766 OK response has a 5xx status code
 func (o *PutTest2766OK) IsServerError() bool {
 	return false
 }
 
-// IsCode returns true when this put test2766 o k response a status code equal to that given
+// IsCode returns true when this put test2766 OK response a status code equal to that given
 func (o *PutTest2766OK) IsCode(code int) bool {
 	return code == 200
 }
 
-// Code gets the status code for the put test2766 o k response
+// Code gets the status code for the put test2766 OK response
 func (o *PutTest2766OK) Code() int {
 	return 200
 }

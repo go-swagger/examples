@@ -165,7 +165,7 @@ func (o *PetUploadImageParams) WithPetID(petID int64) *PetUploadImageParams {
 	return o
 }
 
-// SetPetID adds the petId to the pet upload image params.
+// SetPetID adds the petID to the pet upload image params.
 func (o *PetUploadImageParams) SetPetID(petID int64) {
 	o.PetID = petID
 }

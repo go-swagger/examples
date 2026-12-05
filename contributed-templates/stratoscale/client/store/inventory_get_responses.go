@@ -43,32 +43,32 @@ type InventoryGetOK struct {
 	Payload map[string]int32
 }
 
-// IsSuccess returns true when this inventory get o k response has a 2xx status code
+// IsSuccess returns true when this inventory get OK response has a 2xx status code
 func (o *InventoryGetOK) IsSuccess() bool {
 	return true
 }
 
-// IsRedirect returns true when this inventory get o k response has a 3xx status code
+// IsRedirect returns true when this inventory get OK response has a 3xx status code
 func (o *InventoryGetOK) IsRedirect() bool {
 	return false
 }
 
-// IsClientError returns true when this inventory get o k response has a 4xx status code
+// IsClientError returns true when this inventory get OK response has a 4xx status code
 func (o *InventoryGetOK) IsClientError() bool {
 	return false
 }
 
-// IsServerError returns true when this inventory get o k response has a 5xx status code
+// IsServerError returns true when this inventory get OK response has a 5xx status code
 func (o *InventoryGetOK) IsServerError() bool {
 	return false
 }
 
-// IsCode returns true when this inventory get o k response a status code equal to that given
+// IsCode returns true when this inventory get OK response a status code equal to that given
 func (o *InventoryGetOK) IsCode(code int) bool {
 	return code == 200
 }
 
-// Code gets the status code for the inventory get o k response
+// Code gets the status code for the inventory get OK response
 func (o *InventoryGetOK) Code() int {
 	return 200
 }

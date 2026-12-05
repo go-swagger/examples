@@ -174,7 +174,7 @@ func (o *ListTasksParams) WithSinceID(sinceID *int64) *ListTasksParams {
 	return o
 }
 
-// SetSinceID adds the sinceId to the list tasks params.
+// SetSinceID adds the sinceID to the list tasks params.
 func (o *ListTasksParams) SetSinceID(sinceID *int64) {
 	o.SinceID = sinceID
 }

@@ -28,13 +28,13 @@ func NewGetLoginOK() *GetLoginOK {
 	return &GetLoginOK{}
 }
 
-// WithPayload adds the payload to the get login o k response
+// WithPayload adds the payload to the get login OK response
 func (o *GetLoginOK) WithPayload(payload *GetLoginOKBody) *GetLoginOK {
 	o.Payload = payload
 	return o
 }
 
-// SetPayload sets the payload to the get login o k response
+// SetPayload sets the payload to the get login OK response
 func (o *GetLoginOK) SetPayload(payload *GetLoginOKBody) {
 	o.Payload = payload
 }

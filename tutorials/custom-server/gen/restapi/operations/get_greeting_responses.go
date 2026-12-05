@@ -27,13 +27,13 @@ func NewGetGreetingOK() *GetGreetingOK {
 	return &GetGreetingOK{}
 }
 
-// WithPayload adds the payload to the get greeting o k response
+// WithPayload adds the payload to the get greeting OK response
 func (o *GetGreetingOK) WithPayload(payload string) *GetGreetingOK {
 	o.Payload = payload
 	return o
 }
 
-// SetPayload sets the payload to the get greeting o k response
+// SetPayload sets the payload to the get greeting OK response
 func (o *GetGreetingOK) SetPayload(payload string) {
 	o.Payload = payload
 }

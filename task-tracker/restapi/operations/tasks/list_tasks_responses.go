@@ -32,24 +32,24 @@ func NewListTasksOK() *ListTasksOK {
 	return &ListTasksOK{}
 }
 
-// WithXLastTaskID adds the xLastTaskId to the list tasks o k response
+// WithXLastTaskID adds the xLastTaskID to the list tasks OK response
 func (o *ListTasksOK) WithXLastTaskID(xLastTaskID int64) *ListTasksOK {
 	o.XLastTaskID = xLastTaskID
 	return o
 }
 
-// SetXLastTaskID sets the xLastTaskId to the list tasks o k response
+// SetXLastTaskID sets the xLastTaskID to the list tasks OK response
 func (o *ListTasksOK) SetXLastTaskID(xLastTaskID int64) {
 	o.XLastTaskID = xLastTaskID
 }
 
-// WithPayload adds the payload to the list tasks o k response
+// WithPayload adds the payload to the list tasks OK response
 func (o *ListTasksOK) WithPayload(payload []*models.TaskCard) *ListTasksOK {
 	o.Payload = payload
 	return o
 }
 
-// SetPayload sets the payload to the list tasks o k response
+// SetPayload sets the payload to the list tasks OK response
 func (o *ListTasksOK) SetPayload(payload []*models.TaskCard) {
 	o.Payload = payload
 }

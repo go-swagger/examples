@@ -28,13 +28,13 @@ func NewGetItemsOK() *GetItemsOK {
 	return &GetItemsOK{}
 }
 
-// WithPayload adds the payload to the get items o k response
+// WithPayload adds the payload to the get items OK response
 func (o *GetItemsOK) WithPayload(payload []models.Item) *GetItemsOK {
 	o.Payload = payload
 	return o
 }
 
-// SetPayload sets the payload to the get items o k response
+// SetPayload sets the payload to the get items OK response
 func (o *GetItemsOK) SetPayload(payload []models.Item) {
 	o.Payload = payload
 }

@@ -14,7 +14,7 @@ import (
 // swagger:model Tag
 type Tag struct {
 
-	// id
+	// ID
 	ID int64 `json:"id,omitempty"`
 
 	// name

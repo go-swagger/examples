@@ -65,8 +65,8 @@ PutTest2766Params contains all the parameters to send to the API endpoint
 */
 type PutTest2766Params struct {
 
-	// Minus1.
-	Minus1 *int64
+	// MinusOne.
+	MinusOne *int64
 
 	// Body.
 	Body *models.GithubReactions
@@ -128,15 +128,15 @@ func (o *PutTest2766Params) SetHTTPClient(client *http.Client) {
 	o.HTTPClient = client
 }
 
-// WithMinus1 adds the minus1 to the put test2766 params.
-func (o *PutTest2766Params) WithMinus1(minus1 *int64) *PutTest2766Params {
-	o.SetMinus1(minus1)
+// WithMinusOne adds the minusOne to the put test2766 params.
+func (o *PutTest2766Params) WithMinusOne(minusOne *int64) *PutTest2766Params {
+	o.SetMinusOne(minusOne)
 	return o
 }
 
-// SetMinus1 adds the 1 to the put test2766 params.
-func (o *PutTest2766Params) SetMinus1(minus1 *int64) {
-	o.Minus1 = minus1
+// SetMinusOne adds the minusOne to the put test2766 params.
+func (o *PutTest2766Params) SetMinusOne(minusOne *int64) {
+	o.MinusOne = minusOne
 }
 
 // WithBody adds the body to the put test2766 params.
@@ -157,18 +157,18 @@ func (o *PutTest2766Params) WriteToRequest(r runtime.ClientRequest, reg strfmt.R
 	}
 	var res []error
 
-	if o.Minus1 != nil {
+	if o.MinusOne != nil {
 
 		// query param -1
-		var qrMinus1 int64
+		var qrMinusOne int64
 
-		if o.Minus1 != nil {
-			qrMinus1 = *o.Minus1
+		if o.MinusOne != nil {
+			qrMinusOne = *o.MinusOne
 		}
-		qMinus1 := conv.FormatInteger(qrMinus1)
-		if qMinus1 != "" {
+		qMinusOne := conv.FormatInteger(qrMinusOne)
+		if qMinusOne != "" {
 
-			if err := r.SetQueryParam("-1", qMinus1); err != nil {
+			if err := r.SetQueryParam("-1", qMinusOne); err != nil {
 				return err
 			}
 		}

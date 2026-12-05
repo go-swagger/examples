@@ -51,32 +51,32 @@ type OrderCreateOK struct {
 	Payload *models.Order
 }
 
-// IsSuccess returns true when this order create o k response has a 2xx status code
+// IsSuccess returns true when this order create OK response has a 2xx status code
 func (o *OrderCreateOK) IsSuccess() bool {
 	return true
 }
 
-// IsRedirect returns true when this order create o k response has a 3xx status code
+// IsRedirect returns true when this order create OK response has a 3xx status code
 func (o *OrderCreateOK) IsRedirect() bool {
 	return false
 }
 
-// IsClientError returns true when this order create o k response has a 4xx status code
+// IsClientError returns true when this order create OK response has a 4xx status code
 func (o *OrderCreateOK) IsClientError() bool {
 	return false
 }
 
-// IsServerError returns true when this order create o k response has a 5xx status code
+// IsServerError returns true when this order create OK response has a 5xx status code
 func (o *OrderCreateOK) IsServerError() bool {
 	return false
 }
 
-// IsCode returns true when this order create o k response a status code equal to that given
+// IsCode returns true when this order create OK response a status code equal to that given
 func (o *OrderCreateOK) IsCode(code int) bool {
 	return code == 200
 }
 
-// Code gets the status code for the order create o k response
+// Code gets the status code for the order create OK response
 func (o *OrderCreateOK) Code() int {
 	return 200
 }

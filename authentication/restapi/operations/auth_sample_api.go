@@ -109,7 +109,7 @@ type AuthSampleAPI struct {
 
 	// CustomersCreateHandler sets the operation handler for the create operation
 	CustomersCreateHandler customers.CreateHandler
-	// CustomersGetIDHandler sets the operation handler for the get Id operation
+	// CustomersGetIDHandler sets the operation handler for the get ID operation
 	CustomersGetIDHandler customers.GetIDHandler
 
 	// ServeError is called when an error is received, there is a default handler

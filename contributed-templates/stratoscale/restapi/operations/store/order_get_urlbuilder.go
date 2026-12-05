@@ -45,7 +45,7 @@ func (o *OrderGetURL) Build() (*url.URL, error) {
 	if orderID != "" {
 		_path = strings.ReplaceAll(_path, "{orderId}", orderID)
 	} else {
-		return nil, errors.New("orderId is required on OrderGetURL")
+		return nil, errors.New("orderID is required on OrderGetURL")
 	}
 
 	_basePath := o._basePath

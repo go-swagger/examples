@@ -57,32 +57,32 @@ type PetGetOK struct {
 	Payload *models.Pet
 }
 
-// IsSuccess returns true when this pet get o k response has a 2xx status code
+// IsSuccess returns true when this pet get OK response has a 2xx status code
 func (o *PetGetOK) IsSuccess() bool {
 	return true
 }
 
-// IsRedirect returns true when this pet get o k response has a 3xx status code
+// IsRedirect returns true when this pet get OK response has a 3xx status code
 func (o *PetGetOK) IsRedirect() bool {
 	return false
 }
 
-// IsClientError returns true when this pet get o k response has a 4xx status code
+// IsClientError returns true when this pet get OK response has a 4xx status code
 func (o *PetGetOK) IsClientError() bool {
 	return false
 }
 
-// IsServerError returns true when this pet get o k response has a 5xx status code
+// IsServerError returns true when this pet get OK response has a 5xx status code
 func (o *PetGetOK) IsServerError() bool {
 	return false
 }
 
-// IsCode returns true when this pet get o k response a status code equal to that given
+// IsCode returns true when this pet get OK response a status code equal to that given
 func (o *PetGetOK) IsCode(code int) bool {
 	return code == 200
 }
 
-// Code gets the status code for the pet get o k response
+// Code gets the status code for the pet get OK response
 func (o *PetGetOK) Code() int {
 	return 200
 }

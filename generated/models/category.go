@@ -14,7 +14,7 @@ import (
 // swagger:model Category
 type Category struct {
 
-	// id
+	// ID
 	ID int64 `json:"id,omitempty"`
 
 	// name

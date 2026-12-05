@@ -15,7 +15,7 @@ const GetPetByIDOKCode int = 200
 
 // GetPetByIDOK successful operation
 //
-// swagger:response getPetByIdOK
+// swagger:response getPetByIDOK
 type GetPetByIDOK struct {
 
 	// In: Body
@@ -28,13 +28,13 @@ func NewGetPetByIDOK() *GetPetByIDOK {
 	return &GetPetByIDOK{}
 }
 
-// WithPayload adds the payload to the get pet by Id o k response
+// WithPayload adds the payload to the get pet by ID OK response
 func (o *GetPetByIDOK) WithPayload(payload *models.Pet) *GetPetByIDOK {
 	o.Payload = payload
 	return o
 }
 
-// SetPayload sets the payload to the get pet by Id o k response
+// SetPayload sets the payload to the get pet by ID OK response
 func (o *GetPetByIDOK) SetPayload(payload *models.Pet) {
 	o.Payload = payload
 }
@@ -56,7 +56,7 @@ const GetPetByIDBadRequestCode int = 400
 
 // GetPetByIDBadRequest Invalid ID supplied
 //
-// swagger:response getPetByIdBadRequest
+// swagger:response getPetByIDBadRequest
 type GetPetByIDBadRequest struct {
 }
 
@@ -79,7 +79,7 @@ const GetPetByIDNotFoundCode int = 404
 
 // GetPetByIDNotFound Pet not found
 //
-// swagger:response getPetByIdNotFound
+// swagger:response getPetByIDNotFound
 type GetPetByIDNotFound struct {
 }
 

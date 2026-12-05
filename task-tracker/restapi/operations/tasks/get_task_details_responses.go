@@ -28,13 +28,13 @@ func NewGetTaskDetailsOK() *GetTaskDetailsOK {
 	return &GetTaskDetailsOK{}
 }
 
-// WithPayload adds the payload to the get task details o k response
+// WithPayload adds the payload to the get task details OK response
 func (o *GetTaskDetailsOK) WithPayload(payload *models.Task) *GetTaskDetailsOK {
 	o.Payload = payload
 	return o
 }
 
-// SetPayload sets the payload to the get task details o k response
+// SetPayload sets the payload to the get task details OK response
 func (o *GetTaskDetailsOK) SetPayload(payload *models.Task) {
 	o.Payload = payload
 }

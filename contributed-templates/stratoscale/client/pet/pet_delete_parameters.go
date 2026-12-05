@@ -147,7 +147,7 @@ func (o *PetDeleteParams) WithPetID(petID int64) *PetDeleteParams {
 	return o
 }
 
-// SetPetID adds the petId to the pet delete params.
+// SetPetID adds the petID to the pet delete params.
 func (o *PetDeleteParams) SetPetID(petID int64) {
 	o.PetID = petID
 }

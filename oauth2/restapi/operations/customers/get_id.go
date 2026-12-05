@@ -10,7 +10,7 @@ import (
 	"github.com/go-swagger/examples/oauth2/models"
 )
 
-// GetIDHandlerFunc turns a function with the right signature into a get Id handler
+// GetIDHandlerFunc turns a function with the right signature into a get ID handler
 type GetIDHandlerFunc func(GetIDParams, *models.Principal) middleware.Responder
 
 // Handle executing the request and returning a response
@@ -18,17 +18,17 @@ func (fn GetIDHandlerFunc) Handle(params GetIDParams, principal *models.Principa
 	return fn(params, principal)
 }
 
-// GetIDHandler interface for that can handle valid get Id params
+// GetIDHandler interface for that can handle valid get ID params
 type GetIDHandler interface {
 	Handle(GetIDParams, *models.Principal) middleware.Responder
 }
 
-// NewGetID creates a new http.Handler for the get Id operation
+// NewGetID creates a new http.Handler for the get ID operation
 func NewGetID(ctx *middleware.Context, handler GetIDHandler) *GetID {
 	return &GetID{Context: ctx, Handler: handler}
 }
 
-// GetID swagger:route GET /customers customers getId
+// GetID swagger:route GET /customers customers getID
 //
 // Get a customerId given an SSN
 type GetID struct {

@@ -11,7 +11,7 @@ import (
 	"github.com/go-openapi/validate"
 )
 
-// SocialID social id
+// SocialID social ID
 //
 // swagger:model social_id
 type SocialID struct {
@@ -22,7 +22,7 @@ type SocialID struct {
 	Ssn *string `json:"ssn"`
 }
 
-// Validate validates this social id
+// Validate validates this social ID
 func (m *SocialID) Validate(formats strfmt.Registry) error {
 	var res []error
 
@@ -49,7 +49,7 @@ func (m *SocialID) validateSsn(formats strfmt.Registry) error {
 	return nil
 }
 
-// ContextValidate validates this social id based on context it is used
+// ContextValidate validates this social ID based on context it is used
 func (m *SocialID) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }

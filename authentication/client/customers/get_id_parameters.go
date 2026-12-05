@@ -58,7 +58,7 @@ func NewGetIDParamsWithHTTPClient(client *http.Client) *GetIDParams {
 /*
 GetIDParams contains all the parameters to send to the API endpoint
 
-	for the get Id operation.
+	for the get ID operation.
 
 	Typically these are written to a http.Request.
 */
@@ -72,7 +72,7 @@ type GetIDParams struct {
 	inner innerParams
 }
 
-// WithDefaults hydrates default values in the get Id params (not the query body).
+// WithDefaults hydrates default values in the get ID params (not the query body).
 //
 // All values with no default are reset to their zero value.
 func (o *GetIDParams) WithDefaults() *GetIDParams {
@@ -80,25 +80,25 @@ func (o *GetIDParams) WithDefaults() *GetIDParams {
 	return o
 }
 
-// SetDefaults hydrates default values in the get Id params (not the query body).
+// SetDefaults hydrates default values in the get ID params (not the query body).
 //
 // All values with no default are reset to their zero value.
 func (o *GetIDParams) SetDefaults() {
 	// no default values defined for this parameter
 }
 
-// WithTimeout adds the timeout to the get Id params.
+// WithTimeout adds the timeout to the get ID params.
 func (o *GetIDParams) WithTimeout(timeout time.Duration) *GetIDParams {
 	o.SetTimeout(timeout)
 	return o
 }
 
-// SetTimeout adds the timeout to the get Id params.
+// SetTimeout adds the timeout to the get ID params.
 func (o *GetIDParams) SetTimeout(timeout time.Duration) {
 	o.inner.timeout = timeout
 }
 
-// WithContext adds the context to the get Id params.
+// WithContext adds the context to the get ID params.
 //
 // Deprecated: use the operation call with context to pass the context instead of [GetIDParams].
 func (o *GetIDParams) WithContext(ctx context.Context) *GetIDParams {
@@ -106,31 +106,31 @@ func (o *GetIDParams) WithContext(ctx context.Context) *GetIDParams {
 	return o
 }
 
-// SetContext adds the context to the get Id params.
+// SetContext adds the context to the get ID params.
 //
 // Deprecated: use the operation call with context to pass the context instead of [GetIDParams].
 func (o *GetIDParams) SetContext(ctx context.Context) {
 	o.inner.ctx = ctx
 }
 
-// WithHTTPClient adds the HTTPClient to the get Id params.
+// WithHTTPClient adds the HTTPClient to the get ID params.
 func (o *GetIDParams) WithHTTPClient(client *http.Client) *GetIDParams {
 	o.SetHTTPClient(client)
 	return o
 }
 
-// SetHTTPClient adds the HTTPClient to the get Id params.
+// SetHTTPClient adds the HTTPClient to the get ID params.
 func (o *GetIDParams) SetHTTPClient(client *http.Client) {
 	o.HTTPClient = client
 }
 
-// WithInfo adds the info to the get Id params.
+// WithInfo adds the info to the get ID params.
 func (o *GetIDParams) WithInfo(info *models.SocialID) *GetIDParams {
 	o.SetInfo(info)
 	return o
 }
 
-// SetInfo adds the info to the get Id params.
+// SetInfo adds the info to the get ID params.
 func (o *GetIDParams) SetInfo(info *models.SocialID) {
 	o.Info = info
 }

@@ -45,7 +45,7 @@ func (o *PetDeleteURL) Build() (*url.URL, error) {
 	if petID != "" {
 		_path = strings.ReplaceAll(_path, "{petId}", petID)
 	} else {
-		return nil, errors.New("petId is required on PetDeleteURL")
+		return nil, errors.New("petID is required on PetDeleteURL")
 	}
 
 	_basePath := o._basePath

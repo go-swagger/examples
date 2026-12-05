@@ -8,7 +8,7 @@ import (
 	"github.com/go-openapi/runtime/middleware"
 )
 
-// GetOrderByIDHandlerFunc turns a function with the right signature into a get order by Id handler
+// GetOrderByIDHandlerFunc turns a function with the right signature into a get order by ID handler
 type GetOrderByIDHandlerFunc func(GetOrderByIDParams) middleware.Responder
 
 // Handle executing the request and returning a response
@@ -16,17 +16,17 @@ func (fn GetOrderByIDHandlerFunc) Handle(params GetOrderByIDParams) middleware.R
 	return fn(params)
 }
 
-// GetOrderByIDHandler interface for that can handle valid get order by Id params
+// GetOrderByIDHandler interface for that can handle valid get order by ID params
 type GetOrderByIDHandler interface {
 	Handle(GetOrderByIDParams) middleware.Responder
 }
 
-// NewGetOrderByID creates a new http.Handler for the get order by Id operation
+// NewGetOrderByID creates a new http.Handler for the get order by ID operation
 func NewGetOrderByID(ctx *middleware.Context, handler GetOrderByIDHandler) *GetOrderByID {
 	return &GetOrderByID{Context: ctx, Handler: handler}
 }
 
-// GetOrderByID swagger:route GET /stores/order/{orderId} store getOrderById
+// GetOrderByID swagger:route GET /stores/order/{orderId} store getOrderByID
 //
 // # Find purchase order by ID
 //

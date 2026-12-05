@@ -28,13 +28,13 @@ func NewPlaceOrderOK() *PlaceOrderOK {
 	return &PlaceOrderOK{}
 }
 
-// WithPayload adds the payload to the place order o k response
+// WithPayload adds the payload to the place order OK response
 func (o *PlaceOrderOK) WithPayload(payload *models.Order) *PlaceOrderOK {
 	o.Payload = payload
 	return o
 }
 
-// SetPayload sets the payload to the place order o k response
+// SetPayload sets the payload to the place order OK response
 func (o *PlaceOrderOK) SetPayload(payload *models.Order) {
 	o.Payload = payload
 }

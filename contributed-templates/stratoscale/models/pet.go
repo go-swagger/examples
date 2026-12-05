@@ -23,7 +23,7 @@ type Pet struct {
 	// category
 	Category *Category `json:"category,omitempty"`
 
-	// id
+	// ID
 	ID int64 `json:"id,omitempty" gorm:"primary_key" query:"filter,sort"`
 
 	// name
@@ -31,9 +31,9 @@ type Pet struct {
 	// Required: true
 	Name *string `json:"name" query:"filter,sort"`
 
-	// photo urls
+	// photo URLs
 	// Required: true
-	PhotoUrls []string `json:"photoUrls" gorm:"-"`
+	PhotoURLs []string `json:"photoUrls" gorm:"-"`
 
 	// pet status in the store
 	// Enum: ["available","pending","sold"]
@@ -55,7 +55,7 @@ func (m *Pet) Validate(formats strfmt.Registry) error {
 		res = append(res, err)
 	}
 
-	if err := m.validatePhotoUrls(formats); err != nil {
+	if err := m.validatePhotoURLs(formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -105,9 +105,9 @@ func (m *Pet) validateName(formats strfmt.Registry) error {
 	return nil
 }
 
-func (m *Pet) validatePhotoUrls(formats strfmt.Registry) error {
+func (m *Pet) validatePhotoURLs(formats strfmt.Registry) error {
 
-	if err := validate.Required("photoUrls", "body", m.PhotoUrls); err != nil {
+	if err := validate.Required("photoUrls", "body", m.PhotoURLs); err != nil {
 		return err
 	}
 

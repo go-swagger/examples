@@ -43,7 +43,7 @@ func (o *UpdatePetWithFormURL) Build() (*url.URL, error) {
 	if petID != "" {
 		_path = strings.ReplaceAll(_path, "{petId}", petID)
 	} else {
-		return nil, errors.New("petId is required on UpdatePetWithFormURL")
+		return nil, errors.New("petID is required on UpdatePetWithFormURL")
 	}
 
 	_basePath := o._basePath

@@ -189,7 +189,7 @@ type AddCommentToTaskBody struct {
 	// Required: true
 	Content *string `json:"content"`
 
-	// user Id
+	// user ID
 	// Required: true
 	UserID *int64 `json:"userId"`
 }

@@ -133,7 +133,7 @@ func (o *PetGetParams) WithPetID(petID int64) *PetGetParams {
 	return o
 }
 
-// SetPetID adds the petId to the pet get params.
+// SetPetID adds the petID to the pet get params.
 func (o *PetGetParams) SetPetID(petID int64) {
 	o.PetID = petID
 }
