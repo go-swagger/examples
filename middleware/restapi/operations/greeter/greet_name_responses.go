@@ -28,13 +28,13 @@ func NewGreetNameOK() *GreetNameOK {
 	return &GreetNameOK{}
 }
 
-// WithPayload adds the payload to the greet name o k response
+// WithPayload adds the payload to the greet name OK response
 func (o *GreetNameOK) WithPayload(payload *models.Greeting) *GreetNameOK {
 	o.Payload = payload
 	return o
 }
 
-// SetPayload sets the payload to the greet name o k response
+// SetPayload sets the payload to the greet name OK response
 func (o *GreetNameOK) SetPayload(payload *models.Greeting) {
 	o.Payload = payload
 }

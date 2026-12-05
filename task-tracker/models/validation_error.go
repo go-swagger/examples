@@ -23,11 +23,11 @@ type ValidationError struct {
 // UnmarshalJSON unmarshals this object from a JSON structure
 func (m *ValidationError) UnmarshalJSON(raw []byte) error {
 	// AO0
-	var aO0 Error
-	if err := jsonutils.ReadJSON(raw, &aO0); err != nil {
+	var ao0 Error
+	if err := jsonutils.ReadJSON(raw, &ao0); err != nil {
 		return err
 	}
-	m.Error = aO0
+	m.Error = ao0
 
 	// AO1
 	var dataAO1 struct {
@@ -46,11 +46,11 @@ func (m *ValidationError) UnmarshalJSON(raw []byte) error {
 func (m ValidationError) MarshalJSON() ([]byte, error) {
 	_parts := make([][]byte, 0, 2)
 
-	aO0, err := jsonutils.WriteJSON(m.Error)
+	ao0, err := jsonutils.WriteJSON(m.Error)
 	if err != nil {
 		return nil, err
 	}
-	_parts = append(_parts, aO0)
+	_parts = append(_parts, ao0)
 	var dataAO1 struct {
 		Field string `json:"field,omitempty"`
 	}

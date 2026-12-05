@@ -15,11 +15,11 @@ import (
 // register flags to command
 func registerModelGithubReactionsFlags(depth int, cmdPrefix string, cmd *cobra.Command) error {
 
-	if err := registerGithubReactionsPropPlus1(depth, cmdPrefix, cmd); err != nil {
+	if err := registerGithubReactionsPropPlusOne(depth, cmdPrefix, cmd); err != nil {
 		return err
 	}
 
-	if err := registerGithubReactionsPropMinus1(depth, cmdPrefix, cmd); err != nil {
+	if err := registerGithubReactionsPropMinusOne(depth, cmdPrefix, cmd); err != nil {
 		return err
 	}
 
@@ -30,44 +30,44 @@ func registerModelGithubReactionsFlags(depth int, cmdPrefix string, cmd *cobra.C
 	return nil
 }
 
-func registerGithubReactionsPropPlus1(depth int, cmdPrefix string, cmd *cobra.Command) error {
+func registerGithubReactionsPropPlusOne(depth int, cmdPrefix string, cmd *cobra.Command) error {
 	if depth > maxDepth {
 		return nil
 	}
 
-	flagPlus1Description := ``
+	flagPlusOneDescription := ``
 
-	var flagPlus1Name string
+	var flagPlusOneName string
 	if cmdPrefix == "" {
-		flagPlus1Name = "+1"
+		flagPlusOneName = "+1"
 	} else {
-		flagPlus1Name = fmt.Sprintf("%v.%s", cmdPrefix, "+1")
+		flagPlusOneName = fmt.Sprintf("%v.%s", cmdPrefix, "+1")
 	}
 
-	var flagPlus1Default int64
+	var flagPlusOneDefault int64
 
-	_ = cmd.PersistentFlags().Int64(flagPlus1Name, flagPlus1Default, flagPlus1Description)
+	_ = cmd.PersistentFlags().Int64(flagPlusOneName, flagPlusOneDefault, flagPlusOneDescription)
 
 	return nil
 }
 
-func registerGithubReactionsPropMinus1(depth int, cmdPrefix string, cmd *cobra.Command) error {
+func registerGithubReactionsPropMinusOne(depth int, cmdPrefix string, cmd *cobra.Command) error {
 	if depth > maxDepth {
 		return nil
 	}
 
-	flagMinus1Description := ``
+	flagMinusOneDescription := ``
 
-	var flagMinus1Name string
+	var flagMinusOneName string
 	if cmdPrefix == "" {
-		flagMinus1Name = "-1"
+		flagMinusOneName = "-1"
 	} else {
-		flagMinus1Name = fmt.Sprintf("%v.%s", cmdPrefix, "-1")
+		flagMinusOneName = fmt.Sprintf("%v.%s", cmdPrefix, "-1")
 	}
 
-	var flagMinus1Default int64
+	var flagMinusOneDefault int64
 
-	_ = cmd.PersistentFlags().Int64(flagMinus1Name, flagMinus1Default, flagMinus1Description)
+	_ = cmd.PersistentFlags().Int64(flagMinusOneName, flagMinusOneDefault, flagMinusOneDescription)
 
 	return nil
 }
@@ -97,17 +97,17 @@ func registerGithubReactionsPropConfused(depth int, cmdPrefix string, cmd *cobra
 func retrieveModelGithubReactionsFlags(depth int, m *models.GithubReactions, cmdPrefix string, cmd *cobra.Command) (error, bool) {
 	retAdded := false
 
-	err, Plus1Added := retrieveGithubReactionsPropPlus1Flags(depth, m, cmdPrefix, cmd)
+	err, PlusOneAdded := retrieveGithubReactionsPropPlusOneFlags(depth, m, cmdPrefix, cmd)
 	if err != nil {
 		return err, false
 	}
-	retAdded = retAdded || Plus1Added
+	retAdded = retAdded || PlusOneAdded
 
-	err, Minus1Added := retrieveGithubReactionsPropMinus1Flags(depth, m, cmdPrefix, cmd)
+	err, MinusOneAdded := retrieveGithubReactionsPropMinusOneFlags(depth, m, cmdPrefix, cmd)
 	if err != nil {
 		return err, false
 	}
-	retAdded = retAdded || Minus1Added
+	retAdded = retAdded || MinusOneAdded
 
 	err, ConfusedAdded := retrieveGithubReactionsPropConfusedFlags(depth, m, cmdPrefix, cmd)
 	if err != nil {
@@ -118,27 +118,27 @@ func retrieveModelGithubReactionsFlags(depth int, m *models.GithubReactions, cmd
 	return nil, retAdded
 }
 
-func retrieveGithubReactionsPropPlus1Flags(depth int, m *models.GithubReactions, cmdPrefix string, cmd *cobra.Command) (error, bool) {
+func retrieveGithubReactionsPropPlusOneFlags(depth int, m *models.GithubReactions, cmdPrefix string, cmd *cobra.Command) (error, bool) {
 	if depth > maxDepth {
 		return nil, false
 	}
 	retAdded := false
 
-	flagPlus1Name := fmt.Sprintf("%v.%s", cmdPrefix, "+1")
-	if cmd.Flags().Changed(flagPlus1Name) {
+	flagPlusOneName := fmt.Sprintf("%v.%s", cmdPrefix, "+1")
+	if cmd.Flags().Changed(flagPlusOneName) {
 
-		var flagPlus1Name string
+		var flagPlusOneName string
 		if cmdPrefix == "" {
-			flagPlus1Name = "+1"
+			flagPlusOneName = "+1"
 		} else {
-			flagPlus1Name = fmt.Sprintf("%v.%s", cmdPrefix, "+1")
+			flagPlusOneName = fmt.Sprintf("%v.%s", cmdPrefix, "+1")
 		}
 
-		flagPlus1Value, err := cmd.Flags().GetInt64(flagPlus1Name)
+		flagPlusOneValue, err := cmd.Flags().GetInt64(flagPlusOneName)
 		if err != nil {
 			return err, false
 		}
-		m.Plus1 = flagPlus1Value
+		m.PlusOne = flagPlusOneValue
 
 		retAdded = true
 	}
@@ -146,27 +146,27 @@ func retrieveGithubReactionsPropPlus1Flags(depth int, m *models.GithubReactions,
 	return nil, retAdded
 }
 
-func retrieveGithubReactionsPropMinus1Flags(depth int, m *models.GithubReactions, cmdPrefix string, cmd *cobra.Command) (error, bool) {
+func retrieveGithubReactionsPropMinusOneFlags(depth int, m *models.GithubReactions, cmdPrefix string, cmd *cobra.Command) (error, bool) {
 	if depth > maxDepth {
 		return nil, false
 	}
 	retAdded := false
 
-	flagMinus1Name := fmt.Sprintf("%v.%s", cmdPrefix, "-1")
-	if cmd.Flags().Changed(flagMinus1Name) {
+	flagMinusOneName := fmt.Sprintf("%v.%s", cmdPrefix, "-1")
+	if cmd.Flags().Changed(flagMinusOneName) {
 
-		var flagMinus1Name string
+		var flagMinusOneName string
 		if cmdPrefix == "" {
-			flagMinus1Name = "-1"
+			flagMinusOneName = "-1"
 		} else {
-			flagMinus1Name = fmt.Sprintf("%v.%s", cmdPrefix, "-1")
+			flagMinusOneName = fmt.Sprintf("%v.%s", cmdPrefix, "-1")
 		}
 
-		flagMinus1Value, err := cmd.Flags().GetInt64(flagMinus1Name)
+		flagMinusOneValue, err := cmd.Flags().GetInt64(flagMinusOneName)
 		if err != nil {
 			return err, false
 		}
-		m.Minus1 = flagMinus1Value
+		m.MinusOne = flagMinusOneValue
 
 		retAdded = true
 	}

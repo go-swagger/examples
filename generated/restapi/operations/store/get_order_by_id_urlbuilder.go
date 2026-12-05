@@ -9,7 +9,7 @@ import (
 	"strings"
 )
 
-// GetOrderByIDURL generates an URL for the get order by Id operation
+// GetOrderByIDURL generates an URL for the get order by ID operation
 type GetOrderByIDURL struct {
 	OrderID string
 
@@ -43,7 +43,7 @@ func (o *GetOrderByIDURL) Build() (*url.URL, error) {
 	if orderID != "" {
 		_path = strings.ReplaceAll(_path, "{orderId}", orderID)
 	} else {
-		return nil, errors.New("orderId is required on GetOrderByIDURL")
+		return nil, errors.New("orderID is required on GetOrderByIDURL")
 	}
 
 	_basePath := o._basePath

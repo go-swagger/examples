@@ -28,13 +28,13 @@ func NewOrderCreateOK() *OrderCreateOK {
 	return &OrderCreateOK{}
 }
 
-// WithPayload adds the payload to the order create o k response
+// WithPayload adds the payload to the order create OK response
 func (o *OrderCreateOK) WithPayload(payload *models.Order) *OrderCreateOK {
 	o.Payload = payload
 	return o
 }
 
-// SetPayload sets the payload to the order create o k response
+// SetPayload sets the payload to the order create OK response
 func (o *OrderCreateOK) SetPayload(payload *models.Order) {
 	o.Payload = payload
 }

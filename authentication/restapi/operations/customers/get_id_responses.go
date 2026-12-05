@@ -15,7 +15,7 @@ const GetIDOKCode int = 200
 
 // GetIDOK OK
 //
-// swagger:response getIdOK
+// swagger:response getIDOK
 type GetIDOK struct {
 
 	// In: Body
@@ -28,13 +28,13 @@ func NewGetIDOK() *GetIDOK {
 	return &GetIDOK{}
 }
 
-// WithPayload adds the payload to the get Id o k response
+// WithPayload adds the payload to the get ID OK response
 func (o *GetIDOK) WithPayload(payload *models.Customer) *GetIDOK {
 	o.Payload = payload
 	return o
 }
 
-// SetPayload sets the payload to the get Id o k response
+// SetPayload sets the payload to the get ID OK response
 func (o *GetIDOK) SetPayload(payload *models.Customer) {
 	o.Payload = payload
 }
@@ -56,7 +56,7 @@ const GetIDUnauthorizedCode int = 401
 
 // GetIDUnauthorized unauthorized
 //
-// swagger:response getIdUnauthorized
+// swagger:response getIDUnauthorized
 type GetIDUnauthorized struct {
 
 	// In: Body
@@ -69,13 +69,13 @@ func NewGetIDUnauthorized() *GetIDUnauthorized {
 	return &GetIDUnauthorized{}
 }
 
-// WithPayload adds the payload to the get Id unauthorized response
+// WithPayload adds the payload to the get ID unauthorized response
 func (o *GetIDUnauthorized) WithPayload(payload *models.Error) *GetIDUnauthorized {
 	o.Payload = payload
 	return o
 }
 
-// SetPayload sets the payload to the get Id unauthorized response
+// SetPayload sets the payload to the get ID unauthorized response
 func (o *GetIDUnauthorized) SetPayload(payload *models.Error) {
 	o.Payload = payload
 }
@@ -97,7 +97,7 @@ const GetIDNotFoundCode int = 404
 
 // GetIDNotFound resource not found
 //
-// swagger:response getIdNotFound
+// swagger:response getIDNotFound
 type GetIDNotFound struct {
 
 	// In: Body
@@ -110,13 +110,13 @@ func NewGetIDNotFound() *GetIDNotFound {
 	return &GetIDNotFound{}
 }
 
-// WithPayload adds the payload to the get Id not found response
+// WithPayload adds the payload to the get ID not found response
 func (o *GetIDNotFound) WithPayload(payload *models.Error) *GetIDNotFound {
 	o.Payload = payload
 	return o
 }
 
-// SetPayload sets the payload to the get Id not found response
+// SetPayload sets the payload to the get ID not found response
 func (o *GetIDNotFound) SetPayload(payload *models.Error) {
 	o.Payload = payload
 }
@@ -135,7 +135,7 @@ func (o *GetIDNotFound) WriteResponse(rw http.ResponseWriter, producer runtime.P
 
 // GetIDDefault error
 //
-// swagger:response getIdDefault
+// swagger:response getIDDefault
 type GetIDDefault struct {
 	_statusCode int
 
@@ -154,24 +154,24 @@ func NewGetIDDefault(code int) *GetIDDefault {
 	}
 }
 
-// WithStatusCode adds the status to the get Id default response
+// WithStatusCode adds the status to the get ID default response
 func (o *GetIDDefault) WithStatusCode(code int) *GetIDDefault {
 	o._statusCode = code
 	return o
 }
 
-// SetStatusCode sets the status to the get Id default response
+// SetStatusCode sets the status to the get ID default response
 func (o *GetIDDefault) SetStatusCode(code int) {
 	o._statusCode = code
 }
 
-// WithPayload adds the payload to the get Id default response
+// WithPayload adds the payload to the get ID default response
 func (o *GetIDDefault) WithPayload(payload *models.Error) *GetIDDefault {
 	o.Payload = payload
 	return o
 }
 
-// SetPayload sets the payload to the get Id default response
+// SetPayload sets the payload to the get ID default response
 func (o *GetIDDefault) SetPayload(payload *models.Error) {
 	o.Payload = payload
 }

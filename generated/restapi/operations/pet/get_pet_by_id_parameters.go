@@ -19,7 +19,7 @@ func NewGetPetByIDParams() GetPetByIDParams {
 	return GetPetByIDParams{}
 }
 
-// GetPetByIDParams contains all the bound params for the get pet by Id operation
+// GetPetByIDParams contains all the bound params for the get pet by ID operation
 // typically these are obtained from a http.Request
 //
 // swagger:parameters getPetById

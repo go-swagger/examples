@@ -22,7 +22,7 @@ type Pet struct {
 	// category
 	Category *Category `json:"category,omitempty"`
 
-	// id
+	// ID
 	ID int64 `json:"id,omitempty"`
 
 	// name
@@ -30,9 +30,9 @@ type Pet struct {
 	// Required: true
 	Name *string `json:"name"`
 
-	// photo urls
+	// photo URLs
 	// Required: true
-	PhotoUrls []string `json:"photoUrls"`
+	PhotoURLs []string `json:"photoUrls"`
 
 	// pet status in the store
 	Status string `json:"status,omitempty"`
@@ -53,7 +53,7 @@ func (m *Pet) Validate(formats strfmt.Registry) error {
 		res = append(res, err)
 	}
 
-	if err := m.validatePhotoUrls(formats); err != nil {
+	if err := m.validatePhotoURLs(formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -99,9 +99,9 @@ func (m *Pet) validateName(formats strfmt.Registry) error {
 	return nil
 }
 
-func (m *Pet) validatePhotoUrls(formats strfmt.Registry) error {
+func (m *Pet) validatePhotoURLs(formats strfmt.Registry) error {
 
-	if err := validate.Required("photoUrls", "body", m.PhotoUrls); err != nil {
+	if err := validate.Required("photoUrls", "body", m.PhotoURLs); err != nil {
 		return err
 	}
 

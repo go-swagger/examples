@@ -253,9 +253,9 @@ type PetstoreAPI struct {
 	PetFindPetsByStatusHandler pet.FindPetsByStatusHandler
 	// PetFindPetsByTagsHandler sets the operation handler for the find pets by tags operation
 	PetFindPetsByTagsHandler pet.FindPetsByTagsHandler
-	// StoreGetOrderByIDHandler sets the operation handler for the get order by Id operation
+	// StoreGetOrderByIDHandler sets the operation handler for the get order by ID operation
 	StoreGetOrderByIDHandler store.GetOrderByIDHandler
-	// PetGetPetByIDHandler sets the operation handler for the get pet by Id operation
+	// PetGetPetByIDHandler sets the operation handler for the get pet by ID operation
 	PetGetPetByIDHandler pet.GetPetByIDHandler
 	// UserGetUserByNameHandler sets the operation handler for the get user by name operation
 	UserGetUserByNameHandler user.GetUserByNameHandler

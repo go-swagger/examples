@@ -45,7 +45,7 @@ func (o *OrderDeleteURL) Build() (*url.URL, error) {
 	if orderID != "" {
 		_path = strings.ReplaceAll(_path, "{orderId}", orderID)
 	} else {
-		return nil, errors.New("orderId is required on OrderDeleteURL")
+		return nil, errors.New("orderID is required on OrderDeleteURL")
 	}
 
 	_basePath := o._basePath

@@ -28,13 +28,13 @@ func NewGetAccountOK() *GetAccountOK {
 	return &GetAccountOK{}
 }
 
-// WithPayload adds the payload to the get account o k response
+// WithPayload adds the payload to the get account OK response
 func (o *GetAccountOK) WithPayload(payload any) *GetAccountOK {
 	o.Payload = payload
 	return o
 }
 
-// SetPayload sets the payload to the get account o k response
+// SetPayload sets the payload to the get account OK response
 func (o *GetAccountOK) SetPayload(payload any) {
 	o.Payload = payload
 }

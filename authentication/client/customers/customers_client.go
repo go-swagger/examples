@@ -105,10 +105,10 @@ type ClientService interface {
 	// CreateContext create a new customer to track.
 	CreateContext(ctx context.Context, params *CreateParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*CreateCreated, error)
 
-	// GetID get a customer Id given an s s n.
+	// GetID get a customer ID given an ssn.
 	GetID(params *GetIDParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*GetIDOK, error)
 
-	// GetIDContext get a customer Id given an s s n.
+	// GetIDContext get a customer ID given an ssn.
 	GetIDContext(ctx context.Context, params *GetIDParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*GetIDOK, error)
 
 	SetTransport(transport runtime.ContextualTransport)
@@ -176,7 +176,7 @@ func (a *Client) CreateContext(ctx context.Context, params *CreateParams, authIn
 	return nil, runtime.NewAPIError("unexpected success response: content available as default response in error", unexpectedSuccess, unexpectedSuccess.Code())
 }
 
-// GetID gets a customer Id given an s s n.
+// GetID gets a customer ID given an ssn.
 //
 // This method does not support injected context.
 // However, timeout and opentracing contexts are honored whenever enabled.
@@ -193,7 +193,7 @@ func (a *Client) GetID(params *GetIDParams, authInfo runtime.ClientAuthInfoWrite
 	return a.GetIDContext(ctx, params, authInfo, opts...)
 }
 
-// GetIDContext gets a customer Id given an s s n.
+// GetIDContext gets a customer ID given an ssn.
 //
 // Do not use the deprecated [GetIDParams.Context] with this method: it would be ignored.
 func (a *Client) GetIDContext(ctx context.Context, params *GetIDParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*GetIDOK, error) {

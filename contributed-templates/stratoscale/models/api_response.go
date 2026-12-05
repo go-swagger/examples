@@ -24,12 +24,12 @@ type APIResponse struct {
 	Type string `json:"type,omitempty"`
 }
 
-// Validate validates this Api response
+// Validate validates this API response
 func (m *APIResponse) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
-// ContextValidate validates this Api response based on context it is used
+// ContextValidate validates this API response based on context it is used
 func (m *APIResponse) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }

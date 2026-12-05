@@ -20,10 +20,10 @@ type Order struct {
 	// complete
 	Complete bool `json:"complete,omitempty"`
 
-	// id
+	// ID
 	ID int64 `json:"id,omitempty"`
 
-	// pet Id
+	// pet ID
 	PetID int64 `json:"petId,omitempty"`
 
 	// quantity

@@ -54,7 +54,7 @@ func (o *GetAuthCallback) ServeHTTP(rw http.ResponseWriter, r *http.Request) {
 
 }
 
-// GetAuthCallbackOKBody get auth callback o k body
+// GetAuthCallbackOKBody get auth callback OK body
 //
 // swagger:model GetAuthCallbackOKBody
 type GetAuthCallbackOKBody struct {
@@ -63,12 +63,12 @@ type GetAuthCallbackOKBody struct {
 	AccessToken string `json:"access_token,omitempty"`
 }
 
-// Validate validates this get auth callback o k body
+// Validate validates this get auth callback OK body
 func (o *GetAuthCallbackOKBody) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
-// ContextValidate validates this get auth callback o k body based on context it is used
+// ContextValidate validates this get auth callback OK body based on context it is used
 func (o *GetAuthCallbackOKBody) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }

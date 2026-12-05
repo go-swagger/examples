@@ -28,13 +28,13 @@ func NewUpdateTaskOK() *UpdateTaskOK {
 	return &UpdateTaskOK{}
 }
 
-// WithPayload adds the payload to the update task o k response
+// WithPayload adds the payload to the update task OK response
 func (o *UpdateTaskOK) WithPayload(payload *models.Task) *UpdateTaskOK {
 	o.Payload = payload
 	return o
 }
 
-// SetPayload sets the payload to the update task o k response
+// SetPayload sets the payload to the update task OK response
 func (o *UpdateTaskOK) SetPayload(payload *models.Task) {
 	o.Payload = payload
 }

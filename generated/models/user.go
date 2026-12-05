@@ -20,7 +20,7 @@ type User struct {
 	// first name
 	FirstName string `json:"firstName,omitempty"`
 
-	// id
+	// ID
 	ID int64 `json:"id,omitempty"`
 
 	// last name

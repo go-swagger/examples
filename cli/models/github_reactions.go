@@ -14,11 +14,11 @@ import (
 // swagger:model github.Reactions
 type GithubReactions struct {
 
-	// 1
-	Plus1 int64 `json:"+1,omitempty"`
+	// plus1
+	PlusOne int64 `json:"+1,omitempty"`
 
 	// 1
-	Minus1 int64 `json:"-1,omitempty"`
+	MinusOne int64 `json:"-1,omitempty"`
 
 	// confused
 	Confused int64 `json:"confused,omitempty"`

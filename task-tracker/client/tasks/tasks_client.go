@@ -110,16 +110,16 @@ type ClientService interface {
 	// AddCommentToTaskContext adds a comment to a task.
 	AddCommentToTaskContext(ctx context.Context, params *AddCommentToTaskParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*AddCommentToTaskCreated, error)
 
-	// CreateTask creates a task object.
+	// CreateTask creates a task object dot.
 	CreateTask(params *CreateTaskParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*CreateTaskCreated, error)
 
-	// CreateTaskContext creates a task object.
+	// CreateTaskContext creates a task object dot.
 	CreateTaskContext(ctx context.Context, params *CreateTaskParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*CreateTaskCreated, error)
 
-	// DeleteTask deletes a task.
+	// DeleteTask deletes a task dot.
 	DeleteTask(params *DeleteTaskParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*DeleteTaskNoContent, error)
 
-	// DeleteTaskContext deletes a task.
+	// DeleteTaskContext deletes a task dot.
 	DeleteTaskContext(ctx context.Context, params *DeleteTaskParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*DeleteTaskNoContent, error)
 
 	// GetTaskComments gets the comments for a task.
@@ -128,10 +128,10 @@ type ClientService interface {
 	// GetTaskCommentsContext gets the comments for a task.
 	GetTaskCommentsContext(ctx context.Context, params *GetTaskCommentsParams, opts ...ClientOption) (*GetTaskCommentsOK, error)
 
-	// GetTaskDetails gets the details for a task.
+	// GetTaskDetails gets the details for a task dot.
 	GetTaskDetails(params *GetTaskDetailsParams, opts ...ClientOption) (*GetTaskDetailsOK, error)
 
-	// GetTaskDetailsContext gets the details for a task.
+	// GetTaskDetailsContext gets the details for a task dot.
 	GetTaskDetailsContext(ctx context.Context, params *GetTaskDetailsParams, opts ...ClientOption) (*GetTaskDetailsOK, error)
 
 	// ListTasks lists the tasks.
@@ -140,16 +140,16 @@ type ClientService interface {
 	// ListTasksContext lists the tasks.
 	ListTasksContext(ctx context.Context, params *ListTasksParams, opts ...ClientOption) (*ListTasksOK, error)
 
-	// UpdateTask updates the details for a task.
+	// UpdateTask updates the details for a task dot.
 	UpdateTask(params *UpdateTaskParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*UpdateTaskOK, error)
 
-	// UpdateTaskContext updates the details for a task.
+	// UpdateTaskContext updates the details for a task dot.
 	UpdateTaskContext(ctx context.Context, params *UpdateTaskParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*UpdateTaskOK, error)
 
-	// UploadTaskFile adds a file to a task.
+	// UploadTaskFile adds a file to a task dot.
 	UploadTaskFile(params *UploadTaskFileParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*UploadTaskFileCreated, error)
 
-	// UploadTaskFileContext adds a file to a task.
+	// UploadTaskFileContext adds a file to a task dot.
 	UploadTaskFileContext(ctx context.Context, params *UploadTaskFileParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*UploadTaskFileCreated, error)
 
 	SetTransport(transport runtime.ContextualTransport)
@@ -225,7 +225,7 @@ func (a *Client) AddCommentToTaskContext(ctx context.Context, params *AddComment
 	return nil, runtime.NewAPIError("unexpected success response: content available as default response in error", unexpectedSuccess, unexpectedSuccess.Code())
 }
 
-// CreateTask creates a task object.
+// CreateTask creates a task object dot.
 //
 // Allows for creating a task.
 // This operation requires authentication so that we know which user
@@ -247,7 +247,7 @@ func (a *Client) CreateTask(params *CreateTaskParams, authInfo runtime.ClientAut
 	return a.CreateTaskContext(ctx, params, authInfo, opts...)
 }
 
-// CreateTaskContext creates a task object.
+// CreateTaskContext creates a task object dot.
 //
 // Allows for creating a task.
 // This operation requires authentication so that we know which user
@@ -297,7 +297,7 @@ func (a *Client) CreateTaskContext(ctx context.Context, params *CreateTaskParams
 	return nil, runtime.NewAPIError("unexpected success response: content available as default response in error", unexpectedSuccess, unexpectedSuccess.Code())
 }
 
-// DeleteTask deletes a task.
+// DeleteTask deletes a task dot.
 //
 // This is a soft delete and changes the task status to ignored.
 // .
@@ -317,7 +317,7 @@ func (a *Client) DeleteTask(params *DeleteTaskParams, authInfo runtime.ClientAut
 	return a.DeleteTaskContext(ctx, params, authInfo, opts...)
 }
 
-// DeleteTaskContext deletes a task.
+// DeleteTaskContext deletes a task dot.
 //
 // This is a soft delete and changes the task status to ignored.
 // .
@@ -432,7 +432,7 @@ func (a *Client) GetTaskCommentsContext(ctx context.Context, params *GetTaskComm
 	return nil, runtime.NewAPIError("unexpected success response: content available as default response in error", unexpectedSuccess, unexpectedSuccess.Code())
 }
 
-// GetTaskDetails gets the details for a task.
+// GetTaskDetails gets the details for a task dot.
 //
 // The details view has more information than the card view.
 // You can see who reported the issue and who last updated it when.
@@ -455,7 +455,7 @@ func (a *Client) GetTaskDetails(params *GetTaskDetailsParams, opts ...ClientOpti
 	return a.GetTaskDetailsContext(ctx, params, opts...)
 }
 
-// GetTaskDetailsContext gets the details for a task.
+// GetTaskDetailsContext gets the details for a task dot.
 //
 // The details view has more information than the card view.
 // You can see who reported the issue and who last updated it when.
@@ -578,7 +578,7 @@ func (a *Client) ListTasksContext(ctx context.Context, params *ListTasksParams, 
 	return nil, runtime.NewAPIError("unexpected success response: content available as default response in error", unexpectedSuccess, unexpectedSuccess.Code())
 }
 
-// UpdateTask updates the details for a task.
+// UpdateTask updates the details for a task dot.
 //
 // Allows for updating a task.
 // This operation requires authentication so that we know which user
@@ -600,7 +600,7 @@ func (a *Client) UpdateTask(params *UpdateTaskParams, authInfo runtime.ClientAut
 	return a.UpdateTaskContext(ctx, params, authInfo, opts...)
 }
 
-// UpdateTaskContext updates the details for a task.
+// UpdateTaskContext updates the details for a task dot.
 //
 // Allows for updating a task.
 // This operation requires authentication so that we know which user
@@ -650,7 +650,7 @@ func (a *Client) UpdateTaskContext(ctx context.Context, params *UpdateTaskParams
 	return nil, runtime.NewAPIError("unexpected success response: content available as default response in error", unexpectedSuccess, unexpectedSuccess.Code())
 }
 
-// UploadTaskFile adds a file to a task.
+// UploadTaskFile adds a file to a task dot.
 //
 // The file can't be larger than **5MB**.
 //
@@ -669,7 +669,7 @@ func (a *Client) UploadTaskFile(params *UploadTaskFileParams, authInfo runtime.C
 	return a.UploadTaskFileContext(ctx, params, authInfo, opts...)
 }
 
-// UploadTaskFileContext adds a file to a task.
+// UploadTaskFileContext adds a file to a task dot.
 //
 // The file can't be larger than **5MB**.
 //

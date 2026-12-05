@@ -22,7 +22,7 @@ type API interface {
 	// PetDelete deletes a pet
 	PetDelete(ctx context.Context, params *PetDeleteParams) (*PetDeleteNoContent, error)
 
-	// PetGet gets pet by it s ID
+	// PetGet gets pet by its ID
 	PetGet(ctx context.Context, params *PetGetParams) (*PetGetOK, error)
 
 	// PetList lists pets
@@ -121,7 +121,7 @@ func (a *Client) PetDelete(ctx context.Context, params *PetDeleteParams) (*PetDe
 	panic(msg)
 }
 
-// PetGet gets pet by it s ID.
+// PetGet gets pet by its ID.
 func (a *Client) PetGet(ctx context.Context, params *PetGetParams) (*PetGetOK, error) {
 	result, err := a.transport.SubmitContext(ctx, &runtime.ClientOperation{
 		ID:                 "PetGet",

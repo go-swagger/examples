@@ -28,13 +28,13 @@ func NewFindOK() *FindOK {
 	return &FindOK{}
 }
 
-// WithPayload adds the payload to the find o k response
+// WithPayload adds the payload to the find OK response
 func (o *FindOK) WithPayload(payload []*models.Item) *FindOK {
 	o.Payload = payload
 	return o
 }
 
-// SetPayload sets the payload to the find o k response
+// SetPayload sets the payload to the find OK response
 func (o *FindOK) SetPayload(payload []*models.Item) {
 	o.Payload = payload
 }

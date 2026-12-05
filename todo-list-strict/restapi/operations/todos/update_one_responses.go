@@ -29,13 +29,13 @@ func NewUpdateOneOK() *UpdateOneOK {
 	return &UpdateOneOK{}
 }
 
-// WithPayload adds the payload to the update one o k response
+// WithPayload adds the payload to the update one OK response
 func (o *UpdateOneOK) WithPayload(payload *models.Item) *UpdateOneOK {
 	o.Payload = payload
 	return o
 }
 
-// SetPayload sets the payload to the update one o k response
+// SetPayload sets the payload to the update one OK response
 func (o *UpdateOneOK) SetPayload(payload *models.Item) {
 	o.Payload = payload
 }

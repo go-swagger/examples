@@ -28,13 +28,13 @@ func NewFindPetsByTagsOK() *FindPetsByTagsOK {
 	return &FindPetsByTagsOK{}
 }
 
-// WithPayload adds the payload to the find pets by tags o k response
+// WithPayload adds the payload to the find pets by tags OK response
 func (o *FindPetsByTagsOK) WithPayload(payload []*models.Pet) *FindPetsByTagsOK {
 	o.Payload = payload
 	return o
 }
 
-// SetPayload sets the payload to the find pets by tags o k response
+// SetPayload sets the payload to the find pets by tags OK response
 func (o *FindPetsByTagsOK) SetPayload(payload []*models.Pet) {
 	o.Payload = payload
 }

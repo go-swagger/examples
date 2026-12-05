@@ -8,7 +8,7 @@ import (
 	golangswaggerpaths "path"
 )
 
-// GetIDURL generates an URL for the get Id operation
+// GetIDURL generates an URL for the get ID operation
 type GetIDURL struct {
 	_basePath string
 }

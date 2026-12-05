@@ -15,7 +15,7 @@ const GetOrderByIDOKCode int = 200
 
 // GetOrderByIDOK successful operation
 //
-// swagger:response getOrderByIdOK
+// swagger:response getOrderByIDOK
 type GetOrderByIDOK struct {
 
 	// In: Body
@@ -28,13 +28,13 @@ func NewGetOrderByIDOK() *GetOrderByIDOK {
 	return &GetOrderByIDOK{}
 }
 
-// WithPayload adds the payload to the get order by Id o k response
+// WithPayload adds the payload to the get order by ID OK response
 func (o *GetOrderByIDOK) WithPayload(payload *models.Order) *GetOrderByIDOK {
 	o.Payload = payload
 	return o
 }
 
-// SetPayload sets the payload to the get order by Id o k response
+// SetPayload sets the payload to the get order by ID OK response
 func (o *GetOrderByIDOK) SetPayload(payload *models.Order) {
 	o.Payload = payload
 }
@@ -56,7 +56,7 @@ const GetOrderByIDBadRequestCode int = 400
 
 // GetOrderByIDBadRequest Invalid ID supplied
 //
-// swagger:response getOrderByIdBadRequest
+// swagger:response getOrderByIDBadRequest
 type GetOrderByIDBadRequest struct {
 }
 
@@ -79,7 +79,7 @@ const GetOrderByIDNotFoundCode int = 404
 
 // GetOrderByIDNotFound Order not found
 //
-// swagger:response getOrderByIdNotFound
+// swagger:response getOrderByIDNotFound
 type GetOrderByIDNotFound struct {
 }
 

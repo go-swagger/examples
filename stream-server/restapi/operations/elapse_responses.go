@@ -27,13 +27,13 @@ func NewElapseOK() *ElapseOK {
 	return &ElapseOK{}
 }
 
-// WithPayload adds the payload to the elapse o k response
+// WithPayload adds the payload to the elapse OK response
 func (o *ElapseOK) WithPayload(payload io.ReadCloser) *ElapseOK {
 	o.Payload = payload
 	return o
 }
 
-// SetPayload sets the payload to the elapse o k response
+// SetPayload sets the payload to the elapse OK response
 func (o *ElapseOK) SetPayload(payload io.ReadCloser) {
 	o.Payload = payload
 }

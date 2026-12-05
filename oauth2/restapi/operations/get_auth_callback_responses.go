@@ -28,13 +28,13 @@ func NewGetAuthCallbackOK() *GetAuthCallbackOK {
 	return &GetAuthCallbackOK{}
 }
 
-// WithPayload adds the payload to the get auth callback o k response
+// WithPayload adds the payload to the get auth callback OK response
 func (o *GetAuthCallbackOK) WithPayload(payload *GetAuthCallbackOKBody) *GetAuthCallbackOK {
 	o.Payload = payload
 	return o
 }
 
-// SetPayload sets the payload to the get auth callback o k response
+// SetPayload sets the payload to the get auth callback OK response
 func (o *GetAuthCallbackOK) SetPayload(payload *GetAuthCallbackOKBody) {
 	o.Payload = payload
 }

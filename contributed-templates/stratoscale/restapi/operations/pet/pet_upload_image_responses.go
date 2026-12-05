@@ -28,13 +28,13 @@ func NewPetUploadImageOK() *PetUploadImageOK {
 	return &PetUploadImageOK{}
 }
 
-// WithPayload adds the payload to the pet upload image o k response
+// WithPayload adds the payload to the pet upload image OK response
 func (o *PetUploadImageOK) WithPayload(payload *models.APIResponse) *PetUploadImageOK {
 	o.Payload = payload
 	return o
 }
 
-// SetPayload sets the payload to the pet upload image o k response
+// SetPayload sets the payload to the pet upload image OK response
 func (o *PetUploadImageOK) SetPayload(payload *models.APIResponse) {
 	o.Payload = payload
 }

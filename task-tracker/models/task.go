@@ -55,11 +55,11 @@ type Task struct {
 // UnmarshalJSON unmarshals this object from a JSON structure
 func (m *Task) UnmarshalJSON(raw []byte) error {
 	// AO0
-	var aO0 TaskCard
-	if err := jsonutils.ReadJSON(raw, &aO0); err != nil {
+	var ao0 TaskCard
+	if err := jsonutils.ReadJSON(raw, &ao0); err != nil {
 		return err
 	}
-	m.TaskCard = aO0
+	m.TaskCard = ao0
 
 	// AO1
 	var dataAO1 struct {
@@ -94,11 +94,11 @@ func (m *Task) UnmarshalJSON(raw []byte) error {
 func (m Task) MarshalJSON() ([]byte, error) {
 	_parts := make([][]byte, 0, 2)
 
-	aO0, err := jsonutils.WriteJSON(m.TaskCard)
+	ao0, err := jsonutils.WriteJSON(m.TaskCard)
 	if err != nil {
 		return nil, err
 	}
-	_parts = append(_parts, aO0)
+	_parts = append(_parts, ao0)
 	var dataAO1 struct {
 		Attachments map[string]TaskAttachmentsAnon `json:"attachments,omitempty"`
 

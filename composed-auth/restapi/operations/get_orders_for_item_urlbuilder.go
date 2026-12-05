@@ -43,7 +43,7 @@ func (o *GetOrdersForItemURL) Build() (*url.URL, error) {
 	if itemID != "" {
 		_path = strings.ReplaceAll(_path, "{itemID}", itemID)
 	} else {
-		return nil, errors.New("itemId is required on GetOrdersForItemURL")
+		return nil, errors.New("itemID is required on GetOrdersForItemURL")
 	}
 
 	_basePath := o._basePath

@@ -28,13 +28,13 @@ func NewGetTaskCommentsOK() *GetTaskCommentsOK {
 	return &GetTaskCommentsOK{}
 }
 
-// WithPayload adds the payload to the get task comments o k response
+// WithPayload adds the payload to the get task comments OK response
 func (o *GetTaskCommentsOK) WithPayload(payload []*models.Comment) *GetTaskCommentsOK {
 	o.Payload = payload
 	return o
 }
 
-// SetPayload sets the payload to the get task comments o k response
+// SetPayload sets the payload to the get task comments OK response
 func (o *GetTaskCommentsOK) SetPayload(payload []*models.Comment) {
 	o.Payload = payload
 }

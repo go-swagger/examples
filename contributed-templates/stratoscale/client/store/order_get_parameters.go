@@ -133,7 +133,7 @@ func (o *OrderGetParams) WithOrderID(orderID int64) *OrderGetParams {
 	return o
 }
 
-// SetOrderID adds the orderId to the order get params.
+// SetOrderID adds the orderID to the order get params.
 func (o *OrderGetParams) SetOrderID(orderID int64) {
 	o.OrderID = orderID
 }

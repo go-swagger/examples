@@ -133,7 +133,7 @@ func (o *OrderDeleteParams) WithOrderID(orderID int64) *OrderDeleteParams {
 	return o
 }
 
-// SetOrderID adds the orderId to the order delete params.
+// SetOrderID adds the orderID to the order delete params.
 func (o *OrderDeleteParams) SetOrderID(orderID int64) {
 	o.OrderID = orderID
 }

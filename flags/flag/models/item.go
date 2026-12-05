@@ -24,7 +24,7 @@ type Item struct {
 	// Min Length: 1
 	Description *string `json:"description"`
 
-	// id
+	// ID
 	// Read Only: true
 	ID int64 `json:"id,omitempty"`
 }

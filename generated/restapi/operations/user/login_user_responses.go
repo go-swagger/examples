@@ -26,13 +26,13 @@ func NewLoginUserOK() *LoginUserOK {
 	return &LoginUserOK{}
 }
 
-// WithPayload adds the payload to the login user o k response
+// WithPayload adds the payload to the login user OK response
 func (o *LoginUserOK) WithPayload(payload string) *LoginUserOK {
 	o.Payload = payload
 	return o
 }
 
-// SetPayload sets the payload to the login user o k response
+// SetPayload sets the payload to the login user OK response
 func (o *LoginUserOK) SetPayload(payload string) {
 	o.Payload = payload
 }

@@ -8,7 +8,7 @@ import (
 	"github.com/go-openapi/runtime/middleware"
 )
 
-// GetPetByIDHandlerFunc turns a function with the right signature into a get pet by Id handler
+// GetPetByIDHandlerFunc turns a function with the right signature into a get pet by ID handler
 type GetPetByIDHandlerFunc func(GetPetByIDParams, any) middleware.Responder
 
 // Handle executing the request and returning a response
@@ -16,17 +16,17 @@ func (fn GetPetByIDHandlerFunc) Handle(params GetPetByIDParams, principal any) m
 	return fn(params, principal)
 }
 
-// GetPetByIDHandler interface for that can handle valid get pet by Id params
+// GetPetByIDHandler interface for that can handle valid get pet by ID params
 type GetPetByIDHandler interface {
 	Handle(GetPetByIDParams, any) middleware.Responder
 }
 
-// NewGetPetByID creates a new http.Handler for the get pet by Id operation
+// NewGetPetByID creates a new http.Handler for the get pet by ID operation
 func NewGetPetByID(ctx *middleware.Context, handler GetPetByIDHandler) *GetPetByID {
 	return &GetPetByID{Context: ctx, Handler: handler}
 }
 
-// GetPetByID swagger:route GET /pets/{petId} pet getPetById
+// GetPetByID swagger:route GET /pets/{petId} pet getPetByID
 //
 // # Find pet by ID
 //

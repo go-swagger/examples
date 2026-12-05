@@ -28,13 +28,13 @@ func NewPetListOK() *PetListOK {
 	return &PetListOK{}
 }
 
-// WithPayload adds the payload to the pet list o k response
+// WithPayload adds the payload to the pet list OK response
 func (o *PetListOK) WithPayload(payload []*models.Pet) *PetListOK {
 	o.Payload = payload
 	return o
 }
 
-// SetPayload sets the payload to the pet list o k response
+// SetPayload sets the payload to the pet list OK response
 func (o *PetListOK) SetPayload(payload []*models.Pet) {
 	o.Payload = payload
 }
