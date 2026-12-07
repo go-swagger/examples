@@ -40,12 +40,10 @@ func configureAPI(api *operations.SimpleToDoListAPIAPI) http.Handler {
 	api.JSONProducer = runtime.JSONProducer()
 
 	// Applies when the "x-todolist-token" header is set
-	if api.KeyAuth == nil {
-		api.KeyAuth = func(token string) (any, error) {
-			_ = token
+	api.KeyAuth = func(token string) (any, error) {
+		_ = token
 
-			return nil, errors.NotImplemented("api key auth (key) x-todolist-token from header param [x-todolist-token] has not yet been implemented")
-		}
+		return nil, errors.NotImplemented("api key auth (key) x-todolist-token from header param [x-todolist-token] has not yet been implemented")
 	}
 
 	// Set your custom authorizer if needed. Default one is security.Authorized()
@@ -56,38 +54,30 @@ func configureAPI(api *operations.SimpleToDoListAPIAPI) http.Handler {
 	// You may change here the memory limit for this multipart form parser. Below is the default (32 MB).
 	// todos.FindMaxParseMemory = 32 << 20
 
-	if api.TodosAddOneHandler == nil {
-		api.TodosAddOneHandler = todos.AddOneHandlerFunc(func(params todos.AddOneParams, principal any) middleware.Responder {
-			_ = params
-			_ = principal
+	api.TodosAddOneHandler = todos.AddOneHandlerFunc(func(params todos.AddOneParams, principal any) middleware.Responder {
+		_ = params
+		_ = principal
 
-			return middleware.NotImplemented("operation todos.AddOne has not yet been implemented")
-		})
-	}
-	if api.TodosDestroyOneHandler == nil {
-		api.TodosDestroyOneHandler = todos.DestroyOneHandlerFunc(func(params todos.DestroyOneParams, principal any) middleware.Responder {
-			_ = params
-			_ = principal
+		return middleware.NotImplemented("operation todos.AddOne has not yet been implemented")
+	})
+	api.TodosDestroyOneHandler = todos.DestroyOneHandlerFunc(func(params todos.DestroyOneParams, principal any) middleware.Responder {
+		_ = params
+		_ = principal
 
-			return middleware.NotImplemented("operation todos.DestroyOne has not yet been implemented")
-		})
-	}
-	if api.TodosFindHandler == nil {
-		api.TodosFindHandler = todos.FindHandlerFunc(func(params todos.FindParams, principal any) middleware.Responder {
-			_ = params
-			_ = principal
+		return middleware.NotImplemented("operation todos.DestroyOne has not yet been implemented")
+	})
+	api.TodosFindHandler = todos.FindHandlerFunc(func(params todos.FindParams, principal any) middleware.Responder {
+		_ = params
+		_ = principal
 
-			return middleware.NotImplemented("operation todos.Find has not yet been implemented")
-		})
-	}
-	if api.TodosUpdateOneHandler == nil {
-		api.TodosUpdateOneHandler = todos.UpdateOneHandlerFunc(func(params todos.UpdateOneParams, principal any) middleware.Responder {
-			_ = params
-			_ = principal
+		return middleware.NotImplemented("operation todos.Find has not yet been implemented")
+	})
+	api.TodosUpdateOneHandler = todos.UpdateOneHandlerFunc(func(params todos.UpdateOneParams, principal any) middleware.Responder {
+		_ = params
+		_ = principal
 
-			return middleware.NotImplemented("operation todos.UpdateOne has not yet been implemented")
-		})
-	}
+		return middleware.NotImplemented("operation todos.UpdateOne has not yet been implemented")
+	})
 
 	api.PreServerShutdown = func() {}
 

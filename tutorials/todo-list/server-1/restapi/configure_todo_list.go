@@ -39,13 +39,11 @@ func configureAPI(api *operations.TodoListAPI) http.Handler {
 
 	api.JSONProducer = runtime.JSONProducer()
 
-	if api.TodosFindTodosHandler == nil {
-		api.TodosFindTodosHandler = todos.FindTodosHandlerFunc(func(params todos.FindTodosParams) middleware.Responder {
-			_ = params
+	api.TodosFindTodosHandler = todos.FindTodosHandlerFunc(func(params todos.FindTodosParams) middleware.Responder {
+		_ = params
 
-			return middleware.NotImplemented("operation todos.FindTodos has not yet been implemented")
-		})
-	}
+		return middleware.NotImplemented("operation todos.FindTodos has not yet been implemented")
+	})
 
 	api.PreServerShutdown = func() {}
 

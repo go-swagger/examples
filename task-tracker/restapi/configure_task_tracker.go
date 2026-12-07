@@ -41,20 +41,16 @@ func configureAPI(api *operations.TaskTrackerAPI) http.Handler {
 	api.JSONProducer = runtime.JSONProducer()
 
 	// Applies when the "token" query is set
-	if api.APIKeyAuth == nil {
-		api.APIKeyAuth = func(token string) (any, error) {
-			_ = token
+	api.APIKeyAuth = func(token string) (any, error) {
+		_ = token
 
-			return nil, errors.NotImplemented("api key auth (api_key) token from query param [token] has not yet been implemented")
-		}
+		return nil, errors.NotImplemented("api key auth (api_key) token from query param [token] has not yet been implemented")
 	}
 	// Applies when the "X-Token" header is set
-	if api.TokenHeaderAuth == nil {
-		api.TokenHeaderAuth = func(token string) (any, error) {
-			_ = token
+	api.TokenHeaderAuth = func(token string) (any, error) {
+		_ = token
 
-			return nil, errors.NotImplemented("api key auth (token_header) X-Token from header param [X-Token] has not yet been implemented")
-		}
+		return nil, errors.NotImplemented("api key auth (token_header) X-Token from header param [X-Token] has not yet been implemented")
 	}
 
 	// Set your custom authorizer if needed. Default one is security.Authorized()
@@ -65,67 +61,51 @@ func configureAPI(api *operations.TaskTrackerAPI) http.Handler {
 	// You may change here the memory limit for this multipart form parser. Below is the default (32 MB).
 	// tasks.UploadTaskFileMaxParseMemory = 32 << 20
 
-	if api.TasksAddCommentToTaskHandler == nil {
-		api.TasksAddCommentToTaskHandler = tasks.AddCommentToTaskHandlerFunc(func(params tasks.AddCommentToTaskParams, principal any) middleware.Responder {
-			_ = params
-			_ = principal
+	api.TasksAddCommentToTaskHandler = tasks.AddCommentToTaskHandlerFunc(func(params tasks.AddCommentToTaskParams, principal any) middleware.Responder {
+		_ = params
+		_ = principal
 
-			return middleware.NotImplemented("operation tasks.AddCommentToTask has not yet been implemented")
-		})
-	}
-	if api.TasksCreateTaskHandler == nil {
-		api.TasksCreateTaskHandler = tasks.CreateTaskHandlerFunc(func(params tasks.CreateTaskParams, principal any) middleware.Responder {
-			_ = params
-			_ = principal
+		return middleware.NotImplemented("operation tasks.AddCommentToTask has not yet been implemented")
+	})
+	api.TasksCreateTaskHandler = tasks.CreateTaskHandlerFunc(func(params tasks.CreateTaskParams, principal any) middleware.Responder {
+		_ = params
+		_ = principal
 
-			return middleware.NotImplemented("operation tasks.CreateTask has not yet been implemented")
-		})
-	}
-	if api.TasksDeleteTaskHandler == nil {
-		api.TasksDeleteTaskHandler = tasks.DeleteTaskHandlerFunc(func(params tasks.DeleteTaskParams, principal any) middleware.Responder {
-			_ = params
-			_ = principal
+		return middleware.NotImplemented("operation tasks.CreateTask has not yet been implemented")
+	})
+	api.TasksDeleteTaskHandler = tasks.DeleteTaskHandlerFunc(func(params tasks.DeleteTaskParams, principal any) middleware.Responder {
+		_ = params
+		_ = principal
 
-			return middleware.NotImplemented("operation tasks.DeleteTask has not yet been implemented")
-		})
-	}
-	if api.TasksGetTaskCommentsHandler == nil {
-		api.TasksGetTaskCommentsHandler = tasks.GetTaskCommentsHandlerFunc(func(params tasks.GetTaskCommentsParams) middleware.Responder {
-			_ = params
+		return middleware.NotImplemented("operation tasks.DeleteTask has not yet been implemented")
+	})
+	api.TasksGetTaskCommentsHandler = tasks.GetTaskCommentsHandlerFunc(func(params tasks.GetTaskCommentsParams) middleware.Responder {
+		_ = params
 
-			return middleware.NotImplemented("operation tasks.GetTaskComments has not yet been implemented")
-		})
-	}
-	if api.TasksGetTaskDetailsHandler == nil {
-		api.TasksGetTaskDetailsHandler = tasks.GetTaskDetailsHandlerFunc(func(params tasks.GetTaskDetailsParams) middleware.Responder {
-			_ = params
+		return middleware.NotImplemented("operation tasks.GetTaskComments has not yet been implemented")
+	})
+	api.TasksGetTaskDetailsHandler = tasks.GetTaskDetailsHandlerFunc(func(params tasks.GetTaskDetailsParams) middleware.Responder {
+		_ = params
 
-			return middleware.NotImplemented("operation tasks.GetTaskDetails has not yet been implemented")
-		})
-	}
-	if api.TasksListTasksHandler == nil {
-		api.TasksListTasksHandler = tasks.ListTasksHandlerFunc(func(params tasks.ListTasksParams) middleware.Responder {
-			_ = params
+		return middleware.NotImplemented("operation tasks.GetTaskDetails has not yet been implemented")
+	})
+	api.TasksListTasksHandler = tasks.ListTasksHandlerFunc(func(params tasks.ListTasksParams) middleware.Responder {
+		_ = params
 
-			return middleware.NotImplemented("operation tasks.ListTasks has not yet been implemented")
-		})
-	}
-	if api.TasksUpdateTaskHandler == nil {
-		api.TasksUpdateTaskHandler = tasks.UpdateTaskHandlerFunc(func(params tasks.UpdateTaskParams, principal any) middleware.Responder {
-			_ = params
-			_ = principal
+		return middleware.NotImplemented("operation tasks.ListTasks has not yet been implemented")
+	})
+	api.TasksUpdateTaskHandler = tasks.UpdateTaskHandlerFunc(func(params tasks.UpdateTaskParams, principal any) middleware.Responder {
+		_ = params
+		_ = principal
 
-			return middleware.NotImplemented("operation tasks.UpdateTask has not yet been implemented")
-		})
-	}
-	if api.TasksUploadTaskFileHandler == nil {
-		api.TasksUploadTaskFileHandler = tasks.UploadTaskFileHandlerFunc(func(params tasks.UploadTaskFileParams, principal any) middleware.Responder {
-			_ = params
-			_ = principal
+		return middleware.NotImplemented("operation tasks.UpdateTask has not yet been implemented")
+	})
+	api.TasksUploadTaskFileHandler = tasks.UploadTaskFileHandlerFunc(func(params tasks.UploadTaskFileParams, principal any) middleware.Responder {
+		_ = params
+		_ = principal
 
-			return middleware.NotImplemented("operation tasks.UploadTaskFile has not yet been implemented")
-		})
-	}
+		return middleware.NotImplemented("operation tasks.UploadTaskFile has not yet been implemented")
+	})
 
 	api.PreServerShutdown = func() {}
 
