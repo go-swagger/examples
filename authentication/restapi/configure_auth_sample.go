@@ -41,12 +41,10 @@ func configureAPI(api *operations.AuthSampleAPI) http.Handler {
 	api.JSONProducer = runtime.JSONProducer()
 
 	// Applies when the "x-token" header is set
-	if api.KeyAuth == nil {
-		api.KeyAuth = func(token string) (*models.Principal, error) {
-			_ = token
+	api.KeyAuth = func(token string) (*models.Principal, error) {
+		_ = token
 
-			return nil, errors.NotImplemented("api key auth (key) x-token from header param [x-token] has not yet been implemented")
-		}
+		return nil, errors.NotImplemented("api key auth (key) x-token from header param [x-token] has not yet been implemented")
 	}
 
 	// Set your custom authorizer if needed. Default one is security.Authorized()
@@ -55,22 +53,18 @@ func configureAPI(api *operations.AuthSampleAPI) http.Handler {
 	// Example:
 	// api.APIAuthorizer = security.Authorized()
 
-	if api.CustomersCreateHandler == nil {
-		api.CustomersCreateHandler = customers.CreateHandlerFunc(func(params customers.CreateParams, principal *models.Principal) middleware.Responder {
-			_ = params
-			_ = principal
+	api.CustomersCreateHandler = customers.CreateHandlerFunc(func(params customers.CreateParams, principal *models.Principal) middleware.Responder {
+		_ = params
+		_ = principal
 
-			return middleware.NotImplemented("operation customers.Create has not yet been implemented")
-		})
-	}
-	if api.CustomersGetIDHandler == nil {
-		api.CustomersGetIDHandler = customers.GetIDHandlerFunc(func(params customers.GetIDParams, principal *models.Principal) middleware.Responder {
-			_ = params
-			_ = principal
+		return middleware.NotImplemented("operation customers.Create has not yet been implemented")
+	})
+	api.CustomersGetIDHandler = customers.GetIDHandlerFunc(func(params customers.GetIDParams, principal *models.Principal) middleware.Responder {
+		_ = params
+		_ = principal
 
-			return middleware.NotImplemented("operation customers.GetID has not yet been implemented")
-		})
-	}
+		return middleware.NotImplemented("operation customers.GetID has not yet been implemented")
+	})
 
 	api.PreServerShutdown = func() {}
 

@@ -38,34 +38,26 @@ func configureAPI(api *operations.ExternalTypesDemoAPI) http.Handler {
 
 	api.JSONProducer = runtime.JSONProducer()
 
-	if api.GetStreamHandler == nil {
-		api.GetStreamHandler = operations.GetStreamHandlerFunc(func(params operations.GetStreamParams) middleware.Responder {
-			_ = params
+	api.GetStreamHandler = operations.GetStreamHandlerFunc(func(params operations.GetStreamParams) middleware.Responder {
+		_ = params
 
-			return middleware.NotImplemented("operation operations.GetStream has not yet been implemented")
-		})
-	}
-	if api.GetTestHandler == nil {
-		api.GetTestHandler = operations.GetTestHandlerFunc(func(params operations.GetTestParams) middleware.Responder {
-			_ = params
+		return middleware.NotImplemented("operation operations.GetStream has not yet been implemented")
+	})
+	api.GetTestHandler = operations.GetTestHandlerFunc(func(params operations.GetTestParams) middleware.Responder {
+		_ = params
 
-			return middleware.NotImplemented("operation operations.GetTest has not yet been implemented")
-		})
-	}
-	if api.PostTestHandler == nil {
-		api.PostTestHandler = operations.PostTestHandlerFunc(func(params operations.PostTestParams) middleware.Responder {
-			_ = params
+		return middleware.NotImplemented("operation operations.GetTest has not yet been implemented")
+	})
+	api.PostTestHandler = operations.PostTestHandlerFunc(func(params operations.PostTestParams) middleware.Responder {
+		_ = params
 
-			return middleware.NotImplemented("operation operations.PostTest has not yet been implemented")
-		})
-	}
-	if api.PutTestHandler == nil {
-		api.PutTestHandler = operations.PutTestHandlerFunc(func(params operations.PutTestParams) middleware.Responder {
-			_ = params
+		return middleware.NotImplemented("operation operations.PostTest has not yet been implemented")
+	})
+	api.PutTestHandler = operations.PutTestHandlerFunc(func(params operations.PutTestParams) middleware.Responder {
+		_ = params
 
-			return middleware.NotImplemented("operation operations.PutTest has not yet been implemented")
-		})
-	}
+		return middleware.NotImplemented("operation operations.PutTest has not yet been implemented")
+	})
 
 	api.PreServerShutdown = func() {}
 

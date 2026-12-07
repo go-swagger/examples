@@ -38,13 +38,11 @@ func configureAPI(api *operations.GreeterAPI) http.Handler {
 
 	api.TxtProducer = runtime.TextProducer()
 
-	if api.GetGreetingHandler == nil {
-		api.GetGreetingHandler = operations.GetGreetingHandlerFunc(func(params operations.GetGreetingParams) middleware.Responder {
-			_ = params
+	api.GetGreetingHandler = operations.GetGreetingHandlerFunc(func(params operations.GetGreetingParams) middleware.Responder {
+		_ = params
 
-			return middleware.NotImplemented("operation operations.GetGreeting has not yet been implemented")
-		})
-	}
+		return middleware.NotImplemented("operation operations.GetGreeting has not yet been implemented")
+	})
 
 	api.PreServerShutdown = func() {}
 
