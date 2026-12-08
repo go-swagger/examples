@@ -189,7 +189,7 @@ func (o *AuthSampleAPI) Validate() error {
 	}
 
 	if o.KeyAuth == nil {
-		unregistered = append(unregistered, "XTokenAuth")
+		unregistered = append(unregistered, "KeyAuth")
 	}
 
 	if o.CustomersCreateHandler == nil {

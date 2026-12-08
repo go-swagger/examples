@@ -276,10 +276,10 @@ func (o *MultiAuthExampleAPI) Validate() error {
 		unregistered = append(unregistered, "IsRegisteredAuth")
 	}
 	if o.IsResellerAuth == nil {
-		unregistered = append(unregistered, "XCustomKeyAuth")
+		unregistered = append(unregistered, "IsResellerAuth")
 	}
 	if o.IsResellerQueryAuth == nil {
-		unregistered = append(unregistered, "CustomKeyAsQueryAuth")
+		unregistered = append(unregistered, "IsResellerQueryAuth")
 	}
 
 	if o.AddOrderHandler == nil {
