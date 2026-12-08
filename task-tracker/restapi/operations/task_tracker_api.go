@@ -261,10 +261,10 @@ func (o *TaskTrackerAPI) Validate() error {
 	}
 
 	if o.APIKeyAuth == nil {
-		unregistered = append(unregistered, "TokenAuth")
+		unregistered = append(unregistered, "APIKeyAuth")
 	}
 	if o.TokenHeaderAuth == nil {
-		unregistered = append(unregistered, "XTokenAuth")
+		unregistered = append(unregistered, "TokenHeaderAuth")
 	}
 
 	if o.TasksAddCommentToTaskHandler == nil {

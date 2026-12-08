@@ -206,7 +206,7 @@ func (o *AToDoListApplicationAPI) Validate() error {
 	}
 
 	if o.KeyAuth == nil {
-		unregistered = append(unregistered, "XTodolistTokenAuth")
+		unregistered = append(unregistered, "KeyAuth")
 	}
 
 	if o.TodosAddOneHandler == nil {
