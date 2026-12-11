@@ -24,7 +24,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       -
         name: Configure bot credentials
-        uses: go-openapi/gh-actions/ci-jobs/bot-credentials@285d940659e17cd0e2946a1ecd3b90c4d326def7 # v1.4.22
+        uses: go-openapi/gh-actions/ci-jobs/bot-credentials@7668cf11fc8d478a9a91d4039cdf9d26f98981d8 # v1.5.0
         id: bot-credentials
         with:
           enable-github-app: "true"
