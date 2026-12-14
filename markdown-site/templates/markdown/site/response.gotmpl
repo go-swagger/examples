@@ -1,0 +1,30 @@
+{{- /* A response of an operation as a tab, from a dict: Operation (its name), Code (or "default") and Response. */ -}}
+{{- $code := printf "%v" .Code -}}
+{{- $color := or (index (dict "2" "green" "3" "blue" "4" "orange" "5" "red") (slice $code 0 1)) "grey" -}}
+{{- $title := "Default" }}{{ if ne $code "default" }}{{ $title = printf "%s %s" $code (httpStatus .Code) }}{{ end -}}
+{{ printf `{{%% tab title="%s" style="%s" %%}}` $title $color }}
+{{- with .Response.Description }}
+
+{{ hugoText . }}
+{{- end }}
+{{- with .Response.Schema }}
+
+**Body**: {{ template "markdownSiteType" . }}
+{{- end }}
+{{- if .Response.Headers }}
+
+| Header | Type | Description |
+|---|---|---|
+  {{- range .Response.Headers }}
+| `{{ hugoCell .Name }}` | {{ headerDocType . }} | {{ template "markdownSiteDetails" . }} |
+  {{- end }}
+{{- end }}
+{{- range .Response.Examples }}
+
+```json
+{{ hugoText (prettyjson .Example) }}
+```
+{{- end }}
+
+{{ `{{% /tab %}}` }}
+{{- /* the operation template adds the line breaks */ -}}

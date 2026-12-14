@@ -207,6 +207,15 @@ var steps = []regenStep{
 		},
 	},
 	{
+		dir:   "markdown-site",
+		clean: []string{"neutral", "relearn"},
+		commands: [][]string{
+			{"swagger", "generate", "markdown", "site", "-f", "swagger.yml", "-t", "neutral", "--ensure-target"},
+			{"swagger", "generate", "markdown", "site", "-f", "swagger.yml", "-t", "relearn", "--ensure-target",
+				"--template-dir", "templates", "--config-file", "config.yml"},
+		},
+	},
+	{
 		dir:   "tutorials/client",
 		clean: []string{"client", "models", "stratoscale-client"},
 		commands: [][]string{

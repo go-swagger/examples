@@ -1,0 +1,33 @@
+# Another layout for the pages: one folder per tag at the top of the site, and "schemas" instead of "models".
+#
+# Each section replaces the built-in one. This "application" has no page that lists all operations.
+layout:
+  application:
+    - name: index
+      source: markdownSiteIndex
+      target: "{{ .Target }}"
+      file_name: "_index.md"
+      skip_format: true
+    - name: models
+      source: markdownSiteModels
+      target: "{{ joinFilePath .Target \"schemas\" }}"
+      file_name: "_index.md"
+      skip_format: true
+  operation_groups:
+    - name: group
+      source: markdownSiteGroup
+      target: "{{ joinFilePath .Target .Package }}"
+      file_name: "_index.md"
+      skip_format: true
+  operations:
+    - name: operation
+      source: markdownSiteOperation
+      target: "{{ joinFilePath .Target .Package }}"
+      file_name: "{{ dasherize .Name }}.md"
+      skip_format: true
+  models:
+    - name: model
+      source: markdownSiteModel
+      target: "{{ joinFilePath .Target \"schemas\" }}"
+      file_name: "{{ dasherize .Name }}.md"
+      skip_format: true

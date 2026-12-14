@@ -1,0 +1,38 @@
+{{- /* The page of an operation: badge, authentication in a notice, one tab per response. */ -}}
+{{- $op := .Operation -}}
+{{- $path := joinPath $op.BasePath $op.Path -}}
+{{ template "markdownSiteFrontmatter" (dict
+  "Title"     (or $op.Summary (humanize $op.Name))
+  "LinkTitle" $op.Name
+  "Weight"    .Weight
+) }}
+
+{{ template "markdownSiteBadge" $op.Method }} `{{ hugoText $path }}`
+{{- with $op.Description }}
+
+{{ hugoText . }}
+{{- end }}
+{{- with $op.Security }}
+
+{{ `{{% notice style="info" title="Authentication" icon="lock" %}}` }}
+{{ template "markdownSiteSecurity" . }}
+{{ `{{% /notice %}}` }}
+{{- end }}
+{{- if $op.Params }}
+
+## Parameters
+
+{{ template "markdownSiteParameters" $op }}
+{{- end }}
+
+## Responses
+
+{{ `{{< tabs >}}` }}
+{{- range $op.Responses }}
+{{ template "markdownSiteResponse" (dict "Operation" $op.Name "Code" .Code "Response" .) }}
+{{- end }}
+{{- with $op.DefaultResponse }}
+{{ template "markdownSiteResponse" (dict "Operation" $op.Name "Code" "default" "Response" .) }}
+{{- end }}
+{{ `{{< /tabs >}}` }}
+{{- template "markdownSiteInlined" $op.ExtraSchemas }}
