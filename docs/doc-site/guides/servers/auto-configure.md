@@ -22,11 +22,11 @@ Instead of a `configure_*.go`, the generator produces
 satisfy, and binds a package-level `Impl` to your constructor via
 `implementation.New()`:
 
-{{< code file="auto-configure/restapi/auto_configure_a_to_do_list_application.go" lang="go" lines="24-55" >}}
+{{< code file="auto-configure/restapi/auto_configure_a_to_do_list_application.go" lang="go" lines="25-56" >}}
 
 Each generated handler then simply delegates to that `Impl`:
 
-{{< code file="auto-configure/restapi/auto_configure_a_to_do_list_application.go" lang="go" lines="76-79" >}}
+{{< code file="auto-configure/restapi/auto_configure_a_to_do_list_application.go" lang="go" lines="77-80" >}}
 
 ## Your implementation package
 

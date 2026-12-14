@@ -29,20 +29,20 @@ The generated command tree mirrors the spec:
 The tag → sub-command mapping is a `cobra.Command` per group, wiring in one child
 per operation:
 
-{{< code file="cli/cli/cli.go" lang="go" lines="209-240" >}}
+{{< code file="cli/cli/cli.go" lang="go" lines="210-241" >}}
 
 ## An operation command
 
 Each operationId gets its own command with a `RunE` that calls the server, plus
 generated flag registration for its parameters:
 
-{{< code file="cli/cli/add_one_operation.go" lang="go" lines="17-29" >}}
+{{< code file="cli/cli/add_one_operation.go" lang="go" lines="18-30" >}}
 
 Body parameters are handled two ways at once — a whole-body `--body` JSON string
 as a base payload, and a generated flag per field (recursing into sub-definitions)
 that overrides it. That's where `--item.description` comes from:
 
-{{< code file="cli/cli/add_one_operation.go" lang="go" lines="67-84" >}}
+{{< code file="cli/cli/add_one_operation.go" lang="go" lines="68-85" >}}
 
 ## Running it
 

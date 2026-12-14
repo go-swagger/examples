@@ -21,7 +21,7 @@ For each operation, the generator emits a marker interface embedding
 `middleware.Responder`. Only the response types declared for `addOne` implement
 `AddOneResponder`, so nothing else can be returned:
 
-{{< code file="todo-list-strict/restapi/operations/todos/add_one_responses.go" lang="go" lines="127-130" >}}
+{{< code file="todo-list-strict/restapi/operations/todos/add_one_responses.go" lang="go" lines="128-131" >}}
 
 Every generated response for the operation — `AddOneCreated`, `AddOneDefault`,
 `AddOneNotImplemented` — carries a no-op `AddOneResponder()` method, which is
@@ -34,11 +34,10 @@ Compare with the [default todo-list server](../todo-list/), where the handler
 returns `middleware.Responder`. Here the return type is the operation-specific
 `todos.AddOneResponder`:
 
-{{< code file="todo-list-strict/restapi/configure_simple_to_do_list_api.go" lang="go" region="strict-handler" >}}
+{{< code file="todo-list-strict/restapi/configure_simple_to_do_list_api.go" lang="go" lines="56-61" >}}
 
-The scaffold guards each assignment with `if … == nil`, so you can wire a handler
-from elsewhere and leave the rest returning `NotImplemented`. You replace the
-body with real logic, returning one of the operation's typed responders.
+The scaffold returns `NotImplemented` from every handler. You replace the body with
+real logic, returning one of the operation's typed responders.
 
 ## When to use it
 

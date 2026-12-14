@@ -32,7 +32,7 @@ A definition bound to an external type collapses to exactly that type, with the
 external package imported (and its name mangled to avoid collisions). This
 `MyExtCollection` is a slice of an external `go-ext` type:
 
-{{< code file="external-types/models/my_ext_collection.go" lang="go" lines="16-19" >}}
+{{< code file="external-types/models/my_ext_collection.go" lang="go" lines="17-20" >}}
 
 Because the external type is expected to satisfy the runtime's `Validatable`
 interface, the generated `Validate` still calls into it per item — so your type

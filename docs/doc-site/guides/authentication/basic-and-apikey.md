@@ -28,7 +28,7 @@ Because the spec names one `apiKey` scheme called `key`, the generated API expos
 an `api.KeyAuth` hook. The `--principal models.Principal` flag makes it return a
 typed `*models.Principal`; the scaffold leaves it returning `NotImplemented`:
 
-{{< code file="authentication/restapi/configure_auth_sample.go" lang="go" region="keyauth" >}}
+{{< code file="authentication/restapi/configure_auth_sample.go" lang="go" lines="43-48" >}}
 
 You replace the body with your token check. On success return a principal; on
 failure return an `errors.New(401, …)`:

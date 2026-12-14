@@ -51,7 +51,7 @@ parameter, one as a header:
 The generator turns each into an authenticator hook you implement. The scaffold
 leaves them returning `NotImplemented`; you fill in the token validation:
 
-{{< code file="task-tracker/restapi/configure_task_tracker.go" lang="go" region="auth" >}}
+{{< code file="task-tracker/restapi/configure_task_tracker.go" lang="go" lines="43-54" >}}
 
 For worked authentication examples (basic, api-key, composed, OAuth2), see the
 [Authentication guides](../../authentication/).
