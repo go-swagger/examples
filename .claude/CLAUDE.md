@@ -23,6 +23,7 @@ automated regeneration (see [CI pipelines](#ci-pipelines)).
 | `flags/` | Custom CLI flags |
 | `generated/` | Generated client/server showcase |
 | `oauth2/` | OAuth2 flow examples |
+| `prewired-auth/` | Server and client generated with `--with-auth`, six security schemes |
 | `stream-client/` / `stream-server/` | Streaming support |
 | `task-tracker/` | Task tracker CRUD |
 | `todo-list/` / `todo-list-errors/` / `todo-list-strict/` | Todo list variants |

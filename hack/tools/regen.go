@@ -127,6 +127,15 @@ var steps = []regenStep{
 		},
 	},
 	{
+		dir:      "prewired-auth",
+		preserve: []string{"restapi/configure_parcels.go"},
+		clean:    []string{"client", "cmd", "models", "restapi"},
+		commands: [][]string{
+			{"swagger", "generate", "server", "-A", "Parcels", "-P", "models.Principal", "-f", "./swagger.yml", "--with-auth"},
+			{"swagger", "generate", "client", "-A", "Parcels", "-P", "models.Principal", "-f", "./swagger.yml", "--with-auth"},
+		},
+	},
+	{
 		dir:   "contributed-templates/stratoscale",
 		clean: []string{"client", "cmd", "models", "restapi"},
 		commands: [][]string{

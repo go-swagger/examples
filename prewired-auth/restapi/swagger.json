@@ -1,0 +1,340 @@
+{
+  "consumes": [
+    "application/json"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "schemes": [
+    "https"
+  ],
+  "swagger": "2.0",
+  "info": {
+    "description": "Tracks parcels, with six security schemes. The generated code has the authentication of the server and of the\nclient: see the files written by --with-auth.\n",
+    "title": "Parcels",
+    "version": "1.0.0"
+  },
+  "host": "localhost:8443",
+  "basePath": "/api",
+  "paths": {
+    "/parcels": {
+      "get": {
+        "summary": "lists parcels",
+        "operationId": "listParcels",
+        "responses": {
+          "200": {
+            "description": "the parcels",
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/parcel"
+              }
+            }
+          },
+          "default": {
+            "description": "an error",
+            "schema": {
+              "$ref": "#/definitions/error"
+            }
+          }
+        },
+        "security": [
+          {
+            "session": []
+          },
+          {
+            "customer": []
+          },
+          {
+            "partnerApp": [
+              "parcels:read"
+            ]
+          }
+        ]
+      },
+      "post": {
+        "summary": "sends a parcel",
+        "operationId": "sendParcel",
+        "parameters": [
+          {
+            "name": "parcel",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/parcel"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "the parcel sent",
+            "schema": {
+              "$ref": "#/definitions/parcel"
+            }
+          },
+          "default": {
+            "description": "an error",
+            "schema": {
+              "$ref": "#/definitions/error"
+            }
+          }
+        },
+        "security": [
+          {
+            "partnerApp": [
+              "parcels:write"
+            ],
+            "partnerKey": []
+          }
+        ]
+      }
+    },
+    "/parcels/{id}": {
+      "get": {
+        "description": "Anybody can see where a parcel is. The recipient is shown to those who have the tracking key.",
+        "summary": "tracks a parcel",
+        "operationId": "trackParcel",
+        "parameters": [
+          {
+            "type": "string",
+            "name": "id",
+            "in": "path",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "the parcel",
+            "schema": {
+              "$ref": "#/definitions/parcel"
+            }
+          },
+          "default": {
+            "description": "an error",
+            "schema": {
+              "$ref": "#/definitions/error"
+            }
+          }
+        },
+        "security": [
+          {
+            "trackingKey": []
+          },
+          {}
+        ]
+      }
+    },
+    "/parcels/{id}/location": {
+      "put": {
+        "summary": "moves a parcel",
+        "operationId": "moveParcel",
+        "parameters": [
+          {
+            "type": "string",
+            "name": "id",
+            "in": "path",
+            "required": true
+          },
+          {
+            "name": "move",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/move"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "the parcel moved",
+            "schema": {
+              "$ref": "#/definitions/parcel"
+            }
+          },
+          "default": {
+            "description": "an error",
+            "schema": {
+              "$ref": "#/definitions/error"
+            }
+          }
+        },
+        "security": [
+          {
+            "carrier": []
+          }
+        ]
+      }
+    },
+    "/session": {
+      "post": {
+        "description": "The response sets the session cookie.",
+        "summary": "logs a customer in",
+        "operationId": "login",
+        "responses": {
+          "204": {
+            "description": "the customer is logged in",
+            "headers": {
+              "Set-Cookie": {
+                "type": "string"
+              }
+            }
+          },
+          "default": {
+            "description": "an error",
+            "schema": {
+              "$ref": "#/definitions/error"
+            }
+          }
+        },
+        "security": [
+          {
+            "customer": []
+          }
+        ]
+      }
+    },
+    "/status": {
+      "get": {
+        "summary": "tells if the service is up",
+        "operationId": "getStatus",
+        "responses": {
+          "200": {
+            "description": "the service is up",
+            "schema": {
+              "$ref": "#/definitions/status"
+            }
+          }
+        },
+        "security": []
+      }
+    }
+  },
+  "definitions": {
+    "error": {
+      "type": "object",
+      "required": [
+        "message"
+      ],
+      "properties": {
+        "code": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "message": {
+          "type": "string"
+        }
+      }
+    },
+    "move": {
+      "type": "object",
+      "required": [
+        "location"
+      ],
+      "properties": {
+        "location": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "parcel": {
+      "type": "object",
+      "required": [
+        "recipient"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "readOnly": true
+        },
+        "location": {
+          "type": "string",
+          "readOnly": true
+        },
+        "recipient": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sender": {
+          "type": "string",
+          "readOnly": true
+        }
+      }
+    },
+    "principal": {
+      "description": "who sends the request",
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "customer",
+            "partner",
+            "tracking",
+            "carrier"
+          ]
+        },
+        "name": {
+          "type": "string"
+        }
+      }
+    },
+    "status": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "responses": {
+    "error": {
+      "description": "an error",
+      "schema": {
+        "$ref": "#/definitions/error"
+      }
+    }
+  },
+  "securityDefinitions": {
+    "carrier": {
+      "type": "apiKey",
+      "name": "Client-Cert",
+      "in": "header",
+      "x-go-client-cert": true
+    },
+    "customer": {
+      "type": "basic"
+    },
+    "partnerApp": {
+      "type": "oauth2",
+      "flow": "application",
+      "tokenUrl": "https://localhost:8443/oauth/token",
+      "scopes": {
+        "parcels:read": "list parcels",
+        "parcels:write": "send parcels"
+      }
+    },
+    "partnerKey": {
+      "type": "apiKey",
+      "name": "X-Partner-Key",
+      "in": "header"
+    },
+    "session": {
+      "type": "apiKey",
+      "name": "Cookie",
+      "in": "header",
+      "x-go-cookie": "sid"
+    },
+    "trackingKey": {
+      "type": "apiKey",
+      "name": "tracking_key",
+      "in": "query"
+    }
+  },
+  "security": [
+    {
+      "customer": []
+    }
+  ]
+}
