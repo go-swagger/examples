@@ -2,11 +2,108 @@
 
 package restapi
 
-import _ "embed"
+import (
+	"encoding/json"
+)
 
-// SwaggerJSON is the flattened swagger spec used at generation time, embedded from swagger.json.
-//
-// The server routes on this spec and serves it at /swagger.json.
-//
-//go:embed swagger.json
-var SwaggerJSON []byte
+var (
+	// SwaggerJSON embedded version of the swagger document used at generation time
+	SwaggerJSON json.RawMessage
+	// FlatSwaggerJSON embedded flattened version of the swagger document used at generation time
+	FlatSwaggerJSON json.RawMessage
+)
+
+func init() {
+	SwaggerJSON = json.RawMessage([]byte(`{
+  "consumes": [
+    "application/json"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "schemes": [
+    "http"
+  ],
+  "swagger": "2.0",
+  "info": {
+    "description": "Example server uploading a file",
+    "title": "File Upload",
+    "version": "1.0.0"
+  },
+  "basePath": "/",
+  "paths": {
+    "/upload": {
+      "post": {
+        "consumes": [
+          "multipart/form-data"
+        ],
+        "tags": [
+          "uploads"
+        ],
+        "summary": "uploads",
+        "operationId": "uploadFile",
+        "parameters": [
+          {
+            "type": "file",
+            "x-go-server-streaming": true,
+            "name": "file",
+            "in": "formData",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    }
+  }
+}`))
+	FlatSwaggerJSON = json.RawMessage([]byte(`{
+  "consumes": [
+    "application/json"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "schemes": [
+    "http"
+  ],
+  "swagger": "2.0",
+  "info": {
+    "description": "Example server uploading a file",
+    "title": "File Upload",
+    "version": "1.0.0"
+  },
+  "basePath": "/",
+  "paths": {
+    "/upload": {
+      "post": {
+        "consumes": [
+          "multipart/form-data"
+        ],
+        "tags": [
+          "uploads"
+        ],
+        "summary": "uploads",
+        "operationId": "uploadFile",
+        "parameters": [
+          {
+            "type": "file",
+            "x-go-server-streaming": true,
+            "name": "file",
+            "in": "formData",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    }
+  }
+}`))
+}

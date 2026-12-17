@@ -3,7 +3,6 @@
 package operations
 
 import (
-	"context"
 	"fmt"
 	"net/http"
 	"strings"
@@ -117,11 +116,6 @@ type OauthSampleAPI struct {
 	// it performs authentication based on an oauth2 bearer token provided in the request
 	OauthSecurityAuth func(string, []string) (*models.Principal, error)
 
-	// OauthSecurityAuthCtx is the variant of OauthSecurityAuth that gets the request context and returns the context
-	// passed on to the operation handler. It is nil by default. When set, it takes precedence over OauthSecurityAuth
-	// and BearerAuthenticator is not used for this scheme.
-	OauthSecurityAuthCtx func(context.Context, string, []string) (context.Context, *models.Principal, error)
-
 	// APIAuthorizer provides access control (ACL/RBAC/ABAC) by providing access to the request and authenticated principal
 	APIAuthorizer runtime.Authorizer
 
@@ -210,7 +204,7 @@ func (o *OauthSampleAPI) Validate() error {
 		unregistered = append(unregistered, "JSONProducer")
 	}
 
-	if o.OauthSecurityAuth == nil && o.OauthSecurityAuthCtx == nil {
+	if o.OauthSecurityAuth == nil {
 		unregistered = append(unregistered, "OauthSecurityAuth")
 	}
 
@@ -244,14 +238,6 @@ func (o *OauthSampleAPI) AuthenticatorsFor(schemes map[string]spec.SecuritySchem
 	result := make(map[string]runtime.Authenticator)
 	for name := range schemes {
 		if name == "OauthSecurity" {
-			if o.OauthSecurityAuthCtx != nil {
-				result[name] = security.BearerAuthCtx(name, func(ctx context.Context, token string, scopes []string) (context.Context, any, error) {
-					return o.OauthSecurityAuthCtx(ctx, token, scopes)
-				})
-
-				continue
-			}
-
 			result[name] = o.BearerAuthenticator(name, func(token string, scopes []string) (any, error) {
 				return o.OauthSecurityAuth(token, scopes)
 			})
@@ -365,10 +351,7 @@ func (o *OauthSampleAPI) Serve(builder middleware.Builder) http.Handler {
 	return o.context.APIHandler(builder)
 }
 
-// Init builds the handler cache, so you can recompose the middleware as you see fit.
-//
-// The cache holds the handlers assigned at that point, and Init builds it once: assign every handler before you call
-// Init. A handler assigned later is ignored.
+// Init allows you to just initialize the handler cache, you can then recompose the middleware as you see fit
 func (o *OauthSampleAPI) Init() {
 	if len(o.handlers) == 0 {
 		o.initHandlerCache()
@@ -385,11 +368,7 @@ func (o *OauthSampleAPI) RegisterProducer(mediaType string, producer runtime.Pro
 	o.customProducers[mediaType] = producer
 }
 
-// AddMiddlewareFor wraps the handler of one operation, given by its method and path, with the middleware from builder.
-//
-// The path is the path of the spec, without basePath. AddMiddlewareFor calls Init, which builds the handler cache from
-// the handlers assigned at that point: assign every handler before you call AddMiddlewareFor. A handler assigned later
-// is ignored.
+// AddMiddlewareFor adds a http middleware to existing handler
 func (o *OauthSampleAPI) AddMiddlewareFor(method, path string, builder middleware.Builder) {
 	um := strings.ToUpper(method)
 	if path == "/" {

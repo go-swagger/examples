@@ -136,7 +136,7 @@ func retrieveOperationTodosUpdateOneBodyFlag(m *todos.UpdateOneParams, cmdPrefix
 	}
 
 	if dryRun && debug {
-		flagBodyValueDebugBytes, err := json.Marshal(m.Body)
+		flagBodyValueDebugBytes, err := marshalCLIOutput(m.Body)
 		if err != nil {
 			return err, false
 		}
@@ -178,7 +178,7 @@ func parseOperationTodosUpdateOneResult(resp0 *todos.UpdateOneOK, respErr error)
 		respD, ok := iRespD.(*todos.UpdateOneDefault)
 		if ok {
 			if !typeutils.IsZero(respD) && !typeutils.IsZero(respD.Payload) {
-				msgStr, err := json.Marshal(respD.Payload)
+				msgStr, err := marshalCLIOutput(respD.Payload)
 				if err != nil {
 					return "", err
 				}
@@ -192,7 +192,7 @@ func parseOperationTodosUpdateOneResult(resp0 *todos.UpdateOneOK, respErr error)
 		if ok {
 			// the error response has a payload
 			if !typeutils.IsZero(eresp0) && !typeutils.IsZero(eresp0.Payload) {
-				msgStr, err := json.Marshal(eresp0.Payload)
+				msgStr, err := marshalCLIOutput(eresp0.Payload)
 				if err != nil {
 					return "", err
 				}
@@ -204,7 +204,7 @@ func parseOperationTodosUpdateOneResult(resp0 *todos.UpdateOneOK, respErr error)
 
 	// success responses
 	if !typeutils.IsZero(resp0) && !typeutils.IsZero(resp0.Payload) {
-		msgStr, err := json.Marshal(resp0.Payload)
+		msgStr, err := marshalCLIOutput(resp0.Payload)
 		if err != nil {
 			return "", err
 		}

@@ -7,11 +7,18 @@ import (
 	"log"
 	"os"
 
+	"github.com/go-openapi/loads"
+	"github.com/go-openapi/loads/fmts"
+
 	"github.com/go-swagger/examples/flags/xgo-flags/restapi"
 	"github.com/go-swagger/examples/flags/xgo-flags/restapi/operations"
 
 	flags "github.com/jessevdk/go-flags"
 )
+
+func init() {
+	loads.AddLoader(fmts.YAMLMatcher, fmts.YAMLDoc)
+}
 
 func main() {
 	server := restapi.NewServer(nil)
@@ -36,8 +43,7 @@ func main() {
 		log.Fatalln("a spec must be provided by the command line")
 	}
 
-	// the spec is flattened, so the server routes on and serves one document, even for a spec split in several files
-	swaggerSpec, err := restapi.LoadFlatSpec(string(server.Spec))
+	swaggerSpec, err := loads.Spec(string(server.Spec))
 	if err != nil {
 		log.Fatalln(err)
 	}

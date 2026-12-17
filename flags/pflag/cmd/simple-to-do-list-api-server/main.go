@@ -16,7 +16,7 @@ import (
 )
 
 func main() {
-	swaggerSpec, err := loads.Analyzed(restapi.SwaggerJSON, "")
+	swaggerSpec, err := loads.Embedded(restapi.SwaggerJSON, restapi.FlatSwaggerJSON)
 	if err != nil {
 		log.Fatalln(err)
 	}
@@ -41,8 +41,7 @@ func main() {
 	}
 
 	// parse the CLI flags
-	flag.Parse()                    // exit on error
-	server = restapi.NewServer(api) // NewServer reads the flags, so it must be called again after parsing
+	flag.Parse() // exit on error
 
 	server.ConfigureAPI() // configure handlers, routes and middleware
 

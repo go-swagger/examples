@@ -35,15 +35,6 @@ func configureAPI(api *operations.SimpleToDoListAPIAPI) http.Handler {
 	// To continue using redoc as your UI, uncomment the following line
 	// api.UseRedoc()
 
-	// The spec is served at /swagger.json and the UI at {basePath}/docs.
-	// To serve the spec at another path (e.g. under the base path), uncomment the following lines.
-	// api.Middleware replaces the handler built by api.Serve: UseSwaggerUI and UseRedoc no longer
-	// apply, so pick the UI here. Use api.Context().APIHandler for ReDoc.
-	//
-	// api.Middleware = func(builder middleware.Builder) http.Handler {
-	//   return api.Context().APIHandlerSwaggerUI(builder, middleware.WithUISpecURL("/v1/swagger.json"))
-	// }
-
 	api.JSONConsumer = runtime.JSONConsumer()
 
 	api.JSONProducer = runtime.JSONProducer()
@@ -54,13 +45,6 @@ func configureAPI(api *operations.SimpleToDoListAPIAPI) http.Handler {
 
 		return nil, errors.NotImplemented("api key auth (key) x-todolist-token from header param [x-todolist-token] has not yet been implemented")
 	}
-
-	// To use the request context, or to add values to it, set KeyAuthCtx instead:
-	// it takes precedence over KeyAuth. Always return a context, also with an error.
-	//
-	// api.KeyAuthCtx = func(ctx context.Context, token string) (context.Context, any, error) {
-	//   return ctx, nil, errors.NotImplemented("api key auth (key) has not yet been implemented")
-	// }
 
 	// Set your custom authorizer if needed. Default one is security.Authorized()
 	// Expected interface runtime.Authorizer
@@ -127,11 +111,5 @@ func setupMiddlewares(handler http.Handler) http.Handler {
 // The middleware configuration happens before anything, this middleware also applies to serving the swagger.json document.
 // So this is a good place to plug in a panic handling middleware, logging and metrics.
 func setupGlobalMiddleware(handler http.Handler) http.Handler {
-	// The server serves the spec it routes on (embedded from swagger.json) at /swagger.json.
-	// To serve another document there, e.g. a spec written for your users, uncomment the following line.
-	// docui is "github.com/go-openapi/runtime/server-middleware/docui"; mySpec is the JSON document, as []byte.
-	//
-	// handler = docui.ServeSpec(mySpec, handler)
-
 	return handler
 }

@@ -3,13 +3,10 @@
 package restapi
 
 import (
-	"bytes"
 	"context"
 	"crypto/tls"
 	"crypto/x509"
-	"encoding/json"
 	"errors"
-	"fmt"
 	"log"
 	"net"
 	"net/http"
@@ -21,11 +18,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/go-openapi/analysis"
-	"github.com/go-openapi/loads"
-	"github.com/go-openapi/loads/fmts"
 	"github.com/go-openapi/runtime/flagext"
-	"github.com/go-openapi/runtime/security"
 	"github.com/go-openapi/swag/netutils"
 
 	"github.com/go-swagger/examples/flags/xgo-flags/restapi/operations"
@@ -41,36 +34,6 @@ const (
 )
 
 var defaultSchemes []string
-
-func init() {
-	loads.AddLoader(fmts.YAMLMatcher, fmts.YAMLDoc)
-}
-
-// LoadFlatSpec loads the spec at path, JSON or YAML, and flattens it.
-//
-// Flattening pulls every remote $ref into definitions: the result is one document, which the server routes on and
-// serves at /swagger.json. The spec must still match the generated code.
-func LoadFlatSpec(path string) (*loads.Document, error) {
-	doc, err := loads.Spec(path)
-	if err != nil {
-		return nil, fmt.Errorf("could not load spec %q: %w", path, err)
-	}
-
-	if err := analysis.Flatten(analysis.FlattenOpts{
-		Spec:     analysis.New(doc.Spec()),
-		BasePath: doc.SpecFilePath(),
-		Minimal:  true,
-	}); err != nil {
-		return nil, fmt.Errorf("could not flatten spec %q: %w", path, err)
-	}
-
-	flat, err := json.Marshal(doc.Spec())
-	if err != nil {
-		return nil, fmt.Errorf("could not marshal flattened spec %q: %w", path, err)
-	}
-
-	return loads.Analyzed(flat, "")
-}
 
 func init() {
 	defaultSchemes = []string{
@@ -122,17 +85,16 @@ type Server struct {
 	WriteTimeout time.Duration `long:"write-timeout" description:"maximum duration before timing out write of the response" default:"30s"`
 	httpServerL  net.Listener
 
-	TLSHost              string         `long:"tls-host" description:"the IP to listen on for tls, when not specified it's the same as --host" env:"TLS_HOST"`
-	TLSPort              int            `long:"tls-port" description:"the port to listen on for secure connections, defaults to a random value" env:"TLS_PORT"`
-	TLSCertificate       flags.Filename `long:"tls-certificate" description:"the certificate to use for secure connections" env:"TLS_CERTIFICATE"`
-	TLSCertificateKey    flags.Filename `long:"tls-key" description:"the private key to use for secure connections" env:"TLS_PRIVATE_KEY"`
-	TLSKeyPassphraseFile flags.Filename `long:"tls-key-passphrase-file" description:"the file with the passphrase of the private key, when the key is encrypted" env:"TLS_PRIVATE_KEY_PASSPHRASE_FILE"`
-	TLSCACertificate     flags.Filename `long:"tls-ca" description:"the certificate authority file to be used with mutual tls auth" env:"TLS_CA_CERTIFICATE"`
-	TLSListenLimit       int            `long:"tls-listen-limit" description:"limit the number of outstanding requests"`
-	TLSKeepAlive         time.Duration  `long:"tls-keep-alive" description:"sets the TCP keep-alive timeouts on accepted connections. It prunes dead TCP connections ( e.g. closing laptop mid-download)"`
-	TLSReadTimeout       time.Duration  `long:"tls-read-timeout" description:"maximum duration before timing out read of the request"`
-	TLSWriteTimeout      time.Duration  `long:"tls-write-timeout" description:"maximum duration before timing out write of the response"`
-	httpsServerL         net.Listener
+	TLSHost           string         `long:"tls-host" description:"the IP to listen on for tls, when not specified it's the same as --host" env:"TLS_HOST"`
+	TLSPort           int            `long:"tls-port" description:"the port to listen on for secure connections, defaults to a random value" env:"TLS_PORT"`
+	TLSCertificate    flags.Filename `long:"tls-certificate" description:"the certificate to use for secure connections" env:"TLS_CERTIFICATE"`
+	TLSCertificateKey flags.Filename `long:"tls-key" description:"the private key to use for secure connections" env:"TLS_PRIVATE_KEY"`
+	TLSCACertificate  flags.Filename `long:"tls-ca" description:"the certificate authority file to be used with mutual tls auth" env:"TLS_CA_CERTIFICATE"`
+	TLSListenLimit    int            `long:"tls-listen-limit" description:"limit the number of outstanding requests"`
+	TLSKeepAlive      time.Duration  `long:"tls-keep-alive" description:"sets the TCP keep-alive timeouts on accepted connections. It prunes dead TCP connections ( e.g. closing laptop mid-download)"`
+	TLSReadTimeout    time.Duration  `long:"tls-read-timeout" description:"maximum duration before timing out read of the request"`
+	TLSWriteTimeout   time.Duration  `long:"tls-write-timeout" description:"maximum duration before timing out write of the response"`
+	httpsServerL      net.Listener
 
 	Spec         flags.Filename `long:"spec" description:"the swagger specification to serve"`
 	api          *operations.SimpleToDoListAPIAPI
@@ -299,17 +261,8 @@ func (s *Server) Serve() (err error) {
 
 		// build standard config from server options
 		if s.TLSCertificate != "" && s.TLSCertificateKey != "" {
-			var passphrase []byte
-			if s.TLSKeyPassphraseFile != "" {
-				passphrase, err = os.ReadFile(string(s.TLSKeyPassphraseFile))
-				if err != nil {
-					return err
-				}
-				passphrase = bytes.TrimRight(passphrase, "\r\n")
-			}
-
 			httpsServer.TLSConfig.Certificates = make([]tls.Certificate, 1)
-			httpsServer.TLSConfig.Certificates[0], err = security.LoadX509KeyPair(string(s.TLSCertificate), string(s.TLSCertificateKey), passphrase)
+			httpsServer.TLSConfig.Certificates[0], err = tls.LoadX509KeyPair(string(s.TLSCertificate), string(s.TLSCertificateKey))
 			if err != nil {
 				return err
 			}
