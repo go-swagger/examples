@@ -35,15 +35,6 @@ func configureAPI(api *operations.TaskTrackerAPI) http.Handler {
 	// To continue using redoc as your UI, uncomment the following line
 	// api.UseRedoc()
 
-	// The spec is served at /swagger.json and the UI at {basePath}/docs.
-	// To serve the spec at another path (e.g. under the base path), uncomment the following lines.
-	// api.Middleware replaces the handler built by api.Serve: UseSwaggerUI and UseRedoc no longer
-	// apply, so pick the UI here. Use api.Context().APIHandler for ReDoc.
-	//
-	// api.Middleware = func(builder middleware.Builder) http.Handler {
-	//   return api.Context().APIHandlerSwaggerUI(builder, middleware.WithUISpecURL("/v1/swagger.json"))
-	// }
-
 	api.JSONConsumer = runtime.JSONConsumer()
 	api.MultipartformConsumer = runtime.ByteStreamConsumer()
 
@@ -55,27 +46,12 @@ func configureAPI(api *operations.TaskTrackerAPI) http.Handler {
 
 		return nil, errors.NotImplemented("api key auth (api_key) token from query param [token] has not yet been implemented")
 	}
-
-	// To use the request context, or to add values to it, set APIKeyAuthCtx instead:
-	// it takes precedence over APIKeyAuth. Always return a context, also with an error.
-	//
-	// api.APIKeyAuthCtx = func(ctx context.Context, token string) (context.Context, any, error) {
-	//   return ctx, nil, errors.NotImplemented("api key auth (api_key) has not yet been implemented")
-	// }
-
 	// Applies when the "X-Token" header is set
 	api.TokenHeaderAuth = func(token string) (any, error) {
 		_ = token
 
 		return nil, errors.NotImplemented("api key auth (token_header) X-Token from header param [X-Token] has not yet been implemented")
 	}
-
-	// To use the request context, or to add values to it, set TokenHeaderAuthCtx instead:
-	// it takes precedence over TokenHeaderAuth. Always return a context, also with an error.
-	//
-	// api.TokenHeaderAuthCtx = func(ctx context.Context, token string) (context.Context, any, error) {
-	//   return ctx, nil, errors.NotImplemented("api key auth (token_header) has not yet been implemented")
-	// }
 
 	// Set your custom authorizer if needed. Default one is security.Authorized()
 	// Expected interface runtime.Authorizer
@@ -163,11 +139,5 @@ func setupMiddlewares(handler http.Handler) http.Handler {
 // The middleware configuration happens before anything, this middleware also applies to serving the swagger.json document.
 // So this is a good place to plug in a panic handling middleware, logging and metrics.
 func setupGlobalMiddleware(handler http.Handler) http.Handler {
-	// The server serves the spec it routes on (embedded from swagger.json) at /swagger.json.
-	// To serve another document there, e.g. a spec written for your users, uncomment the following line.
-	// docui is "github.com/go-openapi/runtime/server-middleware/docui"; mySpec is the JSON document, as []byte.
-	//
-	// handler = docui.ServeSpec(mySpec, handler)
-
 	return handler
 }

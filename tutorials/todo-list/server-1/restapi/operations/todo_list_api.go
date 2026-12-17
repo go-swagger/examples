@@ -274,10 +274,7 @@ func (o *TodoListAPI) Serve(builder middleware.Builder) http.Handler {
 	return o.context.APIHandler(builder)
 }
 
-// Init builds the handler cache, so you can recompose the middleware as you see fit.
-//
-// The cache holds the handlers assigned at that point, and Init builds it once: assign every handler before you call
-// Init. A handler assigned later is ignored.
+// Init allows you to just initialize the handler cache, you can then recompose the middleware as you see fit
 func (o *TodoListAPI) Init() {
 	if len(o.handlers) == 0 {
 		o.initHandlerCache()
@@ -294,11 +291,7 @@ func (o *TodoListAPI) RegisterProducer(mediaType string, producer runtime.Produc
 	o.customProducers[mediaType] = producer
 }
 
-// AddMiddlewareFor wraps the handler of one operation, given by its method and path, with the middleware from builder.
-//
-// The path is the path of the spec, without basePath. AddMiddlewareFor calls Init, which builds the handler cache from
-// the handlers assigned at that point: assign every handler before you call AddMiddlewareFor. A handler assigned later
-// is ignored.
+// AddMiddlewareFor adds a http middleware to existing handler
 func (o *TodoListAPI) AddMiddlewareFor(method, path string, builder middleware.Builder) {
 	um := strings.ToUpper(method)
 	if path == "/" {
