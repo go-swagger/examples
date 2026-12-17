@@ -3,7 +3,6 @@
 package cli
 
 import (
-	"encoding/json"
 	"fmt"
 
 	"github.com/go-openapi/swag/typeutils"
@@ -112,7 +111,7 @@ func parseOperationTodosDestroyOneResult(resp0 *todos.DestroyOneNoContent, respE
 		respD, ok := iRespD.(*todos.DestroyOneDefault)
 		if ok {
 			if !typeutils.IsZero(respD) && !typeutils.IsZero(respD.Payload) {
-				msgStr, err := json.Marshal(respD.Payload)
+				msgStr, err := marshalCLIOutput(respD.Payload)
 				if err != nil {
 					return "", err
 				}

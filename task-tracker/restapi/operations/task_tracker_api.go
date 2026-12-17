@@ -3,7 +3,6 @@
 package operations
 
 import (
-	"context"
 	"fmt"
 	"net/http"
 	"strings"
@@ -158,19 +157,9 @@ type TaskTrackerAPI struct {
 	// it performs authentication based on an api key token provided in the query
 	APIKeyAuth func(string) (any, error)
 
-	// APIKeyAuthCtx is the variant of APIKeyAuth that gets the request context and returns the context
-	// passed on to the operation handler. It is nil by default. When set, it takes precedence over APIKeyAuth
-	// and APIKeyAuthenticator is not used for this scheme.
-	APIKeyAuthCtx func(context.Context, string) (context.Context, any, error)
-
 	// TokenHeaderAuth registers a function that takes a token and returns a principal
 	// it performs authentication based on an api key X-Token provided in the header
 	TokenHeaderAuth func(string) (any, error)
-
-	// TokenHeaderAuthCtx is the variant of TokenHeaderAuth that gets the request context and returns the context
-	// passed on to the operation handler. It is nil by default. When set, it takes precedence over TokenHeaderAuth
-	// and APIKeyAuthenticator is not used for this scheme.
-	TokenHeaderAuthCtx func(context.Context, string) (context.Context, any, error)
 
 	// APIAuthorizer provides access control (ACL/RBAC/ABAC) by providing access to the request and authenticated principal
 	APIAuthorizer runtime.Authorizer
@@ -271,10 +260,10 @@ func (o *TaskTrackerAPI) Validate() error {
 		unregistered = append(unregistered, "JSONProducer")
 	}
 
-	if o.APIKeyAuth == nil && o.APIKeyAuthCtx == nil {
+	if o.APIKeyAuth == nil {
 		unregistered = append(unregistered, "APIKeyAuth")
 	}
-	if o.TokenHeaderAuth == nil && o.TokenHeaderAuthCtx == nil {
+	if o.TokenHeaderAuth == nil {
 		unregistered = append(unregistered, "TokenHeaderAuth")
 	}
 
@@ -321,22 +310,12 @@ func (o *TaskTrackerAPI) AuthenticatorsFor(schemes map[string]spec.SecuritySchem
 	for name := range schemes {
 		switch name {
 		case "api_key":
-			if o.APIKeyAuthCtx != nil {
-				result[name] = security.APIKeyAuthCtx("token", "query", o.APIKeyAuthCtx)
-
-				continue
-			}
-
-			result[name] = o.APIKeyAuthenticator("token", "query", o.APIKeyAuth)
+			scheme := schemes[name]
+			result[name] = o.APIKeyAuthenticator(scheme.Name, scheme.In, o.APIKeyAuth)
 
 		case "token_header":
-			if o.TokenHeaderAuthCtx != nil {
-				result[name] = security.APIKeyAuthCtx("X-Token", "header", o.TokenHeaderAuthCtx)
-
-				continue
-			}
-
-			result[name] = o.APIKeyAuthenticator("X-Token", "header", o.TokenHeaderAuth)
+			scheme := schemes[name]
+			result[name] = o.APIKeyAuthenticator(scheme.Name, scheme.In, o.TokenHeaderAuth)
 
 		}
 	}
@@ -467,10 +446,7 @@ func (o *TaskTrackerAPI) Serve(builder middleware.Builder) http.Handler {
 	return o.context.APIHandler(builder)
 }
 
-// Init builds the handler cache, so you can recompose the middleware as you see fit.
-//
-// The cache holds the handlers assigned at that point, and Init builds it once: assign every handler before you call
-// Init. A handler assigned later is ignored.
+// Init allows you to just initialize the handler cache, you can then recompose the middleware as you see fit
 func (o *TaskTrackerAPI) Init() {
 	if len(o.handlers) == 0 {
 		o.initHandlerCache()
@@ -487,11 +463,7 @@ func (o *TaskTrackerAPI) RegisterProducer(mediaType string, producer runtime.Pro
 	o.customProducers[mediaType] = producer
 }
 
-// AddMiddlewareFor wraps the handler of one operation, given by its method and path, with the middleware from builder.
-//
-// The path is the path of the spec, without basePath. AddMiddlewareFor calls Init, which builds the handler cache from
-// the handlers assigned at that point: assign every handler before you call AddMiddlewareFor. A handler assigned later
-// is ignored.
+// AddMiddlewareFor adds a http middleware to existing handler
 func (o *TaskTrackerAPI) AddMiddlewareFor(method, path string, builder middleware.Builder) {
 	um := strings.ToUpper(method)
 	if path == "/" {

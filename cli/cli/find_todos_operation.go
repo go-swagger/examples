@@ -3,7 +3,6 @@
 package cli
 
 import (
-	"encoding/json"
 	"fmt"
 
 	"github.com/go-openapi/swag/typeutils"
@@ -158,7 +157,7 @@ func parseOperationTodosFindTodosResult(resp0 *todos.FindTodosOK, respErr error)
 		respD, ok := iRespD.(*todos.FindTodosDefault)
 		if ok {
 			if !typeutils.IsZero(respD) && !typeutils.IsZero(respD.Payload) {
-				msgStr, err := json.Marshal(respD.Payload)
+				msgStr, err := marshalCLIOutput(respD.Payload)
 				if err != nil {
 					return "", err
 				}
@@ -172,7 +171,7 @@ func parseOperationTodosFindTodosResult(resp0 *todos.FindTodosOK, respErr error)
 		if ok {
 			// the error response has a payload
 			if !typeutils.IsZero(eresp0) && !typeutils.IsZero(eresp0.Payload) {
-				msgStr, err := json.Marshal(eresp0.Payload)
+				msgStr, err := marshalCLIOutput(eresp0.Payload)
 				if err != nil {
 					return "", err
 				}
@@ -184,7 +183,7 @@ func parseOperationTodosFindTodosResult(resp0 *todos.FindTodosOK, respErr error)
 
 	// success responses
 	if !typeutils.IsZero(resp0) && !typeutils.IsZero(resp0.Payload) {
-		msgStr, err := json.Marshal(resp0.Payload)
+		msgStr, err := marshalCLIOutput(resp0.Payload)
 		if err != nil {
 			return "", err
 		}
