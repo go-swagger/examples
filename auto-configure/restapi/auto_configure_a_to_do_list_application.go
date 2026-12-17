@@ -36,12 +36,6 @@ type Configurable interface {
 	ConfigureFlags(api *operations.AToDoListApplicationAPI)
 	ConfigureTLS(tlsConfig *tls.Config)
 	ConfigureServer(s *http.Server, scheme, addr string)
-	// CustomConfigure runs last, before the API builds its handler: it can replace any setting of the API.
-	//
-	// Set the authentication functions that use the request context here. They take precedence over the methods of Authable.
-	// To have these functions in Authable instead, use --with-auth-context.
-	//
-	//   api.KeyAuthCtx
 	CustomConfigure(api *operations.AToDoListApplicationAPI)
 	SetupMiddlewares(handler http.Handler) http.Handler
 	SetupGlobalMiddleware(handler http.Handler) http.Handler

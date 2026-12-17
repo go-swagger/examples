@@ -158,7 +158,7 @@ func retrieveOperationOperationsPutTest2766BodyFlag(m *operations.PutTest2766Par
 	}
 
 	if dryRun && debug {
-		flagBodyValueDebugBytes, err := json.Marshal(m.Body)
+		flagBodyValueDebugBytes, err := marshalCLIOutput(m.Body)
 		if err != nil {
 			return err, false
 		}
@@ -180,7 +180,7 @@ func parseOperationOperationsPutTest2766Result(resp0 *operations.PutTest2766OK, 
 		if ok {
 			// the error response has a payload
 			if !typeutils.IsZero(eresp0) && !typeutils.IsZero(eresp0.Payload) {
-				msgStr, err := json.Marshal(eresp0.Payload)
+				msgStr, err := marshalCLIOutput(eresp0.Payload)
 				if err != nil {
 					return "", err
 				}
@@ -192,7 +192,7 @@ func parseOperationOperationsPutTest2766Result(resp0 *operations.PutTest2766OK, 
 
 	// success responses
 	if !typeutils.IsZero(resp0) && !typeutils.IsZero(resp0.Payload) {
-		msgStr, err := json.Marshal(resp0.Payload)
+		msgStr, err := marshalCLIOutput(resp0.Payload)
 		if err != nil {
 			return "", err
 		}

@@ -19,6 +19,7 @@ import (
 type MyReaderObject struct {
 
 	// reader1
+	// Format: binary
 	Reader1 MyStreamer `json:"reader1,omitempty"`
 
 	// In line definition of the external type.
@@ -26,6 +27,7 @@ type MyReaderObject struct {
 	// Notice that we have provided some information in the spec, so the generator
 	// can infer we want it to be understood as an io.Reader, with no validation.
 	//
+	// Format: binary
 	Reader2 alternate.MyAlternateStreamer `json:"reader2,omitempty"`
 
 	// In line definition of the external type.
