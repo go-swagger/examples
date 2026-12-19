@@ -4,12 +4,12 @@
 
 | Total Contributors | Total Contributions |
 | --- | --- |
-| 33  | 319  |
+| 33  | 326  |
 
 | Username | All Time Contribution Count | All Commits |
 | --- | --- | --- |
 | @casualjim | 203 | <https://github.com/go-swagger/examples/commits?author=casualjim> |
-| @fredbi | 62 | <https://github.com/go-swagger/examples/commits?author=fredbi> |
+| @fredbi | 69 | <https://github.com/go-swagger/examples/commits?author=fredbi> |
 | @youyuanwu | 17 | <https://github.com/go-swagger/examples/commits?author=youyuanwu> |
 | @kenjones-cisco | 4 | <https://github.com/go-swagger/examples/commits?author=kenjones-cisco> |
 | @GlenDC | 3 | <https://github.com/go-swagger/examples/commits?author=GlenDC> |
