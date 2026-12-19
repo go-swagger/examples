@@ -3,7 +3,6 @@
 package operations
 
 import (
-	"context"
 	"fmt"
 	"net/http"
 	"strings"
@@ -229,19 +228,9 @@ type PetstoreAPI struct {
 	// it performs authentication based on an api key api_key provided in the header
 	APIKeyAuth func(string) (any, error)
 
-	// APIKeyAuthCtx is the variant of APIKeyAuth that gets the request context and returns the context
-	// passed on to the operation handler. It is nil by default. When set, it takes precedence over APIKeyAuth
-	// and APIKeyAuthenticator is not used for this scheme.
-	APIKeyAuthCtx func(context.Context, string) (context.Context, any, error)
-
 	// PetstoreAuthAuth registers a function that takes an access token and a collection of required scopes and returns a principal
 	// it performs authentication based on an oauth2 bearer token provided in the request
 	PetstoreAuthAuth func(string, []string) (any, error)
-
-	// PetstoreAuthAuthCtx is the variant of PetstoreAuthAuth that gets the request context and returns the context
-	// passed on to the operation handler. It is nil by default. When set, it takes precedence over PetstoreAuthAuth
-	// and BearerAuthenticator is not used for this scheme.
-	PetstoreAuthAuthCtx func(context.Context, string, []string) (context.Context, any, error)
 
 	// APIAuthorizer provides access control (ACL/RBAC/ABAC) by providing access to the request and authenticated principal
 	APIAuthorizer runtime.Authorizer
@@ -368,10 +357,10 @@ func (o *PetstoreAPI) Validate() error {
 		unregistered = append(unregistered, "XMLProducer")
 	}
 
-	if o.APIKeyAuth == nil && o.APIKeyAuthCtx == nil {
+	if o.APIKeyAuth == nil {
 		unregistered = append(unregistered, "APIKeyAuth")
 	}
-	if o.PetstoreAuthAuth == nil && o.PetstoreAuthAuthCtx == nil {
+	if o.PetstoreAuthAuth == nil {
 		unregistered = append(unregistered, "PetstoreAuthAuth")
 	}
 
@@ -448,21 +437,10 @@ func (o *PetstoreAPI) AuthenticatorsFor(schemes map[string]spec.SecurityScheme) 
 	for name := range schemes {
 		switch name {
 		case "api_key":
-			if o.APIKeyAuthCtx != nil {
-				result[name] = security.APIKeyAuthCtx("api_key", "header", o.APIKeyAuthCtx)
-
-				continue
-			}
-
-			result[name] = o.APIKeyAuthenticator("api_key", "header", o.APIKeyAuth)
+			scheme := schemes[name]
+			result[name] = o.APIKeyAuthenticator(scheme.Name, scheme.In, o.APIKeyAuth)
 
 		case "petstore_auth":
-			if o.PetstoreAuthAuthCtx != nil {
-				result[name] = security.BearerAuthCtx(name, o.PetstoreAuthAuthCtx)
-
-				continue
-			}
-
 			result[name] = o.BearerAuthenticator(name, o.PetstoreAuthAuth)
 
 		}
@@ -639,10 +617,7 @@ func (o *PetstoreAPI) Serve(builder middleware.Builder) http.Handler {
 	return o.context.APIHandler(builder)
 }
 
-// Init builds the handler cache, so you can recompose the middleware as you see fit.
-//
-// The cache holds the handlers assigned at that point, and Init builds it once: assign every handler before you call
-// Init. A handler assigned later is ignored.
+// Init allows you to just initialize the handler cache, you can then recompose the middleware as you see fit
 func (o *PetstoreAPI) Init() {
 	if len(o.handlers) == 0 {
 		o.initHandlerCache()
@@ -659,11 +634,7 @@ func (o *PetstoreAPI) RegisterProducer(mediaType string, producer runtime.Produc
 	o.customProducers[mediaType] = producer
 }
 
-// AddMiddlewareFor wraps the handler of one operation, given by its method and path, with the middleware from builder.
-//
-// The path is the path of the spec, without basePath. AddMiddlewareFor calls Init, which builds the handler cache from
-// the handlers assigned at that point: assign every handler before you call AddMiddlewareFor. A handler assigned later
-// is ignored.
+// AddMiddlewareFor adds a http middleware to existing handler
 func (o *PetstoreAPI) AddMiddlewareFor(method, path string, builder middleware.Builder) {
 	um := strings.ToUpper(method)
 	if path == "/" {
