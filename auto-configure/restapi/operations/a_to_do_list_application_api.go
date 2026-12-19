@@ -3,7 +3,6 @@
 package operations
 
 import (
-	"context"
 	"fmt"
 	"net/http"
 	"strings"
@@ -118,11 +117,6 @@ type AToDoListApplicationAPI struct {
 	// it performs authentication based on an api key x-todolist-token provided in the header
 	KeyAuth func(string) (any, error)
 
-	// KeyAuthCtx is the variant of KeyAuth that gets the request context and returns the context
-	// passed on to the operation handler. It is nil by default. When set, it takes precedence over KeyAuth
-	// and APIKeyAuthenticator is not used for this scheme.
-	KeyAuthCtx func(context.Context, string) (context.Context, any, error)
-
 	// APIAuthorizer provides access control (ACL/RBAC/ABAC) by providing access to the request and authenticated principal
 	APIAuthorizer runtime.Authorizer
 
@@ -211,7 +205,7 @@ func (o *AToDoListApplicationAPI) Validate() error {
 		unregistered = append(unregistered, "JSONProducer")
 	}
 
-	if o.KeyAuth == nil && o.KeyAuthCtx == nil {
+	if o.KeyAuth == nil {
 		unregistered = append(unregistered, "KeyAuth")
 	}
 
@@ -245,13 +239,8 @@ func (o *AToDoListApplicationAPI) AuthenticatorsFor(schemes map[string]spec.Secu
 	result := make(map[string]runtime.Authenticator)
 	for name := range schemes {
 		if name == "key" {
-			if o.KeyAuthCtx != nil {
-				result[name] = security.APIKeyAuthCtx("x-todolist-token", "header", o.KeyAuthCtx)
-
-				continue
-			}
-
-			result[name] = o.APIKeyAuthenticator("x-todolist-token", "header", o.KeyAuth)
+			scheme := schemes[name]
+			result[name] = o.APIKeyAuthenticator(scheme.Name, scheme.In, o.KeyAuth)
 		}
 	}
 
@@ -362,10 +351,7 @@ func (o *AToDoListApplicationAPI) Serve(builder middleware.Builder) http.Handler
 	return o.context.APIHandler(builder)
 }
 
-// Init builds the handler cache, so you can recompose the middleware as you see fit.
-//
-// The cache holds the handlers assigned at that point, and Init builds it once: assign every handler before you call
-// Init. A handler assigned later is ignored.
+// Init allows you to just initialize the handler cache, you can then recompose the middleware as you see fit
 func (o *AToDoListApplicationAPI) Init() {
 	if len(o.handlers) == 0 {
 		o.initHandlerCache()
@@ -382,11 +368,7 @@ func (o *AToDoListApplicationAPI) RegisterProducer(mediaType string, producer ru
 	o.customProducers[mediaType] = producer
 }
 
-// AddMiddlewareFor wraps the handler of one operation, given by its method and path, with the middleware from builder.
-//
-// The path is the path of the spec, without basePath. AddMiddlewareFor calls Init, which builds the handler cache from
-// the handlers assigned at that point: assign every handler before you call AddMiddlewareFor. A handler assigned later
-// is ignored.
+// AddMiddlewareFor adds a http middleware to existing handler
 func (o *AToDoListApplicationAPI) AddMiddlewareFor(method, path string, builder middleware.Builder) {
 	um := strings.ToUpper(method)
 	if path == "/" {

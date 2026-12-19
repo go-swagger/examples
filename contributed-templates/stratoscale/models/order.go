@@ -19,6 +19,7 @@ import (
 type Order struct {
 
 	// complete
+	// Default: false
 	Complete *bool `json:"complete,omitempty"`
 
 	// ID

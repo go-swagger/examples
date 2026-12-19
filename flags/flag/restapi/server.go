@@ -3,7 +3,6 @@
 package restapi
 
 import (
-	"bytes"
 	"context"
 	"crypto/tls"
 	"crypto/x509"
@@ -23,7 +22,6 @@ import (
 	"time"
 
 	"github.com/go-openapi/runtime/flagext"
-	"github.com/go-openapi/runtime/security"
 	"github.com/go-openapi/swag/netutils"
 
 	"github.com/go-swagger/examples/flags/flag/restapi/operations"
@@ -62,16 +60,15 @@ var (
 	readTimeout  time.Duration
 	writeTimeout time.Duration
 
-	tlsHost              string
-	tlsPort              int
-	tlsListenLimit       int
-	tlsKeepAlive         time.Duration
-	tlsReadTimeout       time.Duration
-	tlsWriteTimeout      time.Duration
-	tlsCertificate       string
-	tlsCertificateKey    string
-	tlsKeyPassphraseFile string
-	tlsCACertificate     string
+	tlsHost           string
+	tlsPort           int
+	tlsListenLimit    int
+	tlsKeepAlive      time.Duration
+	tlsReadTimeout    time.Duration
+	tlsWriteTimeout   time.Duration
+	tlsCertificate    string
+	tlsCertificateKey string
+	tlsCACertificate  string
 )
 
 // StringSliceVar support for flag
@@ -112,8 +109,7 @@ func init() {
 	flag.StringVar(&tlsHost, "tls-host", "localhost", "the IP to listen on")
 	flag.IntVar(&tlsPort, "tls-port", 0, "the port to listen on for secure connections, defaults to a random value")
 	flag.StringVar(&tlsCertificate, "tls-certificate", "", "the certificate file to use for secure connections")
-	flag.StringVar(&tlsCertificateKey, "tls-key", "", "the private key file to use for secure connections")
-	flag.StringVar(&tlsKeyPassphraseFile, "tls-key-passphrase-file", "", "the file with the passphrase of the private key, when the key is encrypted")
+	flag.StringVar(&tlsCertificateKey, "tls-key", "", "the private key file to use for secure connections (without passphrase)")
 	flag.StringVar(&tlsCACertificate, "tls-ca", "", "the certificate authority certificate file to be used with mutual tls auth")
 	flag.IntVar(&tlsListenLimit, "tls-listen-limit", 0, "limit the number of outstanding requests")
 	flag.DurationVar(&tlsKeepAlive, "tls-keep-alive", 3*time.Minute, "sets the TCP keep-alive timeouts on accepted connections. It prunes dead TCP connections ( e.g. closing laptop mid-download)")
@@ -169,7 +165,6 @@ func NewServer(api *operations.SimpleToDoListAPIAPI) *Server {
 	s.TLSPort = intEnvOverride(tlsPort, 0, "TLS_PORT")
 	s.TLSCertificate = stringEnvOverride(tlsCertificate, "", "TLS_CERTIFICATE")
 	s.TLSCertificateKey = stringEnvOverride(tlsCertificateKey, "", "TLS_PRIVATE_KEY")
-	s.TLSKeyPassphraseFile = stringEnvOverride(tlsKeyPassphraseFile, "", "TLS_PRIVATE_KEY_PASSPHRASE_FILE")
 	s.TLSCACertificate = stringEnvOverride(tlsCACertificate, "", "TLS_CA_CERTIFICATE")
 	s.TLSListenLimit = tlsListenLimit
 	s.TLSKeepAlive = tlsKeepAlive
@@ -213,17 +208,16 @@ type Server struct {
 	WriteTimeout time.Duration
 	httpServerL  net.Listener
 
-	TLSHost              string
-	TLSPort              int
-	TLSCertificate       string
-	TLSCertificateKey    string
-	TLSKeyPassphraseFile string
-	TLSCACertificate     string
-	TLSListenLimit       int
-	TLSKeepAlive         time.Duration
-	TLSReadTimeout       time.Duration
-	TLSWriteTimeout      time.Duration
-	httpsServerL         net.Listener
+	TLSHost           string
+	TLSPort           int
+	TLSCertificate    string
+	TLSCertificateKey string
+	TLSCACertificate  string
+	TLSListenLimit    int
+	TLSKeepAlive      time.Duration
+	TLSReadTimeout    time.Duration
+	TLSWriteTimeout   time.Duration
+	httpsServerL      net.Listener
 
 	api          *operations.SimpleToDoListAPIAPI
 	handler      http.Handler
@@ -389,17 +383,8 @@ func (s *Server) Serve() (err error) {
 
 		// build standard config from server options
 		if s.TLSCertificate != "" && s.TLSCertificateKey != "" {
-			var passphrase []byte
-			if s.TLSKeyPassphraseFile != "" {
-				passphrase, err = os.ReadFile(s.TLSKeyPassphraseFile)
-				if err != nil {
-					return err
-				}
-				passphrase = bytes.TrimRight(passphrase, "\r\n")
-			}
-
 			httpsServer.TLSConfig.Certificates = make([]tls.Certificate, 1)
-			httpsServer.TLSConfig.Certificates[0], err = security.LoadX509KeyPair(s.TLSCertificate, s.TLSCertificateKey, passphrase)
+			httpsServer.TLSConfig.Certificates[0], err = tls.LoadX509KeyPair(s.TLSCertificate, s.TLSCertificateKey)
 			if err != nil {
 				return err
 			}
