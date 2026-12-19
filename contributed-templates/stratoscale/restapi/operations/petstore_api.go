@@ -3,7 +3,6 @@
 package operations
 
 import (
-	"context"
 	"fmt"
 	"net/http"
 	"strings"
@@ -161,11 +160,6 @@ type PetstoreAPI struct {
 	// it performs authentication based on an oauth2 bearer token provided in the request
 	RolesAuth func(string, []string) (any, error)
 
-	// RolesAuthCtx is the variant of RolesAuth that gets the request context and returns the context
-	// passed on to the operation handler. It is nil by default. When set, it takes precedence over RolesAuth
-	// and BearerAuthenticator is not used for this scheme.
-	RolesAuthCtx func(context.Context, string, []string) (context.Context, any, error)
-
 	// APIAuthorizer provides access control (ACL/RBAC/ABAC) by providing access to the request and authenticated principal
 	APIAuthorizer runtime.Authorizer
 
@@ -266,7 +260,7 @@ func (o *PetstoreAPI) Validate() error {
 		unregistered = append(unregistered, "JSONProducer")
 	}
 
-	if o.RolesAuth == nil && o.RolesAuthCtx == nil {
+	if o.RolesAuth == nil {
 		unregistered = append(unregistered, "RolesAuth")
 	}
 
@@ -318,12 +312,6 @@ func (o *PetstoreAPI) AuthenticatorsFor(schemes map[string]spec.SecurityScheme) 
 	result := make(map[string]runtime.Authenticator)
 	for name := range schemes {
 		if name == "roles" {
-			if o.RolesAuthCtx != nil {
-				result[name] = security.BearerAuthCtx(name, o.RolesAuthCtx)
-
-				continue
-			}
-
 			result[name] = o.BearerAuthenticator(name, o.RolesAuth)
 		}
 	}
@@ -459,10 +447,7 @@ func (o *PetstoreAPI) Serve(builder middleware.Builder) http.Handler {
 	return o.context.APIHandler(builder)
 }
 
-// Init builds the handler cache, so you can recompose the middleware as you see fit.
-//
-// The cache holds the handlers assigned at that point, and Init builds it once: assign every handler before you call
-// Init. A handler assigned later is ignored.
+// Init allows you to just initialize the handler cache, you can then recompose the middleware as you see fit
 func (o *PetstoreAPI) Init() {
 	if len(o.handlers) == 0 {
 		o.initHandlerCache()
@@ -479,11 +464,7 @@ func (o *PetstoreAPI) RegisterProducer(mediaType string, producer runtime.Produc
 	o.customProducers[mediaType] = producer
 }
 
-// AddMiddlewareFor wraps the handler of one operation, given by its method and path, with the middleware from builder.
-//
-// The path is the path of the spec, without basePath. AddMiddlewareFor calls Init, which builds the handler cache from
-// the handlers assigned at that point: assign every handler before you call AddMiddlewareFor. A handler assigned later
-// is ignored.
+// AddMiddlewareFor adds a http middleware to existing handler
 func (o *PetstoreAPI) AddMiddlewareFor(method, path string, builder middleware.Builder) {
 	um := strings.ToUpper(method)
 	if path == "/" {

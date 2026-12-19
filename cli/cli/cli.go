@@ -3,12 +3,15 @@
 package cli
 
 import (
+	"encoding/json"
 	"fmt"
 	"log"
 	"os"
 	"path"
 	"path/filepath"
+	"strings"
 
+	"github.com/go-openapi/go-yaml/codec"
 	"github.com/go-openapi/runtime"
 	httptransport "github.com/go-openapi/runtime/client"
 	"github.com/go-openapi/strfmt"
@@ -29,6 +32,9 @@ var (
 	// dry run flag
 	dryRun bool
 
+	// output format for command results: "json" (default) or "yaml"
+	outputFormat = "json"
+
 	// name of the executable
 	exeName = filepath.Base(os.Args[0])
 )
@@ -39,6 +45,24 @@ func logDebugf(format string, v ...any) {
 		return
 	}
 	log.Printf(format, v...)
+}
+
+// marshalCLIOutput renders a command result in the format selected by --output.
+//
+// YAML is converted from the JSON encoding, so field names and numbers stay as encoding/json wrote them.
+func marshalCLIOutput(v any) ([]byte, error) {
+	raw, err := json.Marshal(v)
+	if err != nil {
+		return nil, err
+	}
+	switch strings.ToLower(strings.TrimSpace(outputFormat)) {
+	case "", "json":
+		return raw, nil
+	case "yaml", "yml":
+		return codec.FromJSON(raw)
+	default:
+		return nil, fmt.Errorf("unsupported output format %q: supported formats are \"json\" and \"yaml\"", outputFormat)
+	}
 }
 
 // depth of recursion to construct model flags
@@ -100,6 +124,8 @@ func MakeRootCmd() (*cobra.Command, error) {
 	rootCmd.PersistentFlags().StringVar(&configFile, "config", "", "config file path")
 	// configure dry run flag
 	rootCmd.PersistentFlags().BoolVar(&dryRun, "dry-run", false, "do not send the request to server")
+	// configure command result format. The wire format stays the one declared by the spec.
+	rootCmd.PersistentFlags().StringVarP(&outputFormat, "output", "o", "json", "output format, supported are \"json\" or \"yaml\"")
 
 	// register security flags
 	if err := registerAuthInoWriterFlags(rootCmd); err != nil {

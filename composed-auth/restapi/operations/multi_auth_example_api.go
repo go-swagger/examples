@@ -3,7 +3,6 @@
 package operations
 
 import (
-	"context"
 	"fmt"
 	"net/http"
 	"strings"
@@ -168,37 +167,17 @@ type MultiAuthExampleAPI struct {
 	// it performs authentication based on an oauth2 bearer token provided in the request
 	HasRoleAuth func(string, []string) (*models.Principal, error)
 
-	// HasRoleAuthCtx is the variant of HasRoleAuth that gets the request context and returns the context
-	// passed on to the operation handler. It is nil by default. When set, it takes precedence over HasRoleAuth
-	// and BearerAuthenticator is not used for this scheme.
-	HasRoleAuthCtx func(context.Context, string, []string) (context.Context, *models.Principal, error)
-
 	// IsRegisteredAuth registers a function that takes username and password and returns a principal
 	// it performs authentication with basic auth
 	IsRegisteredAuth func(string, string) (*models.Principal, error)
-
-	// IsRegisteredAuthCtx is the variant of IsRegisteredAuth that gets the request context and returns the context
-	// passed on to the operation handler. It is nil by default. When set, it takes precedence over IsRegisteredAuth
-	// and BasicAuthenticator is not used for this scheme.
-	IsRegisteredAuthCtx func(context.Context, string, string) (context.Context, *models.Principal, error)
 
 	// IsResellerAuth registers a function that takes a token and returns a principal
 	// it performs authentication based on an api key X-Custom-Key provided in the header
 	IsResellerAuth func(string) (*models.Principal, error)
 
-	// IsResellerAuthCtx is the variant of IsResellerAuth that gets the request context and returns the context
-	// passed on to the operation handler. It is nil by default. When set, it takes precedence over IsResellerAuth
-	// and APIKeyAuthenticator is not used for this scheme.
-	IsResellerAuthCtx func(context.Context, string) (context.Context, *models.Principal, error)
-
 	// IsResellerQueryAuth registers a function that takes a token and returns a principal
 	// it performs authentication based on an api key CustomKeyAsQuery provided in the query
 	IsResellerQueryAuth func(string) (*models.Principal, error)
-
-	// IsResellerQueryAuthCtx is the variant of IsResellerQueryAuth that gets the request context and returns the context
-	// passed on to the operation handler. It is nil by default. When set, it takes precedence over IsResellerQueryAuth
-	// and APIKeyAuthenticator is not used for this scheme.
-	IsResellerQueryAuthCtx func(context.Context, string) (context.Context, *models.Principal, error)
 
 	// APIAuthorizer provides access control (ACL/RBAC/ABAC) by providing access to the request and authenticated principal
 	APIAuthorizer runtime.Authorizer
@@ -290,16 +269,16 @@ func (o *MultiAuthExampleAPI) Validate() error {
 		unregistered = append(unregistered, "JSONProducer")
 	}
 
-	if o.HasRoleAuth == nil && o.HasRoleAuthCtx == nil {
+	if o.HasRoleAuth == nil {
 		unregistered = append(unregistered, "HasRoleAuth")
 	}
-	if o.IsRegisteredAuth == nil && o.IsRegisteredAuthCtx == nil {
+	if o.IsRegisteredAuth == nil {
 		unregistered = append(unregistered, "IsRegisteredAuth")
 	}
-	if o.IsResellerAuth == nil && o.IsResellerAuthCtx == nil {
+	if o.IsResellerAuth == nil {
 		unregistered = append(unregistered, "IsResellerAuth")
 	}
-	if o.IsResellerQueryAuth == nil && o.IsResellerQueryAuthCtx == nil {
+	if o.IsResellerQueryAuth == nil {
 		unregistered = append(unregistered, "IsResellerQueryAuth")
 	}
 
@@ -337,54 +316,24 @@ func (o *MultiAuthExampleAPI) AuthenticatorsFor(schemes map[string]spec.Security
 	for name := range schemes {
 		switch name {
 		case "hasRole":
-			if o.HasRoleAuthCtx != nil {
-				result[name] = security.BearerAuthCtx(name, func(ctx context.Context, token string, scopes []string) (context.Context, any, error) {
-					return o.HasRoleAuthCtx(ctx, token, scopes)
-				})
-
-				continue
-			}
-
 			result[name] = o.BearerAuthenticator(name, func(token string, scopes []string) (any, error) {
 				return o.HasRoleAuth(token, scopes)
 			})
 
 		case "isRegistered":
-			if o.IsRegisteredAuthCtx != nil {
-				result[name] = security.BasicAuthCtx(func(ctx context.Context, username, password string) (context.Context, any, error) {
-					return o.IsRegisteredAuthCtx(ctx, username, password)
-				})
-
-				continue
-			}
-
 			result[name] = o.BasicAuthenticator(func(username, password string) (any, error) {
 				return o.IsRegisteredAuth(username, password)
 			})
 
 		case "isReseller":
-			if o.IsResellerAuthCtx != nil {
-				result[name] = security.APIKeyAuthCtx("X-Custom-Key", "header", func(ctx context.Context, token string) (context.Context, any, error) {
-					return o.IsResellerAuthCtx(ctx, token)
-				})
-
-				continue
-			}
-
-			result[name] = o.APIKeyAuthenticator("X-Custom-Key", "header", func(token string) (any, error) {
+			scheme := schemes[name]
+			result[name] = o.APIKeyAuthenticator(scheme.Name, scheme.In, func(token string) (any, error) {
 				return o.IsResellerAuth(token)
 			})
 
 		case "isResellerQuery":
-			if o.IsResellerQueryAuthCtx != nil {
-				result[name] = security.APIKeyAuthCtx("CustomKeyAsQuery", "query", func(ctx context.Context, token string) (context.Context, any, error) {
-					return o.IsResellerQueryAuthCtx(ctx, token)
-				})
-
-				continue
-			}
-
-			result[name] = o.APIKeyAuthenticator("CustomKeyAsQuery", "query", func(token string) (any, error) {
+			scheme := schemes[name]
+			result[name] = o.APIKeyAuthenticator(scheme.Name, scheme.In, func(token string) (any, error) {
 				return o.IsResellerQueryAuth(token)
 			})
 
@@ -502,10 +451,7 @@ func (o *MultiAuthExampleAPI) Serve(builder middleware.Builder) http.Handler {
 	return o.context.APIHandler(builder)
 }
 
-// Init builds the handler cache, so you can recompose the middleware as you see fit.
-//
-// The cache holds the handlers assigned at that point, and Init builds it once: assign every handler before you call
-// Init. A handler assigned later is ignored.
+// Init allows you to just initialize the handler cache, you can then recompose the middleware as you see fit
 func (o *MultiAuthExampleAPI) Init() {
 	if len(o.handlers) == 0 {
 		o.initHandlerCache()
@@ -522,11 +468,7 @@ func (o *MultiAuthExampleAPI) RegisterProducer(mediaType string, producer runtim
 	o.customProducers[mediaType] = producer
 }
 
-// AddMiddlewareFor wraps the handler of one operation, given by its method and path, with the middleware from builder.
-//
-// The path is the path of the spec, without basePath. AddMiddlewareFor calls Init, which builds the handler cache from
-// the handlers assigned at that point: assign every handler before you call AddMiddlewareFor. A handler assigned later
-// is ignored.
+// AddMiddlewareFor adds a http middleware to existing handler
 func (o *MultiAuthExampleAPI) AddMiddlewareFor(method, path string, builder middleware.Builder) {
 	um := strings.ToUpper(method)
 	if path == "/" {
