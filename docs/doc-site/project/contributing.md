@@ -9,12 +9,12 @@ docs, triaging bugs, and adding test coverage all help. These guidelines are the
 standard ones shared across every `go-openapi` and `go-swagger` repository; if
 you've contributed to a Go project on GitHub before, you'll feel at home.
 
-{{% notice tip %}}
+{{% callout tip %}}
 Authoritative sources:
 [`.github/CONTRIBUTING.md`](https://github.com/go-swagger/examples/blob/master/.github/CONTRIBUTING.md)
 and [`docs/STYLE.md`](https://github.com/go-swagger/examples/blob/master/docs/STYLE.md).
 This page summarizes the essentials.
-{{% /notice %}}
+{{% /callout %}}
 
 ## Git flow
 

@@ -6,4 +6,4 @@ description: |
   client tool from the same spec.
 ---
 
-{{< children type="card" description="true" >}}
+{{% pages display="cards" description="true" %}}

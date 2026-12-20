@@ -6,13 +6,13 @@ weight: 5
 
 {{% badge style="orange" %}}PUT{{% /badge %}} `/api/v2/pet`
 
-{{% notice style="info" title="Authentication" icon="lock" %}}
+{{% callout style="info" title="Authentication" icon="lock" %}}
 
 One of:
 
 * roles (`admin`)
 * keys
-{{% /notice %}}
+{{% /callout %}}
 
 ## Parameters
 

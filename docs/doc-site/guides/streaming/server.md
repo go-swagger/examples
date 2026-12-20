@@ -9,10 +9,10 @@ generate a server that streams. The **stream-server** example is a countdown API
 `GET /elapse/{length}` emits one newline-delimited JSON object per second until it
 reaches zero.
 
-{{% notice tip %}}
+{{% callout tip %}}
 Source: [`stream-server/`](https://github.com/go-swagger/examples/tree/master/stream-server).
 Generated with `swagger generate server --spec ./swagger.yml`.
-{{% /notice %}}
+{{% /callout %}}
 
 ## Declaring a streaming response
 

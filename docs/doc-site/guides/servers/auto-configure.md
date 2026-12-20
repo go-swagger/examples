@@ -10,10 +10,10 @@ Normally you edit `configure_*.go` by hand to attach each handler. The
 emits the wiring for you. Every operation is routed to a method on your
 implementation — no hand-editing of a configure file.
 
-{{% notice tip %}}
+{{% callout tip %}}
 Source: [`auto-configure/`](https://github.com/go-swagger/examples/tree/master/auto-configure).
 Generated with `swagger generate server --name AToDoListApplication --spec ./swagger.yml --implementation-package github.com/go-swagger/examples/auto-configure/implementation --principal any`.
-{{% /notice %}}
+{{% /callout %}}
 
 ## The generated contract
 

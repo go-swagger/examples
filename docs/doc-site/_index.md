@@ -79,4 +79,4 @@ Issues and pull requests welcome. See [project/](./project/) for guidelines.
 
 ---
 
-{{< children type="card" description="true" >}}
+{{% pages display="cards" description="true" %}}

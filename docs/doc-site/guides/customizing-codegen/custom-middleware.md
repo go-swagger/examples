@@ -10,13 +10,13 @@ security response headers and Prometheus metrics — into a generated server usi
 only the hook points codegen already leaves for you. **No `--exclude-main` and no
 custom router required.**
 
-{{% notice tip %}}
+{{% callout tip %}}
 Source: [`middleware/`](https://github.com/go-swagger/examples/tree/master/middleware).
 Generated with `swagger generate server -A Greeter -f ./swagger.yml`. Answers
 go-swagger issues [#2683](https://github.com/go-swagger/go-swagger/issues/2683)
 (security headers) and [#1120](https://github.com/go-swagger/go-swagger/issues/1120)
 (a `/metrics` endpoint).
-{{% /notice %}}
+{{% /callout %}}
 
 ## Two extension points
 

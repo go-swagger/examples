@@ -9,10 +9,10 @@ This is the starting point for security in a generated server. A
 implement, and — when you generate with a typed principal — every protected
 handler receives that principal as a typed argument.
 
-{{% notice tip %}}
+{{% callout tip %}}
 Source: [`authentication/`](https://github.com/go-swagger/examples/tree/master/authentication).
 Generated with `swagger generate server --name AuthSample --spec ./swagger.yml --principal models.Principal`.
-{{% /notice %}}
+{{% /callout %}}
 
 ## Declaring the scheme
 

@@ -9,11 +9,11 @@ the full **OAuth2 access-code handshake** — redirecting the user to an identit
 provider (Google), receiving a callback, exchanging the code for a token, then
 using that token to authenticate API calls.
 
-{{% notice tip %}}
+{{% callout tip %}}
 Source: [`oauth2/`](https://github.com/go-swagger/examples/tree/master/oauth2).
 Generated with `swagger generate server --name oauthSample --spec ./swagger.yml --principal models.Principal`.
 The handshake lives in the hand-written `restapi/implementation.go`.
-{{% /notice %}}
+{{% /callout %}}
 
 ## The scheme
 
@@ -24,11 +24,11 @@ actual handshake:
 
 {{< code file="oauth2/swagger.yml" lang="yaml" region="security" >}}
 
-{{% notice note %}}
+{{% callout note %}}
 go-swagger does not implement the OAuth2 workflow for you: the generator produces
 the authenticator hook and the routing, but the redirect/callback/exchange dance
 is application code. That's exactly what this example provides.
-{{% /notice %}}
+{{% /callout %}}
 
 ## Step 1 — redirect to the provider
 

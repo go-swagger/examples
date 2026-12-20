@@ -6,10 +6,10 @@ description: |
   security requirements, and a full OAuth2 access-code handshake.
 ---
 
-{{% notice info %}}
+{{% callout info %}}
 These examples wire authentication into **generated** servers. Looking to
 hand-wire auth on an untyped runtime server instead? See the
 [runtime auth examples](https://go-openapi.github.io/runtime/usage/examples/auth/).
-{{% /notice %}}
+{{% /callout %}}
 
-{{< children type="card" description="true" >}}
+{{% pages display="cards" description="true" %}}

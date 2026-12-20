@@ -6,13 +6,13 @@ weight: 1
 
 {{% badge style="green" %}}POST{{% /badge %}} `/api/v2/pet`
 
-{{% notice style="info" title="Authentication" icon="lock" %}}
+{{% callout style="info" title="Authentication" icon="lock" %}}
 
 One of:
 
 * roles (`admin`)
 * keys
-{{% /notice %}}
+{{% /callout %}}
 
 ## Parameters
 

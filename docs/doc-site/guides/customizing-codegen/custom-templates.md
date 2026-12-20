@@ -9,11 +9,11 @@ go-swagger renders code from Go templates, and you can swap in your own. The
 option — a community template set that produces a different, interface-first
 shape optimized for testability.
 
-{{% notice tip %}}
+{{% callout tip %}}
 Source: [`contributed-templates/stratoscale/`](https://github.com/go-swagger/examples/tree/master/contributed-templates/stratoscale).
 Generated with `swagger generate server -A Petstore --template stratoscale` (and the
 matching `swagger generate client --template stratoscale`).
-{{% /notice %}}
+{{% /callout %}}
 
 ## What the template changes
 

@@ -1,7 +1,7 @@
 baseURL: https://goswagger.io/examples/
 title: go-swagger examples
 theme: hugo-relearn
-languageCode: en-us
+locale: en-us
 
 # Enable features
 enableEmoji: true
@@ -65,22 +65,22 @@ module:
     # root so pages embed the actual generated/hand-written source. The mounted
     # path is root-relative, so it matches the file's true path on GitHub — the
     # `code` shortcode's source link uses `examplesSourcePrefix` (empty here).
-    # includeFiles/excludeFiles are the real Hugo mount keys; excludeFiles keeps
-    # worktrees, the doc-site tooling and VCS metadata out of the asset graph.
+    # The negated patterns keep worktrees, the doc-site tooling and VCS metadata
+    # out of the asset graph. Hugo wants them before the patterns they limit, with
+    # a space after the "!".
     - source: '../../..'
       target: assets/examples
-      includeFiles:
+      files:
+        - '! .git/**'
+        - '! .worktrees/**'
+        - '! hack/**'
+        - '! docs/**'
+        - '! **/vendor/**'
         - '**/*.go'
         - '**/*.json'
         - '**/*.yaml'
         - '**/*.yml'
         - '**/*.gotmpl'
-      excludeFiles:
-        - '.git/**'
-        - '.worktrees/**'
-        - 'hack/**'
-        - 'docs/**'
-        - '**/vendor/**'
 
     # Custom SCSS (for theme customization) + logo
     - source: themes/examples-assets
@@ -93,7 +93,8 @@ module:
 # Relearn theme parameters
 params:
   editURL: 'https://github.com/go-swagger/examples/edit/master/'
-  externalLinkTarget: _blank
+  link:
+    externalTarget: _blank
 
   # Repository info
   sourceRepository: 'https://github.com/go-swagger/examples'

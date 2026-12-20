@@ -11,10 +11,10 @@ nested resources, composition, arrays, file uploads, and multiple security
 schemes. It's the best example to see what the generator produces for a
 non-trivial contract.
 
-{{% notice tip %}}
+{{% callout tip %}}
 Source: [`task-tracker/`](https://github.com/go-swagger/examples/tree/master/task-tracker).
 Generated with `swagger generate server --name TaskTracker --spec ./swagger.yml --principal any`.
-{{% /notice %}}
+{{% /callout %}}
 
 ## The API surface
 

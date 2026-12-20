@@ -6,4 +6,4 @@ description: |
   flags, plugging in net/http middleware, alias compatibility, and documentation sites.
 ---
 
-{{< children type="card" description="true" >}}
+{{% pages display="cards" description="true" %}}

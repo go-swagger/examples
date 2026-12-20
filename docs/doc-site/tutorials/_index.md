@@ -7,4 +7,4 @@ description: |
   with the todo-list to generate both a server and a client.
 ---
 
-{{< children type="card" description="true" >}}
+{{% pages display="cards" description="true" %}}

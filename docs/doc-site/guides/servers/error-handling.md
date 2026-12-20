@@ -10,11 +10,11 @@ error responses yourself (`NewAddOneDefault(500).WithPayload(...)`). The
 `--return-errors` so handlers may return a plain `error`, and install a single
 custom error handler that shapes every error response in one place.
 
-{{% notice tip %}}
+{{% callout tip %}}
 Source: [`todo-list-errors/`](https://github.com/go-swagger/examples/tree/master/todo-list-errors).
 Generated with `swagger generate server -A TodoList -f ./swagger.yml --return-errors`
 (the `//go:generate` line in `configure_todo_list.go` uses the long-form flags).
-{{% /notice %}}
+{{% /callout %}}
 
 ## Handlers that return an error
 

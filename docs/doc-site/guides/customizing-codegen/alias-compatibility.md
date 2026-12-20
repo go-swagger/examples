@@ -4,21 +4,21 @@ weight: 5
 description: "Type-alias compatibility in generated code"
 ---
 
-{{% notice info %}}
+{{% callout info %}}
 This example runs the *other* direction — **code → spec** (`swagger generate
 spec`), not spec → code. That code-first workflow is the subject of the
 [go-openapi/codescan](https://go-openapi.github.io/codescan/) site; it lives here
 only because the repo hosts the example. The rest of this site is spec-first
 codegen.
-{{% /notice %}}
+{{% /callout %}}
 
 The **alias-compatibility** example shows how a Go **type alias** is reflected
 when you generate a spec *from* Go code, and how the `--transparent-aliases` flag
 controls it.
 
-{{% notice tip %}}
+{{% callout tip %}}
 Source: [`alias-compatibility/`](https://github.com/go-swagger/examples/tree/master/alias-compatibility).
-{{% /notice %}}
+{{% /callout %}}
 
 ## The aliases
 

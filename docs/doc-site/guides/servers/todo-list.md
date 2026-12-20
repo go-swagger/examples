@@ -12,11 +12,11 @@ edit.
 Prefer a step-by-step build? Start with the [todo-list tutorial](../../../tutorials/todo-list/).
 This page is the reference tour of the finished example.
 
-{{% notice tip %}}
+{{% callout tip %}}
 Source: [`todo-list/`](https://github.com/go-swagger/examples/tree/master/todo-list).
 Regenerate with `go run ./hack/tools regen` (or the `//go:generate` directive in
 `restapi/configure_todo_list.go`).
-{{% /notice %}}
+{{% /callout %}}
 
 ## The spec
 

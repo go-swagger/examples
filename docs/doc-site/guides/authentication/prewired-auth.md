@@ -8,11 +8,11 @@ With `--with-auth`, go-swagger generates the authentication code of the server a
 example uses both, for a spec with six security schemes: basic, a session cookie, two API keys, OAuth2 client credentials,
 and a client certificate.
 
-{{% notice tip %}}
+{{% callout tip %}}
 Source: [`prewired-auth/`](https://github.com/go-swagger/examples/tree/master/prewired-auth).
 Generated with `swagger generate server` and `swagger generate client`, both with
 `--name Parcels --spec ./swagger.yml --principal models.Principal --with-auth`. The flag needs go-swagger v0.38.0.
-{{% /notice %}}
+{{% /callout %}}
 
 ## The spec
 
@@ -111,10 +111,10 @@ go run ./demo
 The demo calls the operations with six clients: without a credential, as a customer with a password or with a session, as a
 partner with and without the scope `parcels:write`, and as a carrier.
 
-{{% notice warning %}}
+{{% callout warning %}}
 The credentials are constants, and the token server and the certificate authority are stand-ins, so that the example runs on its own. See the
 [README](https://github.com/go-swagger/examples/tree/master/prewired-auth#before-you-copy-this) before you copy it.
-{{% /notice %}}
+{{% /callout %}}
 
 ## Related
 

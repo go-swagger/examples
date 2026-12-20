@@ -8,13 +8,13 @@ weight: 3
 
 For valid response try integer IDs with positive integer value. Negative or non-integer values will generate API errors
 
-{{% notice style="info" title="Authentication" icon="lock" %}}
+{{% callout style="info" title="Authentication" icon="lock" %}}
 
 One of:
 
 * roles (`admin`)
 * keys
-{{% /notice %}}
+{{% /callout %}}
 
 ## Parameters
 

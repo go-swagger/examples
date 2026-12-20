@@ -7,11 +7,11 @@ description: "Apache-2.0 license"
 The `go-swagger/examples` repository is licensed under the **Apache License,
 Version 2.0**.
 
-{{% notice tip %}}
+{{% callout tip %}}
 Full text: [`LICENSE`](https://github.com/go-swagger/examples/blob/master/LICENSE)
 in the repository, or the canonical
 [apache.org/licenses/LICENSE-2.0](https://www.apache.org/licenses/LICENSE-2.0).
-{{% /notice %}}
+{{% /callout %}}
 
 ## SPDX headers
 

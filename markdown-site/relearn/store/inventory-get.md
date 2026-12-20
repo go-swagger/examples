@@ -6,13 +6,13 @@ weight: 1
 
 {{% badge style="blue" %}}GET{{% /badge %}} `/api/v2/store/inventory`
 
-{{% notice style="info" title="Authentication" icon="lock" %}}
+{{% callout style="info" title="Authentication" icon="lock" %}}
 
 One of:
 
 * roles (`admin`)
 * keys
-{{% /notice %}}
+{{% /callout %}}
 
 ## Responses
 

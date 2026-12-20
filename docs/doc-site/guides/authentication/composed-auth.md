@@ -9,11 +9,11 @@ mixes four — basic auth, an API key (by header *or* query), and scoped JWT
 tokens — and composes them per operation with **AND** and **OR** semantics. It's
 the reference for anything beyond a single authenticator.
 
-{{% notice tip %}}
+{{% callout tip %}}
 Source: [`composed-auth/`](https://github.com/go-swagger/examples/tree/master/composed-auth).
 Generated with `swagger generate server --name multi-auth-example --spec ./swagger.yml --principal models.Principal`.
 The `restapi/configure_*.go` and `auth/authorizers.go` files are hand-written.
-{{% /notice %}}
+{{% /callout %}}
 
 ## Four schemes
 

@@ -10,10 +10,10 @@ another package, or a shared domain type. The **external-types** example shows h
 `x-go-type` binds a schema to an externally defined Go type instead of generating
 one.
 
-{{% notice tip %}}
+{{% callout tip %}}
 Source: [`external-types/`](https://github.com/go-swagger/examples/tree/master/external-types).
 See also the go-swagger [external types reference](https://goswagger.io/go-swagger/use/models/schemas/#external-types).
-{{% /notice %}}
+{{% /callout %}}
 
 ## The `x-go-type` extension
 
@@ -48,11 +48,11 @@ The example exercises the full range of external-type use cases:
 - annotation *hints* to resolve nullable/struct-vs-interface questions and to skip
   validation of an external type.
 
-{{% notice note %}}
+{{% callout note %}}
 The example spec adds an `additionalItems` clause to demonstrate tuples, which
 makes it not strictly valid against the Swagger 2.0 meta-schema — intentional, to
 show the tuple binding.
-{{% /notice %}}
+{{% /callout %}}
 
 ## Related
 
