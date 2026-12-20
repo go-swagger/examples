@@ -11,4 +11,4 @@ Browse by concern. Every guide maps to a directory in the
 [go-swagger/examples](https://github.com/go-swagger/examples) repository, so you can
 clone it and run the code alongside the page.
 
-{{< children type="card" description="true" >}}
+{{% pages display="cards" description="true" %}}

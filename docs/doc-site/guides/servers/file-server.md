@@ -8,11 +8,11 @@ The **file-server** example demonstrates a file-upload endpoint: how the spec's
 `type: file` maps onto the generated server and client, and how the runtime
 surfaces the uploaded file to your handler.
 
-{{% notice tip %}}
+{{% callout tip %}}
 Source: [`file-server/`](https://github.com/go-swagger/examples/tree/master/file-server).
 Build the server under `restapi/cmd/file-upload-server`, then run the client with
 `go run upload_file.go swagger.yml`.
-{{% /notice %}}
+{{% /callout %}}
 
 ## The spec
 

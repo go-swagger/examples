@@ -9,12 +9,12 @@ client: it reads flags and arguments, builds the operation parameters, calls the
 server, and prints the response. It's built on [cobra](https://github.com/spf13/cobra)
 and [viper](https://github.com/spf13/viper), with shell-completion support.
 
-{{% notice tip %}}
+{{% callout tip %}}
 Source: [`cli/`](https://github.com/go-swagger/examples/tree/master/cli).
 Generated with `swagger generate cli --spec ./swagger.yml --cli-app-name todoctl`.
 It targets the same spec as [auto-configure](../../servers/auto-configure/), so you
 can run that server and drive it from this CLI.
-{{% /notice %}}
+{{% /callout %}}
 
 ## Command layout
 
@@ -78,10 +78,10 @@ Shell completions (bash, zsh, fish, PowerShell) come for free from cobra:
 $ source <(./todoctl completion bash)
 ```
 
-{{% notice note %}}
+{{% callout note %}}
 The CLI generator is under active development. A few spec shapes aren't covered
 yet — arrays/maps in a body, and enums in help text and completions.
-{{% /notice %}}
+{{% /callout %}}
 
 ## Related
 

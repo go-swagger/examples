@@ -9,10 +9,10 @@ example is that spec run through `swagger generate server` — a complete server
 scaffold for a multi-resource API, useful as a reference for what a "full" spec
 produces.
 
-{{% notice tip %}}
+{{% callout tip %}}
 Source: [`generated/`](https://github.com/go-swagger/examples/tree/master/generated).
 Generated with `swagger generate server --name Petstore --spec ./swagger-petstore.json --principal any`.
-{{% /notice %}}
+{{% /callout %}}
 
 ## Three resource groups
 

@@ -8,13 +8,13 @@ weight: 4
 
 For valid response try integer IDs with value >= 1 and <= 10. Other values return an error
 
-{{% notice style="info" title="Authentication" icon="lock" %}}
+{{% callout style="info" title="Authentication" icon="lock" %}}
 
 One of:
 
 * roles (`admin`)
 * keys
-{{% /notice %}}
+{{% /callout %}}
 
 ## Parameters
 

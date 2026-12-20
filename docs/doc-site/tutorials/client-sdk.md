@@ -14,14 +14,14 @@ client and the leaner **stratoscale** contributed template) and see how the
 generated signature copes with two spec shapes that trip people up: an operation
 with **multiple success responses**, and one with **no default response**.
 
-{{% notice info %}}
+{{% callout info %}}
 You'll need the `swagger` CLI on your `PATH` — see
 [goswagger.io](https://goswagger.io/go-swagger/install/). The finished code lives
 under [`tutorials/client/`](https://github.com/go-swagger/examples/tree/master/tutorials/client)
 in the examples repository. For a side-by-side *reference* comparison of the two
 flavors, see the [generated client SDK guide](../../guides/clients-and-cli/generated-client/);
 this page is the hands-on walkthrough.
-{{% /notice %}}
+{{% /callout %}}
 
 ## Step 1 — the spec
 

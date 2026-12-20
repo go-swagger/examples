@@ -6,10 +6,10 @@ weight: 4
 
 {{% badge style="blue" %}}GET{{% /badge %}} `/api/v2/pet`
 
-{{% notice style="info" title="Authentication" icon="lock" %}}
+{{% callout style="info" title="Authentication" icon="lock" %}}
 
 * roles (`admin`, `member`)
-{{% /notice %}}
+{{% /callout %}}
 
 ## Parameters
 

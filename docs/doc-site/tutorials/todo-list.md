@@ -11,14 +11,14 @@ focus on the go-swagger pieces. Here we build the **server**; when you're done,
 head to the [client SDK tutorial](../client-sdk/) to generate a typed client
 against the same spec.
 
-{{% notice info %}}
+{{% callout info %}}
 You'll need the `swagger` CLI on your `PATH`. See
 [goswagger.io](https://goswagger.io/go-swagger/install/) for installation, and the
 [command reference](https://goswagger.io/go-swagger/usage/) for the full set of
 generate options. The finished code for each stage of this tutorial lives under
 [`tutorials/todo-list/`](https://github.com/go-swagger/examples/tree/master/tutorials/todo-list)
 in the examples repository (`server-1`, `server-2`, `server-complete`).
-{{% /notice %}}
+{{% /callout %}}
 
 To create your application start with `swagger init`:
 

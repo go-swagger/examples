@@ -6,4 +6,4 @@ description: |
   examples are kept in sync with go-swagger.
 ---
 
-{{< children type="card" description="true" >}}
+{{% pages display="cards" description="true" %}}

@@ -10,10 +10,10 @@ handler returning a generic `middleware.Responder` — which lets you hand back
 own **responder interface**. The compiler then enforces that a handler can only
 return responses declared for that operation.
 
-{{% notice tip %}}
+{{% callout tip %}}
 Source: [`todo-list-strict/`](https://github.com/go-swagger/examples/tree/master/todo-list-strict).
 Generated with `swagger generate server -A todo-list -f ./swagger.yml --strict-responders --regenerate-configureapi`.
-{{% /notice %}}
+{{% /callout %}}
 
 ## The generated responder interface
 

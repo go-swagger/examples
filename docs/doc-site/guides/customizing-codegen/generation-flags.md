@@ -9,11 +9,11 @@ it parses command-line options and whether it carries the spec inside the binary
 The **flags** example generates the *same* API six ways so you can compare the
 results side by side.
 
-{{% notice tip %}}
+{{% callout tip %}}
 Source: [`flags/`](https://github.com/go-swagger/examples/tree/master/flags).
 Six sub-packages (`pflag/`, `flag/`, `go-flags/` and their `x…` variants) are
 each generated from one `swagger.yml` with a different flag combination.
-{{% /notice %}}
+{{% /callout %}}
 
 ## `--flag-strategy` — how the server parses CLI options
 

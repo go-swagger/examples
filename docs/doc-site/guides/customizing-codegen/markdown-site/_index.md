@@ -12,10 +12,10 @@ introduction to custom templates.
 
 **[Browse the result](petstore/)**: the pages below this one are generated.
 
-{{% notice tip %}}
+{{% callout tip %}}
 Source: [`markdown-site/`](https://github.com/go-swagger/examples/tree/master/markdown-site).
 See also the [usage page](https://goswagger.io/go-swagger/usage/generate_markdown_site/) of the command.
-{{% /notice %}}
+{{% /callout %}}
 
 ## 1. Generate the pages
 
@@ -56,7 +56,7 @@ the table in the [page of a tag](petstore/pet/).
 
 {{< code file="markdown-site/templates/markdown/site/response.gotmpl" lang="go-html-template" >}}
 
-`operation.gotmpl` puts the tabs together. It also shows the authentication in a notice:
+`operation.gotmpl` puts the tabs together. It also shows the authentication in a callout:
 
 {{< code file="markdown-site/templates/markdown/site/operation.gotmpl" lang="go-html-template" >}}
 

@@ -6,4 +6,4 @@ description: |
   strict handlers, custom error handling, file upload/download and CRUD APIs.
 ---
 
-{{< children type="card" description="true" >}}
+{{% pages display="cards" description="true" %}}

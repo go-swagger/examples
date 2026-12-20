@@ -10,13 +10,13 @@ types. The **tutorials/client** example generates that SDK in two flavors from
 one spec — the **classic** go-swagger client and the **stratoscale** contributed
 template — so you can compare the ergonomics.
 
-{{% notice tip %}}
+{{% callout tip %}}
 Source: [`tutorials/client/`](https://github.com/go-swagger/examples/tree/master/tutorials/client).
 Two client packages are generated from one `swagger.yml`:
 
 - classic — `swagger generate client -A TodoList --spec swagger.yml --client-package classic-client`
 - stratoscale — the same, plus `--template stratoscale` (reusing `--existing-models`).
-{{% /notice %}}
+{{% /callout %}}
 
 ## Classic client
 

@@ -6,4 +6,4 @@ description: |
   consumes the stream.
 ---
 
-{{< children type="card" description="true" >}}
+{{% pages display="cards" description="true" %}}

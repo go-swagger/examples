@@ -13,11 +13,11 @@ hand-written layer that wires configuration and handlers around that core.
 That's what `--exclude-main` is for. This tutorial builds a tiny *greeter* server
 that way.
 
-{{% notice info %}}
+{{% callout info %}}
 You'll need the `swagger` CLI on your `PATH` — see
 [goswagger.io](https://goswagger.io/go-swagger/install/). The finished code lives
 under [`tutorials/custom-server/`](https://github.com/go-swagger/examples/tree/master/tutorials/custom-server).
-{{% /notice %}}
+{{% /callout %}}
 
 ## Step 1 — the spec
 

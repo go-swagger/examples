@@ -9,12 +9,12 @@ into a typed payload. To consume a stream you override that behavior — swap th
 consumer, and either buffer the whole thing or read it chunk-by-chunk. Two
 examples show both approaches.
 
-{{% notice tip %}}
+{{% callout tip %}}
 Sources: [`stream-server/elapsed_client.go`](https://github.com/go-swagger/examples/blob/master/stream-server/elapsed_client.go)
 (non-blocking, pairs with the [streaming server](../server/)) and
 [`stream-client/jigsaw.go`](https://github.com/go-swagger/examples/blob/master/stream-client/jigsaw.go)
 (blocking, against an external server).
-{{% /notice %}}
+{{% /callout %}}
 
 ## Why the default doesn't stream
 
