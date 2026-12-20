@@ -6,9 +6,9 @@ package auth
 
 import (
 	"context"
-	"crypto/sha256"
-	"crypto/subtle"
 	"crypto/x509/pkix"
+
+	"golang.org/x/crypto/bcrypt"
 
 	"github.com/go-openapi/errors"
 
@@ -28,6 +28,11 @@ const (
 	DemoClientID     = "acme-app"
 	DemoClientSecret = "acme-app-demo-secret" //nolint:gosec // G101: a demo credential, public on purpose
 )
+
+// demoPasswordHash is the bcrypt hash of [DemoPassword], made with [bcrypt.GenerateFromPassword].
+//
+// The server checks the password against this hash, and never reads [DemoPassword].
+const demoPasswordHash = "$2a$10$M8354AffGHLTkFJ6EdqhruwROp1UYFlA2ZVwBj9b24mqfhvT7PLIq" //nolint:gosec // G101: the hash of a demo password, public on purpose
 
 // Scopes of the partner applications, as in the spec.
 const (
@@ -64,8 +69,11 @@ func Carriers() map[string]*models.Principal {
 // snippet:check-customer
 
 // CheckCustomer checks the user and the password of a customer.
+//
+// It compares the password even if the user is unknown, so that the response time does not tell which users exist.
 func CheckCustomer(_ context.Context, user, password string) (*models.Principal, error) {
-	if !same(user, DemoUser) || !same(password, DemoPassword) {
+	err := bcrypt.CompareHashAndPassword([]byte(demoPasswordHash), []byte(password))
+	if err != nil || user != DemoUser {
 		return nil, errors.Unauthenticated("basic")
 	}
 
@@ -76,11 +84,4 @@ func CheckCustomer(_ context.Context, user, password string) (*models.Principal,
 
 func partner(name string) *models.Principal {
 	return &models.Principal{Name: name, Kind: models.PrincipalKindPartner}
-}
-
-// same compares two secrets in constant time, whatever their lengths.
-func same(a, b string) bool {
-	hashA, hashB := sha256.Sum256([]byte(a)), sha256.Sum256([]byte(b))
-
-	return subtle.ConstantTimeCompare(hashA[:], hashB[:]) == 1
 }

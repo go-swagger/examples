@@ -6,6 +6,7 @@ package auth
 import (
 	"context"
 	"crypto/rand"
+	"crypto/subtle"
 	"encoding/json"
 	"log"
 	"net/http"
@@ -82,7 +83,7 @@ func (i *Issuer) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	}
 
 	id, secret := clientCredentials(r)
-	if !same(id, DemoClientID) || !same(secret, DemoClientSecret) {
+	if id != DemoClientID || subtle.ConstantTimeCompare([]byte(secret), []byte(DemoClientSecret)) != 1 {
 		w.Header().Set("WWW-Authenticate", `Basic realm="token"`)
 		reply(w, http.StatusUnauthorized, tokenResponse{Error: "invalid_client"})
 

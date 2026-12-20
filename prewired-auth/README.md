@@ -82,7 +82,8 @@ the operations know they can use it.
 ## Before you copy this
 
 - The credentials are constants so that the example runs. Read yours from the environment or from a vault.
-- Store a hash of the passwords, made with bcrypt or argon2.
+- `auth/accounts.go` checks the password against a bcrypt hash. Store the hash of each user in your database, and never the
+  password.
 - `auth/issuer.go` is not a real authorization server: use yours, and check its tokens in the function `PartnerApp`.
 - When an operation requires two schemes, the handler gets the principal of one of them, and the order is not defined. Here,
   `partnerApp` and `partnerKey` both give the partner `acme`.
