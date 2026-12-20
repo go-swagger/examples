@@ -1,0 +1,5 @@
+{{- /* An HTTP method as a colored badge. This template is ours: go-swagger has none with this name. */ -}}
+{{- $method := upper . -}}
+{{- $color := or (index (dict "GET" "blue" "POST" "green" "PUT" "orange" "PATCH" "orange" "DELETE" "red") $method) "grey" -}}
+{{ printf `{{%% badge style="%s" %%}}%s{{%% /badge %%}}` $color $method }}
+{{- /* no line break at the end: the badge may be in a table */ -}}
