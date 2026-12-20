@@ -1,0 +1,216 @@
+---
+swagger: '2.0'
+info:
+  version: 1.0.0
+  title: Parcels
+  description: |
+    Tracks parcels, with six security schemes. The generated code has the authentication of the server and of the
+    client: see the files written by --with-auth.
+consumes: [application/json]
+produces: [application/json]
+host: localhost:8443
+basePath: /api
+schemes: [https]
+
+# snippet:schemes
+securityDefinitions:
+  customer:
+    # Authorization: Basic {user:password}
+    type: basic
+  session:
+    # Cookie: sid={session}. Without x-go-cookie, this is a key in the Cookie header
+    type: apiKey
+    in: header
+    name: Cookie
+    x-go-cookie: sid
+  partnerKey:
+    # X-Partner-Key: {key}
+    type: apiKey
+    in: header
+    name: X-Partner-Key
+  trackingKey:
+    # ?tracking_key={key}
+    type: apiKey
+    in: query
+    name: tracking_key
+  partnerApp:
+    # Authorization: Bearer {token}, with a token from the OAuth2 client credentials grant
+    type: oauth2
+    flow: application
+    tokenUrl: https://localhost:8443/oauth/token
+    scopes:
+      parcels:read: list parcels
+      parcels:write: send parcels
+  carrier:
+    # the certificate of the TLS client. The header is for tools that do not know x-go-client-cert
+    type: apiKey
+    in: header
+    name: Client-Cert
+    x-go-client-cert: true
+# endsnippet:schemes
+
+# by default, an operation is for a customer
+security:
+  - customer: []
+
+# snippet:security
+paths:
+  /status:
+    get:
+      summary: tells if the service is up
+      operationId: getStatus
+      security: [] # public
+      responses:
+        200:
+          description: the service is up
+          schema:
+            $ref: '#/definitions/status'
+  /session:
+    post:
+      summary: logs a customer in
+      description: The response sets the session cookie.
+      operationId: login
+      security:
+        - customer: []
+      responses:
+        204:
+          description: the customer is logged in
+          headers:
+            Set-Cookie:
+              type: string
+        default:
+          $ref: '#/responses/error'
+  /parcels:
+    get:
+      summary: lists parcels
+      operationId: listParcels
+      security: # a customer, with a session OR a password, OR a partner application
+        - session: []
+        - customer: []
+        - partnerApp: ['parcels:read']
+      responses:
+        200:
+          description: the parcels
+          schema:
+            type: array
+            items:
+              $ref: '#/definitions/parcel'
+        default:
+          $ref: '#/responses/error'
+    post:
+      summary: sends a parcel
+      operationId: sendParcel
+      security: # the partner application AND the key of the partner
+        - partnerApp: ['parcels:write']
+          partnerKey: []
+      parameters:
+        - name: parcel
+          in: body
+          required: true
+          schema:
+            $ref: '#/definitions/parcel'
+      responses:
+        201:
+          description: the parcel sent
+          schema:
+            $ref: '#/definitions/parcel'
+        default:
+          $ref: '#/responses/error'
+  /parcels/{id}:
+    get:
+      summary: tracks a parcel
+      description: Anybody can see where a parcel is. The recipient is shown to those who have the tracking key.
+      operationId: trackParcel
+      security: # the tracking key, or nothing
+        - trackingKey: []
+        - {}
+      parameters:
+        - name: id
+          in: path
+          type: string
+          required: true
+      responses:
+        200:
+          description: the parcel
+          schema:
+            $ref: '#/definitions/parcel'
+        default:
+          $ref: '#/responses/error'
+  /parcels/{id}/location:
+    put:
+      summary: moves a parcel
+      operationId: moveParcel
+      security: # the certificate of a carrier
+        - carrier: []
+      parameters:
+        - name: id
+          in: path
+          type: string
+          required: true
+        - name: move
+          in: body
+          required: true
+          schema:
+            $ref: '#/definitions/move'
+      responses:
+        200:
+          description: the parcel moved
+          schema:
+            $ref: '#/definitions/parcel'
+        default:
+          $ref: '#/responses/error'
+# endsnippet:security
+
+responses:
+  error:
+    description: an error
+    schema:
+      $ref: '#/definitions/error'
+
+definitions:
+  principal:
+    description: who sends the request
+    type: object
+    properties:
+      name:
+        type: string
+      kind:
+        type: string
+        enum: [customer, partner, tracking, carrier]
+  status:
+    type: object
+    properties:
+      status:
+        type: string
+  parcel:
+    type: object
+    required: [recipient]
+    properties:
+      id:
+        type: string
+        readOnly: true
+      recipient:
+        type: string
+        minLength: 1
+      location:
+        type: string
+        readOnly: true
+      sender:
+        type: string
+        readOnly: true
+  move:
+    type: object
+    required: [location]
+    properties:
+      location:
+        type: string
+        minLength: 1
+  error:
+    type: object
+    required: [message]
+    properties:
+      code:
+        type: integer
+        format: int64
+      message:
+        type: string

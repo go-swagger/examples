@@ -159,8 +159,7 @@ func saveStreamedFile(filename string, file io.Reader) (int64, error) {
 }
 
 func uploadError(err error) middleware.Responder {
-	var maxBytesErr *http.MaxBytesError
-	if stderrors.As(err, &maxBytesErr) {
+	if _, ok := stderrors.AsType[*http.MaxBytesError](err); ok {
 		return middleware.Error(http.StatusRequestEntityTooLarge, err)
 	}
 
