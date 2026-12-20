@@ -34,6 +34,10 @@ pass them to `configureAuth`:
 
 `security.StaticKeys` comes from the runtime. It looks an API key up in a fixed set, in constant time.
 
+The function for the basic scheme checks the password against a bcrypt hash:
+
+{{< code file="prewired-auth/auth/accounts.go" lang="go" region="check-customer" >}}
+
 The function for the OAuth2 scheme returns the scopes granted to the token. The generated code compares them with those
 that the operation requires, and returns a 403 if one is missing:
 
