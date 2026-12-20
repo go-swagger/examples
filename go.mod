@@ -6,6 +6,7 @@ require (
 	github.com/coreos/go-oidc/v3 v3.22.0
 	github.com/go-openapi/analysis v1.0.4
 	github.com/go-openapi/errors v0.22.9
+	github.com/go-openapi/go-yaml v0.0.7
 	github.com/go-openapi/loads v0.26.1
 	github.com/go-openapi/runtime v0.34.1
 	github.com/go-openapi/spec v1.0.4
@@ -40,7 +41,6 @@ require (
 	github.com/go-logr/logr v1.4.4 // indirect
 	github.com/go-logr/stdr v1.2.2 // indirect
 	github.com/go-openapi/core/json v0.0.5 // indirect
-	github.com/go-openapi/go-yaml v0.0.7 // indirect
 	github.com/go-openapi/jsonpointer v1.0.4 // indirect
 	github.com/go-openapi/jsonreference v1.0.4 // indirect
 	github.com/go-openapi/runtime/server-middleware v0.34.1 // indirect
