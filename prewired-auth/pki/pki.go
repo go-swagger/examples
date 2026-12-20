@@ -133,5 +133,5 @@ func writePair(dir, certFile, keyFile string, pair *keyPair) error {
 func writeCert(dir, file string, pair *keyPair) error {
 	block := &pem.Block{Type: "CERTIFICATE", Bytes: pair.cert.Raw}
 
-	return os.WriteFile(filepath.Join(dir, file), pem.EncodeToMemory(block), certMode)
+	return os.WriteFile(filepath.Join(dir, file), pem.EncodeToMemory(block), certMode) //nolint:gosec // the cert can be readable
 }

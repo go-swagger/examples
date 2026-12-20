@@ -37,7 +37,7 @@ func configureAPI(api *operations.GreeterAPI) http.Handler {
 	api.JSONProducer = runtime.JSONProducer()
 
 	api.GreeterGreetHandler = greeter.GreetHandlerFunc(func(_ greeter.GreetParams) middleware.Responder {
-		return greeter.NewGreetOK().WithPayload(&models.Greeting{Message: stringPtr("hello")})
+		return greeter.NewGreetOK().WithPayload(&models.Greeting{Message: new("hello")})
 	})
 	api.GreeterGreetNameHandler = greeter.GreetNameHandlerFunc(func(params greeter.GreetNameParams) middleware.Responder {
 		msg := "hello, " + params.Name
@@ -49,8 +49,6 @@ func configureAPI(api *operations.GreeterAPI) http.Handler {
 
 	return setupGlobalMiddleware(api.Serve(setupMiddlewares))
 }
-
-func stringPtr(s string) *string { return &s }
 
 // configureTLS is called before the HTTPS server starts.
 func configureTLS(tlsConfig *tls.Config) {
