@@ -1,0 +1,184 @@
+{
+  "consumes": [
+    "application/json"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "schemes": [
+    "http"
+  ],
+  "swagger": "2.0",
+  "info": {
+    "description": "Serves products with an ETag. GET /products/{id} declares If-None-Match and the 304 response.\nGET /legacy/products/{id} declares only the ETag header, and always sends the body.\n",
+    "title": "Catalog",
+    "version": "1.0.0"
+  },
+  "host": "localhost:8080",
+  "basePath": "/api",
+  "paths": {
+    "/legacy/products/{id}": {
+      "get": {
+        "summary": "Returns a product, always with its body. The server ignores If-None-Match.",
+        "operationId": "getLegacyProduct",
+        "responses": {
+          "200": {
+            "description": "The product.",
+            "schema": {
+              "$ref": "#/definitions/Product"
+            },
+            "headers": {
+              "ETag": {
+                "type": "string"
+              }
+            }
+          },
+          "404": {
+            "description": "No such product.",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          }
+        }
+      },
+      "parameters": [
+        {
+          "type": "string",
+          "name": "id",
+          "in": "path",
+          "required": true
+        }
+      ]
+    },
+    "/products/{id}": {
+      "get": {
+        "summary": "Returns a product, or 304 if it has not changed since the ETag sent in If-None-Match.",
+        "operationId": "getProduct",
+        "parameters": [
+          {
+            "type": "string",
+            "name": "If-None-Match",
+            "in": "header"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The product.",
+            "schema": {
+              "$ref": "#/definitions/Product"
+            },
+            "headers": {
+              "ETag": {
+                "type": "string"
+              }
+            }
+          },
+          "304": {
+            "description": "The product has not changed.",
+            "headers": {
+              "ETag": {
+                "type": "string"
+              }
+            }
+          },
+          "404": {
+            "description": "No such product.",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          }
+        }
+      },
+      "put": {
+        "summary": "Replaces a product. Its ETag changes.",
+        "operationId": "updateProduct",
+        "parameters": [
+          {
+            "name": "product",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/Product"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The updated product.",
+            "schema": {
+              "$ref": "#/definitions/Product"
+            },
+            "headers": {
+              "ETag": {
+                "type": "string"
+              }
+            }
+          },
+          "404": {
+            "description": "No such product.",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          }
+        }
+      },
+      "parameters": [
+        {
+          "type": "string",
+          "name": "id",
+          "in": "path",
+          "required": true
+        }
+      ]
+    }
+  },
+  "definitions": {
+    "Error": {
+      "type": "object",
+      "required": [
+        "message"
+      ],
+      "properties": {
+        "message": {
+          "type": "string"
+        }
+      }
+    },
+    "Product": {
+      "type": "object",
+      "required": [
+        "name",
+        "price"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "readOnly": true
+        },
+        "name": {
+          "type": "string"
+        },
+        "price": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    }
+  },
+  "parameters": {
+    "id": {
+      "type": "string",
+      "name": "id",
+      "in": "path",
+      "required": true
+    }
+  },
+  "responses": {
+    "notFound": {
+      "description": "No such product.",
+      "schema": {
+        "$ref": "#/definitions/Error"
+      }
+    }
+  }
+}

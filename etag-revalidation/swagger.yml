@@ -1,0 +1,109 @@
+---
+swagger: '2.0'
+info:
+  version: 1.0.0
+  title: Catalog
+  description: |
+    Serves products with an ETag. GET /products/{id} declares If-None-Match and the 304 response.
+    GET /legacy/products/{id} declares only the ETag header, and always sends the body.
+consumes: [application/json]
+produces: [application/json]
+host: localhost:8080
+basePath: /api
+schemes: [http]
+paths:
+  /products/{id}:
+    parameters:
+      - $ref: '#/parameters/id'
+    # snippet:declared
+    get:
+      operationId: getProduct
+      summary: Returns a product, or 304 if it has not changed since the ETag sent in If-None-Match.
+      parameters:
+        # A string, not an array: a csv array would split an ETag that contains a comma.
+        - name: If-None-Match
+          in: header
+          type: string
+      responses:
+        200:
+          description: The product.
+          schema:
+            $ref: '#/definitions/Product'
+          headers:
+            ETag:
+              type: string
+        304:
+          description: The product has not changed.
+          headers:
+            ETag:
+              type: string
+        404:
+          $ref: '#/responses/notFound'
+    # endsnippet:declared
+    put:
+      operationId: updateProduct
+      summary: Replaces a product. Its ETag changes.
+      parameters:
+        - name: product
+          in: body
+          required: true
+          schema:
+            $ref: '#/definitions/Product'
+      responses:
+        200:
+          description: The updated product.
+          schema:
+            $ref: '#/definitions/Product'
+          headers:
+            ETag:
+              type: string
+        404:
+          $ref: '#/responses/notFound'
+  /legacy/products/{id}:
+    parameters:
+      - $ref: '#/parameters/id'
+    # snippet:legacy
+    get:
+      operationId: getLegacyProduct
+      summary: Returns a product, always with its body. The server ignores If-None-Match.
+      responses:
+        200:
+          description: The product.
+          schema:
+            $ref: '#/definitions/Product'
+          headers:
+            ETag:
+              type: string
+        404:
+          $ref: '#/responses/notFound'
+    # endsnippet:legacy
+parameters:
+  id:
+    name: id
+    in: path
+    required: true
+    type: string
+responses:
+  notFound:
+    description: No such product.
+    schema:
+      $ref: '#/definitions/Error'
+definitions:
+  Product:
+    type: object
+    required: [name, price]
+    properties:
+      id:
+        type: string
+        readOnly: true
+      name:
+        type: string
+      price:
+        type: number
+        minimum: 0
+  Error:
+    type: object
+    required: [message]
+    properties:
+      message:
+        type: string
