@@ -136,6 +136,15 @@ var steps = []regenStep{
 		},
 	},
 	{
+		dir:      "etag-revalidation",
+		preserve: []string{"restapi/configure_catalog.go"},
+		clean:    []string{"client", "cmd", "models", "restapi"},
+		commands: [][]string{
+			{"swagger", "generate", "server", "-A", "Catalog", "-f", "./swagger.yml"},
+			{"swagger", "generate", "client", "-A", "Catalog", "-f", "./swagger.yml"},
+		},
+	},
+	{
 		dir:   "contributed-templates/stratoscale",
 		clean: []string{"client", "cmd", "models", "restapi"},
 		commands: [][]string{

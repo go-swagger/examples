@@ -18,6 +18,7 @@ automated regeneration (see [CI pipelines](#ci-pipelines)).
 | `cli/` | CLI generation examples |
 | `composed-auth/` | Multiple auth schemes |
 | `contributed-templates/` | Custom template usage (stratoscale) |
+| `etag-revalidation/` | `If-None-Match` and `304` with a generated server and client, `client.WithRevalidation` |
 | `external-types/` | External type references |
 | `file-server/` | File upload/download |
 | `flags/` | Custom CLI flags |
