@@ -25,6 +25,11 @@ func NewDeleteTaskNoContent() *DeleteTaskNoContent {
 	return &DeleteTaskNoContent{}
 }
 
+// Code gets the status code for the delete task no content response
+func (o *DeleteTaskNoContent) Code() int {
+	return 204
+}
+
 // WriteResponse to the client
 func (o *DeleteTaskNoContent) WriteResponse(rw http.ResponseWriter, producer runtime.Producer) {
 
@@ -67,6 +72,11 @@ func (o *DeleteTaskDefault) SetStatusCode(code int) {
 	o._statusCode = code
 }
 
+// Code gets the status code for the delete task default response
+func (o *DeleteTaskDefault) Code() int {
+	return o._statusCode
+}
+
 // WithXErrorCode adds the xErrorCode to the delete task default response
 func (o *DeleteTaskDefault) WithXErrorCode(xErrorCode string) *DeleteTaskDefault {
 	o.XErrorCode = xErrorCode
@@ -89,14 +99,29 @@ func (o *DeleteTaskDefault) SetPayload(payload *models.Error) {
 	o.Payload = payload
 }
 
+// WithPayloadValue adds a copy of the payload to the delete task default response.
+//
+// Unlike WithPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *DeleteTaskDefault) WithPayloadValue(payload models.Error) *DeleteTaskDefault {
+	o.Payload = &payload
+	return o
+}
+
+// SetPayloadValue sets a copy of the payload to the delete task default response.
+//
+// Unlike SetPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *DeleteTaskDefault) SetPayloadValue(payload models.Error) {
+	o.Payload = &payload
+}
+
 // WriteResponse to the client
 func (o *DeleteTaskDefault) WriteResponse(rw http.ResponseWriter, producer runtime.Producer) {
 
 	// response header X-Error-Code
 
-	xErrorCode := o.XErrorCode
-	if xErrorCode != "" {
-		rw.Header().Set("X-Error-Code", xErrorCode)
+	xErrorCodeH := o.XErrorCode
+	if xErrorCodeH != "" {
+		rw.Header().Set("X-Error-Code", xErrorCodeH)
 	}
 
 	rw.WriteHeader(o._statusCode)

@@ -29,6 +29,11 @@ func NewAddOneCreated() *AddOneCreated {
 	return &AddOneCreated{}
 }
 
+// Code gets the status code for the add one created response
+func (o *AddOneCreated) Code() int {
+	return 201
+}
+
 // WithPayload adds the payload to the add one created response
 func (o *AddOneCreated) WithPayload(payload *models.Item) *AddOneCreated {
 	o.Payload = payload
@@ -38,6 +43,21 @@ func (o *AddOneCreated) WithPayload(payload *models.Item) *AddOneCreated {
 // SetPayload sets the payload to the add one created response
 func (o *AddOneCreated) SetPayload(payload *models.Item) {
 	o.Payload = payload
+}
+
+// WithPayloadValue adds a copy of the payload to the add one created response.
+//
+// Unlike WithPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *AddOneCreated) WithPayloadValue(payload models.Item) *AddOneCreated {
+	o.Payload = &payload
+	return o
+}
+
+// SetPayloadValue sets a copy of the payload to the add one created response.
+//
+// Unlike SetPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *AddOneCreated) SetPayloadValue(payload models.Item) {
+	o.Payload = &payload
 }
 
 // WriteResponse to the client
@@ -86,6 +106,11 @@ func (o *AddOneDefault) SetStatusCode(code int) {
 	o._statusCode = code
 }
 
+// Code gets the status code for the add one default response
+func (o *AddOneDefault) Code() int {
+	return o._statusCode
+}
+
 // WithPayload adds the payload to the add one default response
 func (o *AddOneDefault) WithPayload(payload *models.Error) *AddOneDefault {
 	o.Payload = payload
@@ -95,6 +120,21 @@ func (o *AddOneDefault) WithPayload(payload *models.Error) *AddOneDefault {
 // SetPayload sets the payload to the add one default response
 func (o *AddOneDefault) SetPayload(payload *models.Error) {
 	o.Payload = payload
+}
+
+// WithPayloadValue adds a copy of the payload to the add one default response.
+//
+// Unlike WithPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *AddOneDefault) WithPayloadValue(payload models.Error) *AddOneDefault {
+	o.Payload = &payload
+	return o
+}
+
+// SetPayloadValue sets a copy of the payload to the add one default response.
+//
+// Unlike SetPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *AddOneDefault) SetPayloadValue(payload models.Error) {
+	o.Payload = &payload
 }
 
 // WriteResponse to the client

@@ -25,6 +25,11 @@ func NewAddCommentToTaskCreated() *AddCommentToTaskCreated {
 	return &AddCommentToTaskCreated{}
 }
 
+// Code gets the status code for the add comment to task created response
+func (o *AddCommentToTaskCreated) Code() int {
+	return 201
+}
+
 // WriteResponse to the client
 func (o *AddCommentToTaskCreated) WriteResponse(rw http.ResponseWriter, producer runtime.Producer) {
 
@@ -67,6 +72,11 @@ func (o *AddCommentToTaskDefault) SetStatusCode(code int) {
 	o._statusCode = code
 }
 
+// Code gets the status code for the add comment to task default response
+func (o *AddCommentToTaskDefault) Code() int {
+	return o._statusCode
+}
+
 // WithXErrorCode adds the xErrorCode to the add comment to task default response
 func (o *AddCommentToTaskDefault) WithXErrorCode(xErrorCode string) *AddCommentToTaskDefault {
 	o.XErrorCode = xErrorCode
@@ -89,14 +99,29 @@ func (o *AddCommentToTaskDefault) SetPayload(payload *models.Error) {
 	o.Payload = payload
 }
 
+// WithPayloadValue adds a copy of the payload to the add comment to task default response.
+//
+// Unlike WithPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *AddCommentToTaskDefault) WithPayloadValue(payload models.Error) *AddCommentToTaskDefault {
+	o.Payload = &payload
+	return o
+}
+
+// SetPayloadValue sets a copy of the payload to the add comment to task default response.
+//
+// Unlike SetPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *AddCommentToTaskDefault) SetPayloadValue(payload models.Error) {
+	o.Payload = &payload
+}
+
 // WriteResponse to the client
 func (o *AddCommentToTaskDefault) WriteResponse(rw http.ResponseWriter, producer runtime.Producer) {
 
 	// response header X-Error-Code
 
-	xErrorCode := o.XErrorCode
-	if xErrorCode != "" {
-		rw.Header().Set("X-Error-Code", xErrorCode)
+	xErrorCodeH := o.XErrorCode
+	if xErrorCodeH != "" {
+		rw.Header().Set("X-Error-Code", xErrorCodeH)
 	}
 
 	rw.WriteHeader(o._statusCode)

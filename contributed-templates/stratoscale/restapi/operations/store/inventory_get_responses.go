@@ -26,6 +26,11 @@ func NewInventoryGetOK() *InventoryGetOK {
 	return &InventoryGetOK{}
 }
 
+// Code gets the status code for the inventory get OK response
+func (o *InventoryGetOK) Code() int {
+	return 200
+}
+
 // WithPayload adds the payload to the inventory get OK response
 func (o *InventoryGetOK) WithPayload(payload map[string]int32) *InventoryGetOK {
 	o.Payload = payload
@@ -34,6 +39,21 @@ func (o *InventoryGetOK) WithPayload(payload map[string]int32) *InventoryGetOK {
 
 // SetPayload sets the payload to the inventory get OK response
 func (o *InventoryGetOK) SetPayload(payload map[string]int32) {
+	o.Payload = payload
+}
+
+// WithPayloadValue adds a copy of the payload to the inventory get OK response.
+//
+// Unlike WithPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *InventoryGetOK) WithPayloadValue(payload map[string]int32) *InventoryGetOK {
+	o.Payload = payload
+	return o
+}
+
+// SetPayloadValue sets a copy of the payload to the inventory get OK response.
+//
+// Unlike SetPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *InventoryGetOK) SetPayloadValue(payload map[string]int32) {
 	o.Payload = payload
 }
 

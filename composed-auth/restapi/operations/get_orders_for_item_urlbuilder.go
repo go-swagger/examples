@@ -39,9 +39,9 @@ func (o *GetOrdersForItemURL) Build() (*url.URL, error) {
 
 	var _path = "/orders/{itemID}"
 
-	itemID := o.ItemID
-	if itemID != "" {
-		_path = strings.ReplaceAll(_path, "{itemID}", itemID)
+	itemIDP := o.ItemID
+	if itemIDP != "" {
+		_path = strings.ReplaceAll(_path, "{itemID}", itemIDP)
 	} else {
 		return nil, errors.New("itemID is required on GetOrdersForItemURL")
 	}

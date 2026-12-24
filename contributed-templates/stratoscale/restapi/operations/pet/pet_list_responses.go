@@ -28,6 +28,11 @@ func NewPetListOK() *PetListOK {
 	return &PetListOK{}
 }
 
+// Code gets the status code for the pet list OK response
+func (o *PetListOK) Code() int {
+	return 200
+}
+
 // WithPayload adds the payload to the pet list OK response
 func (o *PetListOK) WithPayload(payload []*models.Pet) *PetListOK {
 	o.Payload = payload
@@ -36,6 +41,21 @@ func (o *PetListOK) WithPayload(payload []*models.Pet) *PetListOK {
 
 // SetPayload sets the payload to the pet list OK response
 func (o *PetListOK) SetPayload(payload []*models.Pet) {
+	o.Payload = payload
+}
+
+// WithPayloadValue adds a copy of the payload to the pet list OK response.
+//
+// Unlike WithPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *PetListOK) WithPayloadValue(payload []*models.Pet) *PetListOK {
+	o.Payload = payload
+	return o
+}
+
+// SetPayloadValue sets a copy of the payload to the pet list OK response.
+//
+// Unlike SetPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *PetListOK) SetPayloadValue(payload []*models.Pet) {
 	o.Payload = payload
 }
 
@@ -67,6 +87,11 @@ type PetListBadRequest struct {
 func NewPetListBadRequest() *PetListBadRequest {
 
 	return &PetListBadRequest{}
+}
+
+// Code gets the status code for the pet list bad request response
+func (o *PetListBadRequest) Code() int {
+	return 400
 }
 
 // WriteResponse to the client

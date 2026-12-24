@@ -32,6 +32,11 @@ func NewListTasksOK() *ListTasksOK {
 	return &ListTasksOK{}
 }
 
+// Code gets the status code for the list tasks OK response
+func (o *ListTasksOK) Code() int {
+	return 200
+}
+
 // WithXLastTaskID adds the xLastTaskID to the list tasks OK response
 func (o *ListTasksOK) WithXLastTaskID(xLastTaskID int64) *ListTasksOK {
 	o.XLastTaskID = xLastTaskID
@@ -54,14 +59,29 @@ func (o *ListTasksOK) SetPayload(payload []*models.TaskCard) {
 	o.Payload = payload
 }
 
+// WithPayloadValue adds a copy of the payload to the list tasks OK response.
+//
+// Unlike WithPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *ListTasksOK) WithPayloadValue(payload []*models.TaskCard) *ListTasksOK {
+	o.Payload = payload
+	return o
+}
+
+// SetPayloadValue sets a copy of the payload to the list tasks OK response.
+//
+// Unlike SetPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *ListTasksOK) SetPayloadValue(payload []*models.TaskCard) {
+	o.Payload = payload
+}
+
 // WriteResponse to the client
 func (o *ListTasksOK) WriteResponse(rw http.ResponseWriter, producer runtime.Producer) {
 
 	// response header X-Last-Task-Id
 
-	xLastTaskID := conv.FormatInteger(o.XLastTaskID)
-	if xLastTaskID != "" {
-		rw.Header().Set("X-Last-Task-Id", xLastTaskID)
+	xLastTaskIDH := conv.FormatInteger(o.XLastTaskID)
+	if xLastTaskIDH != "" {
+		rw.Header().Set("X-Last-Task-Id", xLastTaskIDH)
 	}
 
 	rw.WriteHeader(200)
@@ -94,6 +114,11 @@ func NewListTasksUnprocessableEntity() *ListTasksUnprocessableEntity {
 	return &ListTasksUnprocessableEntity{}
 }
 
+// Code gets the status code for the list tasks unprocessable entity response
+func (o *ListTasksUnprocessableEntity) Code() int {
+	return 422
+}
+
 // WithPayload adds the payload to the list tasks unprocessable entity response
 func (o *ListTasksUnprocessableEntity) WithPayload(payload *models.ValidationError) *ListTasksUnprocessableEntity {
 	o.Payload = payload
@@ -103,6 +128,21 @@ func (o *ListTasksUnprocessableEntity) WithPayload(payload *models.ValidationErr
 // SetPayload sets the payload to the list tasks unprocessable entity response
 func (o *ListTasksUnprocessableEntity) SetPayload(payload *models.ValidationError) {
 	o.Payload = payload
+}
+
+// WithPayloadValue adds a copy of the payload to the list tasks unprocessable entity response.
+//
+// Unlike WithPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *ListTasksUnprocessableEntity) WithPayloadValue(payload models.ValidationError) *ListTasksUnprocessableEntity {
+	o.Payload = &payload
+	return o
+}
+
+// SetPayloadValue sets a copy of the payload to the list tasks unprocessable entity response.
+//
+// Unlike SetPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *ListTasksUnprocessableEntity) SetPayloadValue(payload models.ValidationError) {
+	o.Payload = &payload
 }
 
 // WriteResponse to the client
@@ -151,6 +191,11 @@ func (o *ListTasksDefault) SetStatusCode(code int) {
 	o._statusCode = code
 }
 
+// Code gets the status code for the list tasks default response
+func (o *ListTasksDefault) Code() int {
+	return o._statusCode
+}
+
 // WithXErrorCode adds the xErrorCode to the list tasks default response
 func (o *ListTasksDefault) WithXErrorCode(xErrorCode string) *ListTasksDefault {
 	o.XErrorCode = xErrorCode
@@ -173,14 +218,29 @@ func (o *ListTasksDefault) SetPayload(payload *models.Error) {
 	o.Payload = payload
 }
 
+// WithPayloadValue adds a copy of the payload to the list tasks default response.
+//
+// Unlike WithPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *ListTasksDefault) WithPayloadValue(payload models.Error) *ListTasksDefault {
+	o.Payload = &payload
+	return o
+}
+
+// SetPayloadValue sets a copy of the payload to the list tasks default response.
+//
+// Unlike SetPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *ListTasksDefault) SetPayloadValue(payload models.Error) {
+	o.Payload = &payload
+}
+
 // WriteResponse to the client
 func (o *ListTasksDefault) WriteResponse(rw http.ResponseWriter, producer runtime.Producer) {
 
 	// response header X-Error-Code
 
-	xErrorCode := o.XErrorCode
-	if xErrorCode != "" {
-		rw.Header().Set("X-Error-Code", xErrorCode)
+	xErrorCodeH := o.XErrorCode
+	if xErrorCodeH != "" {
+		rw.Header().Set("X-Error-Code", xErrorCodeH)
 	}
 
 	rw.WriteHeader(o._statusCode)

@@ -28,6 +28,11 @@ func NewGetTaskCommentsOK() *GetTaskCommentsOK {
 	return &GetTaskCommentsOK{}
 }
 
+// Code gets the status code for the get task comments OK response
+func (o *GetTaskCommentsOK) Code() int {
+	return 200
+}
+
 // WithPayload adds the payload to the get task comments OK response
 func (o *GetTaskCommentsOK) WithPayload(payload []*models.Comment) *GetTaskCommentsOK {
 	o.Payload = payload
@@ -36,6 +41,21 @@ func (o *GetTaskCommentsOK) WithPayload(payload []*models.Comment) *GetTaskComme
 
 // SetPayload sets the payload to the get task comments OK response
 func (o *GetTaskCommentsOK) SetPayload(payload []*models.Comment) {
+	o.Payload = payload
+}
+
+// WithPayloadValue adds a copy of the payload to the get task comments OK response.
+//
+// Unlike WithPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *GetTaskCommentsOK) WithPayloadValue(payload []*models.Comment) *GetTaskCommentsOK {
+	o.Payload = payload
+	return o
+}
+
+// SetPayloadValue sets a copy of the payload to the get task comments OK response.
+//
+// Unlike SetPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *GetTaskCommentsOK) SetPayloadValue(payload []*models.Comment) {
 	o.Payload = payload
 }
 
@@ -88,6 +108,11 @@ func (o *GetTaskCommentsDefault) SetStatusCode(code int) {
 	o._statusCode = code
 }
 
+// Code gets the status code for the get task comments default response
+func (o *GetTaskCommentsDefault) Code() int {
+	return o._statusCode
+}
+
 // WithXErrorCode adds the xErrorCode to the get task comments default response
 func (o *GetTaskCommentsDefault) WithXErrorCode(xErrorCode string) *GetTaskCommentsDefault {
 	o.XErrorCode = xErrorCode
@@ -110,14 +135,29 @@ func (o *GetTaskCommentsDefault) SetPayload(payload *models.Error) {
 	o.Payload = payload
 }
 
+// WithPayloadValue adds a copy of the payload to the get task comments default response.
+//
+// Unlike WithPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *GetTaskCommentsDefault) WithPayloadValue(payload models.Error) *GetTaskCommentsDefault {
+	o.Payload = &payload
+	return o
+}
+
+// SetPayloadValue sets a copy of the payload to the get task comments default response.
+//
+// Unlike SetPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *GetTaskCommentsDefault) SetPayloadValue(payload models.Error) {
+	o.Payload = &payload
+}
+
 // WriteResponse to the client
 func (o *GetTaskCommentsDefault) WriteResponse(rw http.ResponseWriter, producer runtime.Producer) {
 
 	// response header X-Error-Code
 
-	xErrorCode := o.XErrorCode
-	if xErrorCode != "" {
-		rw.Header().Set("X-Error-Code", xErrorCode)
+	xErrorCodeH := o.XErrorCode
+	if xErrorCodeH != "" {
+		rw.Header().Set("X-Error-Code", xErrorCodeH)
 	}
 
 	rw.WriteHeader(o._statusCode)

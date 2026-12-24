@@ -28,6 +28,11 @@ func NewPlaceOrderOK() *PlaceOrderOK {
 	return &PlaceOrderOK{}
 }
 
+// Code gets the status code for the place order OK response
+func (o *PlaceOrderOK) Code() int {
+	return 200
+}
+
 // WithPayload adds the payload to the place order OK response
 func (o *PlaceOrderOK) WithPayload(payload *models.Order) *PlaceOrderOK {
 	o.Payload = payload
@@ -37,6 +42,21 @@ func (o *PlaceOrderOK) WithPayload(payload *models.Order) *PlaceOrderOK {
 // SetPayload sets the payload to the place order OK response
 func (o *PlaceOrderOK) SetPayload(payload *models.Order) {
 	o.Payload = payload
+}
+
+// WithPayloadValue adds a copy of the payload to the place order OK response.
+//
+// Unlike WithPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *PlaceOrderOK) WithPayloadValue(payload models.Order) *PlaceOrderOK {
+	o.Payload = &payload
+	return o
+}
+
+// SetPayloadValue sets a copy of the payload to the place order OK response.
+//
+// Unlike SetPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *PlaceOrderOK) SetPayloadValue(payload models.Order) {
+	o.Payload = &payload
 }
 
 // WriteResponse to the client
@@ -64,6 +84,11 @@ type PlaceOrderBadRequest struct {
 func NewPlaceOrderBadRequest() *PlaceOrderBadRequest {
 
 	return &PlaceOrderBadRequest{}
+}
+
+// Code gets the status code for the place order bad request response
+func (o *PlaceOrderBadRequest) Code() int {
+	return 400
 }
 
 // WriteResponse to the client

@@ -26,6 +26,11 @@ func NewLoginUserOK() *LoginUserOK {
 	return &LoginUserOK{}
 }
 
+// Code gets the status code for the login user OK response
+func (o *LoginUserOK) Code() int {
+	return 200
+}
+
 // WithPayload adds the payload to the login user OK response
 func (o *LoginUserOK) WithPayload(payload string) *LoginUserOK {
 	o.Payload = payload
@@ -34,6 +39,21 @@ func (o *LoginUserOK) WithPayload(payload string) *LoginUserOK {
 
 // SetPayload sets the payload to the login user OK response
 func (o *LoginUserOK) SetPayload(payload string) {
+	o.Payload = payload
+}
+
+// WithPayloadValue adds a copy of the payload to the login user OK response.
+//
+// Unlike WithPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *LoginUserOK) WithPayloadValue(payload string) *LoginUserOK {
+	o.Payload = payload
+	return o
+}
+
+// SetPayloadValue sets a copy of the payload to the login user OK response.
+//
+// Unlike SetPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *LoginUserOK) SetPayloadValue(payload string) {
 	o.Payload = payload
 }
 
@@ -60,6 +80,11 @@ type LoginUserBadRequest struct {
 func NewLoginUserBadRequest() *LoginUserBadRequest {
 
 	return &LoginUserBadRequest{}
+}
+
+// Code gets the status code for the login user bad request response
+func (o *LoginUserBadRequest) Code() int {
+	return 400
 }
 
 // WriteResponse to the client

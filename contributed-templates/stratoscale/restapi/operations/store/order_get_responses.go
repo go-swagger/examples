@@ -28,6 +28,11 @@ func NewOrderGetOK() *OrderGetOK {
 	return &OrderGetOK{}
 }
 
+// Code gets the status code for the order get OK response
+func (o *OrderGetOK) Code() int {
+	return 200
+}
+
 // WithPayload adds the payload to the order get OK response
 func (o *OrderGetOK) WithPayload(payload *models.Order) *OrderGetOK {
 	o.Payload = payload
@@ -37,6 +42,21 @@ func (o *OrderGetOK) WithPayload(payload *models.Order) *OrderGetOK {
 // SetPayload sets the payload to the order get OK response
 func (o *OrderGetOK) SetPayload(payload *models.Order) {
 	o.Payload = payload
+}
+
+// WithPayloadValue adds a copy of the payload to the order get OK response.
+//
+// Unlike WithPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *OrderGetOK) WithPayloadValue(payload models.Order) *OrderGetOK {
+	o.Payload = &payload
+	return o
+}
+
+// SetPayloadValue sets a copy of the payload to the order get OK response.
+//
+// Unlike SetPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *OrderGetOK) SetPayloadValue(payload models.Order) {
+	o.Payload = &payload
 }
 
 // WriteResponse to the client
@@ -66,6 +86,11 @@ func NewOrderGetBadRequest() *OrderGetBadRequest {
 	return &OrderGetBadRequest{}
 }
 
+// Code gets the status code for the order get bad request response
+func (o *OrderGetBadRequest) Code() int {
+	return 400
+}
+
 // WriteResponse to the client
 func (o *OrderGetBadRequest) WriteResponse(rw http.ResponseWriter, producer runtime.Producer) {
 
@@ -87,6 +112,11 @@ type OrderGetNotFound struct {
 func NewOrderGetNotFound() *OrderGetNotFound {
 
 	return &OrderGetNotFound{}
+}
+
+// Code gets the status code for the order get not found response
+func (o *OrderGetNotFound) Code() int {
+	return 404
 }
 
 // WriteResponse to the client

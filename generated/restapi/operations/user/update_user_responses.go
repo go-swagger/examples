@@ -23,6 +23,11 @@ func NewUpdateUserBadRequest() *UpdateUserBadRequest {
 	return &UpdateUserBadRequest{}
 }
 
+// Code gets the status code for the update user bad request response
+func (o *UpdateUserBadRequest) Code() int {
+	return 400
+}
+
 // WriteResponse to the client
 func (o *UpdateUserBadRequest) WriteResponse(rw http.ResponseWriter, producer runtime.Producer) {
 
@@ -44,6 +49,11 @@ type UpdateUserNotFound struct {
 func NewUpdateUserNotFound() *UpdateUserNotFound {
 
 	return &UpdateUserNotFound{}
+}
+
+// Code gets the status code for the update user not found response
+func (o *UpdateUserNotFound) Code() int {
+	return 404
 }
 
 // WriteResponse to the client

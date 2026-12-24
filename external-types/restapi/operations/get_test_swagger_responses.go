@@ -44,6 +44,11 @@ func (o *GetTestDefault) SetStatusCode(code int) {
 	o._statusCode = code
 }
 
+// Code gets the status code for the get test default response
+func (o *GetTestDefault) Code() int {
+	return o._statusCode
+}
+
 // WithPayload adds the payload to the get test default response
 func (o *GetTestDefault) WithPayload(payload *models.Zzz) *GetTestDefault {
 	o.Payload = payload
@@ -53,6 +58,21 @@ func (o *GetTestDefault) WithPayload(payload *models.Zzz) *GetTestDefault {
 // SetPayload sets the payload to the get test default response
 func (o *GetTestDefault) SetPayload(payload *models.Zzz) {
 	o.Payload = payload
+}
+
+// WithPayloadValue adds a copy of the payload to the get test default response.
+//
+// Unlike WithPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *GetTestDefault) WithPayloadValue(payload models.Zzz) *GetTestDefault {
+	o.Payload = &payload
+	return o
+}
+
+// SetPayloadValue sets a copy of the payload to the get test default response.
+//
+// Unlike SetPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *GetTestDefault) SetPayloadValue(payload models.Zzz) {
+	o.Payload = &payload
 }
 
 // WriteResponse to the client

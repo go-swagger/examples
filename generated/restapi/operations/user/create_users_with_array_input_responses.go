@@ -37,6 +37,11 @@ func (o *CreateUsersWithArrayInputDefault) SetStatusCode(code int) {
 	o._statusCode = code
 }
 
+// Code gets the status code for the create users with array input default response
+func (o *CreateUsersWithArrayInputDefault) Code() int {
+	return o._statusCode
+}
+
 // WriteResponse to the client
 func (o *CreateUsersWithArrayInputDefault) WriteResponse(rw http.ResponseWriter, producer runtime.Producer) {
 

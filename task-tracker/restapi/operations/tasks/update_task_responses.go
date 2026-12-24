@@ -28,6 +28,11 @@ func NewUpdateTaskOK() *UpdateTaskOK {
 	return &UpdateTaskOK{}
 }
 
+// Code gets the status code for the update task OK response
+func (o *UpdateTaskOK) Code() int {
+	return 200
+}
+
 // WithPayload adds the payload to the update task OK response
 func (o *UpdateTaskOK) WithPayload(payload *models.Task) *UpdateTaskOK {
 	o.Payload = payload
@@ -37,6 +42,21 @@ func (o *UpdateTaskOK) WithPayload(payload *models.Task) *UpdateTaskOK {
 // SetPayload sets the payload to the update task OK response
 func (o *UpdateTaskOK) SetPayload(payload *models.Task) {
 	o.Payload = payload
+}
+
+// WithPayloadValue adds a copy of the payload to the update task OK response.
+//
+// Unlike WithPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *UpdateTaskOK) WithPayloadValue(payload models.Task) *UpdateTaskOK {
+	o.Payload = &payload
+	return o
+}
+
+// SetPayloadValue sets a copy of the payload to the update task OK response.
+//
+// Unlike SetPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *UpdateTaskOK) SetPayloadValue(payload models.Task) {
+	o.Payload = &payload
 }
 
 // WriteResponse to the client
@@ -69,6 +89,11 @@ func NewUpdateTaskUnprocessableEntity() *UpdateTaskUnprocessableEntity {
 	return &UpdateTaskUnprocessableEntity{}
 }
 
+// Code gets the status code for the update task unprocessable entity response
+func (o *UpdateTaskUnprocessableEntity) Code() int {
+	return 422
+}
+
 // WithPayload adds the payload to the update task unprocessable entity response
 func (o *UpdateTaskUnprocessableEntity) WithPayload(payload *models.ValidationError) *UpdateTaskUnprocessableEntity {
 	o.Payload = payload
@@ -78,6 +103,21 @@ func (o *UpdateTaskUnprocessableEntity) WithPayload(payload *models.ValidationEr
 // SetPayload sets the payload to the update task unprocessable entity response
 func (o *UpdateTaskUnprocessableEntity) SetPayload(payload *models.ValidationError) {
 	o.Payload = payload
+}
+
+// WithPayloadValue adds a copy of the payload to the update task unprocessable entity response.
+//
+// Unlike WithPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *UpdateTaskUnprocessableEntity) WithPayloadValue(payload models.ValidationError) *UpdateTaskUnprocessableEntity {
+	o.Payload = &payload
+	return o
+}
+
+// SetPayloadValue sets a copy of the payload to the update task unprocessable entity response.
+//
+// Unlike SetPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *UpdateTaskUnprocessableEntity) SetPayloadValue(payload models.ValidationError) {
+	o.Payload = &payload
 }
 
 // WriteResponse to the client
@@ -126,6 +166,11 @@ func (o *UpdateTaskDefault) SetStatusCode(code int) {
 	o._statusCode = code
 }
 
+// Code gets the status code for the update task default response
+func (o *UpdateTaskDefault) Code() int {
+	return o._statusCode
+}
+
 // WithXErrorCode adds the xErrorCode to the update task default response
 func (o *UpdateTaskDefault) WithXErrorCode(xErrorCode string) *UpdateTaskDefault {
 	o.XErrorCode = xErrorCode
@@ -148,14 +193,29 @@ func (o *UpdateTaskDefault) SetPayload(payload *models.Error) {
 	o.Payload = payload
 }
 
+// WithPayloadValue adds a copy of the payload to the update task default response.
+//
+// Unlike WithPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *UpdateTaskDefault) WithPayloadValue(payload models.Error) *UpdateTaskDefault {
+	o.Payload = &payload
+	return o
+}
+
+// SetPayloadValue sets a copy of the payload to the update task default response.
+//
+// Unlike SetPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *UpdateTaskDefault) SetPayloadValue(payload models.Error) {
+	o.Payload = &payload
+}
+
 // WriteResponse to the client
 func (o *UpdateTaskDefault) WriteResponse(rw http.ResponseWriter, producer runtime.Producer) {
 
 	// response header X-Error-Code
 
-	xErrorCode := o.XErrorCode
-	if xErrorCode != "" {
-		rw.Header().Set("X-Error-Code", xErrorCode)
+	xErrorCodeH := o.XErrorCode
+	if xErrorCodeH != "" {
+		rw.Header().Set("X-Error-Code", xErrorCodeH)
 	}
 
 	rw.WriteHeader(o._statusCode)

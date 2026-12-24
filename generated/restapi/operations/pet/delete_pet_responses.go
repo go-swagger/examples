@@ -23,6 +23,11 @@ func NewDeletePetBadRequest() *DeletePetBadRequest {
 	return &DeletePetBadRequest{}
 }
 
+// Code gets the status code for the delete pet bad request response
+func (o *DeletePetBadRequest) Code() int {
+	return 400
+}
+
 // WriteResponse to the client
 func (o *DeletePetBadRequest) WriteResponse(rw http.ResponseWriter, producer runtime.Producer) {
 

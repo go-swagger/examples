@@ -23,6 +23,11 @@ func NewUpdatePetWithFormMethodNotAllowed() *UpdatePetWithFormMethodNotAllowed {
 	return &UpdatePetWithFormMethodNotAllowed{}
 }
 
+// Code gets the status code for the update pet with form method not allowed response
+func (o *UpdatePetWithFormMethodNotAllowed) Code() int {
+	return 405
+}
+
 // WriteResponse to the client
 func (o *UpdatePetWithFormMethodNotAllowed) WriteResponse(rw http.ResponseWriter, producer runtime.Producer) {
 

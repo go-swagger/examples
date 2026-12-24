@@ -28,6 +28,11 @@ func NewGetStatusOK() *GetStatusOK {
 	return &GetStatusOK{}
 }
 
+// Code gets the status code for the get status OK response
+func (o *GetStatusOK) Code() int {
+	return 200
+}
+
 // WithPayload adds the payload to the get status OK response
 func (o *GetStatusOK) WithPayload(payload *models.Status) *GetStatusOK {
 	o.Payload = payload
@@ -37,6 +42,21 @@ func (o *GetStatusOK) WithPayload(payload *models.Status) *GetStatusOK {
 // SetPayload sets the payload to the get status OK response
 func (o *GetStatusOK) SetPayload(payload *models.Status) {
 	o.Payload = payload
+}
+
+// WithPayloadValue adds a copy of the payload to the get status OK response.
+//
+// Unlike WithPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *GetStatusOK) WithPayloadValue(payload models.Status) *GetStatusOK {
+	o.Payload = &payload
+	return o
+}
+
+// SetPayloadValue sets a copy of the payload to the get status OK response.
+//
+// Unlike SetPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *GetStatusOK) SetPayloadValue(payload models.Status) {
+	o.Payload = &payload
 }
 
 // WriteResponse to the client

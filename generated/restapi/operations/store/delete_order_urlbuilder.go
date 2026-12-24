@@ -39,9 +39,9 @@ func (o *DeleteOrderURL) Build() (*url.URL, error) {
 
 	var _path = "/stores/order/{orderId}"
 
-	orderID := o.OrderID
-	if orderID != "" {
-		_path = strings.ReplaceAll(_path, "{orderId}", orderID)
+	orderIDP := o.OrderID
+	if orderIDP != "" {
+		_path = strings.ReplaceAll(_path, "{orderId}", orderIDP)
 	} else {
 		return nil, errors.New("orderID is required on DeleteOrderURL")
 	}
