@@ -28,6 +28,11 @@ func NewCreateCreated() *CreateCreated {
 	return &CreateCreated{}
 }
 
+// Code gets the status code for the create created response
+func (o *CreateCreated) Code() int {
+	return 201
+}
+
 // WithPayload adds the payload to the create created response
 func (o *CreateCreated) WithPayload(payload *models.Customer) *CreateCreated {
 	o.Payload = payload
@@ -37,6 +42,21 @@ func (o *CreateCreated) WithPayload(payload *models.Customer) *CreateCreated {
 // SetPayload sets the payload to the create created response
 func (o *CreateCreated) SetPayload(payload *models.Customer) {
 	o.Payload = payload
+}
+
+// WithPayloadValue adds a copy of the payload to the create created response.
+//
+// Unlike WithPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *CreateCreated) WithPayloadValue(payload models.Customer) *CreateCreated {
+	o.Payload = &payload
+	return o
+}
+
+// SetPayloadValue sets a copy of the payload to the create created response.
+//
+// Unlike SetPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *CreateCreated) SetPayloadValue(payload models.Customer) {
+	o.Payload = &payload
 }
 
 // WriteResponse to the client
@@ -83,6 +103,11 @@ func (o *CreateDefault) SetStatusCode(code int) {
 	o._statusCode = code
 }
 
+// Code gets the status code for the create default response
+func (o *CreateDefault) Code() int {
+	return o._statusCode
+}
+
 // WithPayload adds the payload to the create default response
 func (o *CreateDefault) WithPayload(payload *models.Error) *CreateDefault {
 	o.Payload = payload
@@ -92,6 +117,21 @@ func (o *CreateDefault) WithPayload(payload *models.Error) *CreateDefault {
 // SetPayload sets the payload to the create default response
 func (o *CreateDefault) SetPayload(payload *models.Error) {
 	o.Payload = payload
+}
+
+// WithPayloadValue adds a copy of the payload to the create default response.
+//
+// Unlike WithPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *CreateDefault) WithPayloadValue(payload models.Error) *CreateDefault {
+	o.Payload = &payload
+	return o
+}
+
+// SetPayloadValue sets a copy of the payload to the create default response.
+//
+// Unlike SetPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *CreateDefault) SetPayloadValue(payload models.Error) {
+	o.Payload = &payload
 }
 
 // WriteResponse to the client

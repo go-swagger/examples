@@ -102,6 +102,17 @@ func (m *Order) validateStatusEnum(path, location string, value string) error {
 	return nil
 }
 
+// OrderStatusEnumValues returns the allowed values, in the order of the spec.
+// The slice is a copy: changing it does not change validation.
+func OrderStatusEnumValues() []string {
+	values := make([]string, len(orderTypeStatusPropEnum))
+	for i, value := range orderTypeStatusPropEnum {
+		values[i] = value.(string)
+	}
+
+	return values
+}
+
 func (m *Order) validateStatus(formats strfmt.Registry) error {
 	if typeutils.IsZero(m.Status) { // not required
 		return nil

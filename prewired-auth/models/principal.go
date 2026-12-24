@@ -75,6 +75,17 @@ func (m *Principal) validateKindEnum(path, location string, value string) error 
 	return nil
 }
 
+// PrincipalKindEnumValues returns the allowed values, in the order of the spec.
+// The slice is a copy: changing it does not change validation.
+func PrincipalKindEnumValues() []string {
+	values := make([]string, len(principalTypeKindPropEnum))
+	for i, value := range principalTypeKindPropEnum {
+		values[i] = value.(string)
+	}
+
+	return values
+}
+
 func (m *Principal) validateKind(formats strfmt.Registry) error {
 	if typeutils.IsZero(m.Kind) { // not required
 		return nil

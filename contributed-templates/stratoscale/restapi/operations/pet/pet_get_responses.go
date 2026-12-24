@@ -28,6 +28,11 @@ func NewPetGetOK() *PetGetOK {
 	return &PetGetOK{}
 }
 
+// Code gets the status code for the pet get OK response
+func (o *PetGetOK) Code() int {
+	return 200
+}
+
 // WithPayload adds the payload to the pet get OK response
 func (o *PetGetOK) WithPayload(payload *models.Pet) *PetGetOK {
 	o.Payload = payload
@@ -37,6 +42,21 @@ func (o *PetGetOK) WithPayload(payload *models.Pet) *PetGetOK {
 // SetPayload sets the payload to the pet get OK response
 func (o *PetGetOK) SetPayload(payload *models.Pet) {
 	o.Payload = payload
+}
+
+// WithPayloadValue adds a copy of the payload to the pet get OK response.
+//
+// Unlike WithPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *PetGetOK) WithPayloadValue(payload models.Pet) *PetGetOK {
+	o.Payload = &payload
+	return o
+}
+
+// SetPayloadValue sets a copy of the payload to the pet get OK response.
+//
+// Unlike SetPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *PetGetOK) SetPayloadValue(payload models.Pet) {
+	o.Payload = &payload
 }
 
 // WriteResponse to the client
@@ -66,6 +86,11 @@ func NewPetGetBadRequest() *PetGetBadRequest {
 	return &PetGetBadRequest{}
 }
 
+// Code gets the status code for the pet get bad request response
+func (o *PetGetBadRequest) Code() int {
+	return 400
+}
+
 // WriteResponse to the client
 func (o *PetGetBadRequest) WriteResponse(rw http.ResponseWriter, producer runtime.Producer) {
 
@@ -87,6 +112,11 @@ type PetGetNotFound struct {
 func NewPetGetNotFound() *PetGetNotFound {
 
 	return &PetGetNotFound{}
+}
+
+// Code gets the status code for the pet get not found response
+func (o *PetGetNotFound) Code() int {
+	return 404
 }
 
 // WriteResponse to the client

@@ -28,6 +28,11 @@ func NewFindOK() *FindOK {
 	return &FindOK{}
 }
 
+// Code gets the status code for the find OK response
+func (o *FindOK) Code() int {
+	return 200
+}
+
 // WithPayload adds the payload to the find OK response
 func (o *FindOK) WithPayload(payload []*models.Item) *FindOK {
 	o.Payload = payload
@@ -36,6 +41,21 @@ func (o *FindOK) WithPayload(payload []*models.Item) *FindOK {
 
 // SetPayload sets the payload to the find OK response
 func (o *FindOK) SetPayload(payload []*models.Item) {
+	o.Payload = payload
+}
+
+// WithPayloadValue adds a copy of the payload to the find OK response.
+//
+// Unlike WithPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *FindOK) WithPayloadValue(payload []*models.Item) *FindOK {
+	o.Payload = payload
+	return o
+}
+
+// SetPayloadValue sets a copy of the payload to the find OK response.
+//
+// Unlike SetPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *FindOK) SetPayloadValue(payload []*models.Item) {
 	o.Payload = payload
 }
 
@@ -86,6 +106,11 @@ func (o *FindDefault) SetStatusCode(code int) {
 	o._statusCode = code
 }
 
+// Code gets the status code for the find default response
+func (o *FindDefault) Code() int {
+	return o._statusCode
+}
+
 // WithPayload adds the payload to the find default response
 func (o *FindDefault) WithPayload(payload *models.Error) *FindDefault {
 	o.Payload = payload
@@ -95,6 +120,21 @@ func (o *FindDefault) WithPayload(payload *models.Error) *FindDefault {
 // SetPayload sets the payload to the find default response
 func (o *FindDefault) SetPayload(payload *models.Error) {
 	o.Payload = payload
+}
+
+// WithPayloadValue adds a copy of the payload to the find default response.
+//
+// Unlike WithPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *FindDefault) WithPayloadValue(payload models.Error) *FindDefault {
+	o.Payload = &payload
+	return o
+}
+
+// SetPayloadValue sets a copy of the payload to the find default response.
+//
+// Unlike SetPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *FindDefault) SetPayloadValue(payload models.Error) {
+	o.Payload = &payload
 }
 
 // WriteResponse to the client

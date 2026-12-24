@@ -37,6 +37,11 @@ func (o *CreateUserDefault) SetStatusCode(code int) {
 	o._statusCode = code
 }
 
+// Code gets the status code for the create user default response
+func (o *CreateUserDefault) Code() int {
+	return o._statusCode
+}
+
 // WriteResponse to the client
 func (o *CreateUserDefault) WriteResponse(rw http.ResponseWriter, producer runtime.Producer) {
 

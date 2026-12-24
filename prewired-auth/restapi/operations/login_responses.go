@@ -26,6 +26,11 @@ func NewLoginNoContent() *LoginNoContent {
 	return &LoginNoContent{}
 }
 
+// Code gets the status code for the login no content response
+func (o *LoginNoContent) Code() int {
+	return 204
+}
+
 // WithSetCookie adds the setCookie to the login no content response
 func (o *LoginNoContent) WithSetCookie(setCookie string) *LoginNoContent {
 	o.SetCookie = setCookie
@@ -42,9 +47,9 @@ func (o *LoginNoContent) WriteResponse(rw http.ResponseWriter, producer runtime.
 
 	// response header Set-Cookie
 
-	setCookie := o.SetCookie
-	if setCookie != "" {
-		rw.Header().Set("Set-Cookie", setCookie)
+	setCookieH := o.SetCookie
+	if setCookieH != "" {
+		rw.Header().Set("Set-Cookie", setCookieH)
 	}
 
 	rw.Header().Del(runtime.HeaderContentType) // Remove Content-Type on empty responses
@@ -84,6 +89,11 @@ func (o *LoginDefault) SetStatusCode(code int) {
 	o._statusCode = code
 }
 
+// Code gets the status code for the login default response
+func (o *LoginDefault) Code() int {
+	return o._statusCode
+}
+
 // WithPayload adds the payload to the login default response
 func (o *LoginDefault) WithPayload(payload *models.Error) *LoginDefault {
 	o.Payload = payload
@@ -93,6 +103,21 @@ func (o *LoginDefault) WithPayload(payload *models.Error) *LoginDefault {
 // SetPayload sets the payload to the login default response
 func (o *LoginDefault) SetPayload(payload *models.Error) {
 	o.Payload = payload
+}
+
+// WithPayloadValue adds a copy of the payload to the login default response.
+//
+// Unlike WithPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *LoginDefault) WithPayloadValue(payload models.Error) *LoginDefault {
+	o.Payload = &payload
+	return o
+}
+
+// SetPayloadValue sets a copy of the payload to the login default response.
+//
+// Unlike SetPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *LoginDefault) SetPayloadValue(payload models.Error) {
+	o.Payload = &payload
 }
 
 // WriteResponse to the client

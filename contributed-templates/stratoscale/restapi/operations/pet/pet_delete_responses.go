@@ -23,6 +23,11 @@ func NewPetDeleteNoContent() *PetDeleteNoContent {
 	return &PetDeleteNoContent{}
 }
 
+// Code gets the status code for the pet delete no content response
+func (o *PetDeleteNoContent) Code() int {
+	return 204
+}
+
 // WriteResponse to the client
 func (o *PetDeleteNoContent) WriteResponse(rw http.ResponseWriter, producer runtime.Producer) {
 
@@ -46,6 +51,11 @@ func NewPetDeleteBadRequest() *PetDeleteBadRequest {
 	return &PetDeleteBadRequest{}
 }
 
+// Code gets the status code for the pet delete bad request response
+func (o *PetDeleteBadRequest) Code() int {
+	return 400
+}
+
 // WriteResponse to the client
 func (o *PetDeleteBadRequest) WriteResponse(rw http.ResponseWriter, producer runtime.Producer) {
 
@@ -67,6 +77,11 @@ type PetDeleteNotFound struct {
 func NewPetDeleteNotFound() *PetDeleteNotFound {
 
 	return &PetDeleteNotFound{}
+}
+
+// Code gets the status code for the pet delete not found response
+func (o *PetDeleteNotFound) Code() int {
+	return 404
 }
 
 // WriteResponse to the client

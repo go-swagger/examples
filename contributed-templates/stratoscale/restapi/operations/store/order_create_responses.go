@@ -28,6 +28,11 @@ func NewOrderCreateOK() *OrderCreateOK {
 	return &OrderCreateOK{}
 }
 
+// Code gets the status code for the order create OK response
+func (o *OrderCreateOK) Code() int {
+	return 200
+}
+
 // WithPayload adds the payload to the order create OK response
 func (o *OrderCreateOK) WithPayload(payload *models.Order) *OrderCreateOK {
 	o.Payload = payload
@@ -37,6 +42,21 @@ func (o *OrderCreateOK) WithPayload(payload *models.Order) *OrderCreateOK {
 // SetPayload sets the payload to the order create OK response
 func (o *OrderCreateOK) SetPayload(payload *models.Order) {
 	o.Payload = payload
+}
+
+// WithPayloadValue adds a copy of the payload to the order create OK response.
+//
+// Unlike WithPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *OrderCreateOK) WithPayloadValue(payload models.Order) *OrderCreateOK {
+	o.Payload = &payload
+	return o
+}
+
+// SetPayloadValue sets a copy of the payload to the order create OK response.
+//
+// Unlike SetPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *OrderCreateOK) SetPayloadValue(payload models.Order) {
+	o.Payload = &payload
 }
 
 // WriteResponse to the client
@@ -64,6 +84,11 @@ type OrderCreateBadRequest struct {
 func NewOrderCreateBadRequest() *OrderCreateBadRequest {
 
 	return &OrderCreateBadRequest{}
+}
+
+// Code gets the status code for the order create bad request response
+func (o *OrderCreateBadRequest) Code() int {
+	return 400
 }
 
 // WriteResponse to the client

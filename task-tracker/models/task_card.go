@@ -282,6 +282,17 @@ func (m *TaskCard) validateStatusEnum(path, location string, value string) error
 	return nil
 }
 
+// TaskCardStatusEnumValues returns the allowed values, in the order of the spec.
+// The slice is a copy: changing it does not change validation.
+func TaskCardStatusEnumValues() []string {
+	values := make([]string, len(taskCardTypeStatusPropEnum))
+	for i, value := range taskCardTypeStatusPropEnum {
+		values[i] = value.(string)
+	}
+
+	return values
+}
+
 func (m *TaskCard) validateStatus(formats strfmt.Registry) error {
 
 	if err := validate.Required("status", "body", m.Status); err != nil {
@@ -307,7 +318,7 @@ func (m *TaskCard) validateTags(formats strfmt.Registry) error {
 		return err
 	}
 
-	if err := validate.UniqueItems("tags", "body", m.Tags); err != nil {
+	if err := validate.UniqueScalarItems("tags", "body", m.Tags); err != nil {
 		return err
 	}
 

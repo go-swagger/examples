@@ -23,6 +23,11 @@ func NewUploadFileOK() *UploadFileOK {
 	return &UploadFileOK{}
 }
 
+// Code gets the status code for the upload file OK response
+func (o *UploadFileOK) Code() int {
+	return 200
+}
+
 // WriteResponse to the client
 func (o *UploadFileOK) WriteResponse(rw http.ResponseWriter, producer runtime.Producer) {
 

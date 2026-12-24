@@ -37,6 +37,11 @@ func (o *CreateUsersWithListInputDefault) SetStatusCode(code int) {
 	o._statusCode = code
 }
 
+// Code gets the status code for the create users with list input default response
+func (o *CreateUsersWithListInputDefault) Code() int {
+	return o._statusCode
+}
+
 // WriteResponse to the client
 func (o *CreateUsersWithListInputDefault) WriteResponse(rw http.ResponseWriter, producer runtime.Producer) {
 

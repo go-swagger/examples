@@ -39,9 +39,9 @@ func (o *GetLegacyProductURL) Build() (*url.URL, error) {
 
 	var _path = "/legacy/products/{id}"
 
-	id := o.ID
-	if id != "" {
-		_path = strings.ReplaceAll(_path, "{id}", id)
+	idP := o.ID
+	if idP != "" {
+		_path = strings.ReplaceAll(_path, "{id}", idP)
 	} else {
 		return nil, errors.New("id is required on GetLegacyProductURL")
 	}

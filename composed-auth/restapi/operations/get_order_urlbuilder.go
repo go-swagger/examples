@@ -39,9 +39,9 @@ func (o *GetOrderURL) Build() (*url.URL, error) {
 
 	var _path = "/order/{orderID}"
 
-	orderID := o.OrderID
-	if orderID != "" {
-		_path = strings.ReplaceAll(_path, "{orderID}", orderID)
+	orderIDP := o.OrderID
+	if orderIDP != "" {
+		_path = strings.ReplaceAll(_path, "{orderID}", orderIDP)
 	} else {
 		return nil, errors.New("orderID is required on GetOrderURL")
 	}

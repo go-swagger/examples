@@ -28,6 +28,11 @@ func NewGreetOK() *GreetOK {
 	return &GreetOK{}
 }
 
+// Code gets the status code for the greet OK response
+func (o *GreetOK) Code() int {
+	return 200
+}
+
 // WithPayload adds the payload to the greet OK response
 func (o *GreetOK) WithPayload(payload *models.Greeting) *GreetOK {
 	o.Payload = payload
@@ -37,6 +42,21 @@ func (o *GreetOK) WithPayload(payload *models.Greeting) *GreetOK {
 // SetPayload sets the payload to the greet OK response
 func (o *GreetOK) SetPayload(payload *models.Greeting) {
 	o.Payload = payload
+}
+
+// WithPayloadValue adds a copy of the payload to the greet OK response.
+//
+// Unlike WithPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *GreetOK) WithPayloadValue(payload models.Greeting) *GreetOK {
+	o.Payload = &payload
+	return o
+}
+
+// SetPayloadValue sets a copy of the payload to the greet OK response.
+//
+// Unlike SetPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *GreetOK) SetPayloadValue(payload models.Greeting) {
+	o.Payload = &payload
 }
 
 // WriteResponse to the client
@@ -83,6 +103,11 @@ func (o *GreetDefault) SetStatusCode(code int) {
 	o._statusCode = code
 }
 
+// Code gets the status code for the greet default response
+func (o *GreetDefault) Code() int {
+	return o._statusCode
+}
+
 // WithPayload adds the payload to the greet default response
 func (o *GreetDefault) WithPayload(payload *models.Error) *GreetDefault {
 	o.Payload = payload
@@ -92,6 +117,21 @@ func (o *GreetDefault) WithPayload(payload *models.Error) *GreetDefault {
 // SetPayload sets the payload to the greet default response
 func (o *GreetDefault) SetPayload(payload *models.Error) {
 	o.Payload = payload
+}
+
+// WithPayloadValue adds a copy of the payload to the greet default response.
+//
+// Unlike WithPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *GreetDefault) WithPayloadValue(payload models.Error) *GreetDefault {
+	o.Payload = &payload
+	return o
+}
+
+// SetPayloadValue sets a copy of the payload to the greet default response.
+//
+// Unlike SetPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *GreetDefault) SetPayloadValue(payload models.Error) {
+	o.Payload = &payload
 }
 
 // WriteResponse to the client

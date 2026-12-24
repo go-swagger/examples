@@ -27,6 +27,11 @@ func NewElapseOK() *ElapseOK {
 	return &ElapseOK{}
 }
 
+// Code gets the status code for the elapse OK response
+func (o *ElapseOK) Code() int {
+	return 200
+}
+
 // WithPayload adds the payload to the elapse OK response
 func (o *ElapseOK) WithPayload(payload io.ReadCloser) *ElapseOK {
 	o.Payload = payload
@@ -35,6 +40,21 @@ func (o *ElapseOK) WithPayload(payload io.ReadCloser) *ElapseOK {
 
 // SetPayload sets the payload to the elapse OK response
 func (o *ElapseOK) SetPayload(payload io.ReadCloser) {
+	o.Payload = payload
+}
+
+// WithPayloadValue adds a copy of the payload to the elapse OK response.
+//
+// Unlike WithPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *ElapseOK) WithPayloadValue(payload io.ReadCloser) *ElapseOK {
+	o.Payload = payload
+	return o
+}
+
+// SetPayloadValue sets a copy of the payload to the elapse OK response.
+//
+// Unlike SetPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *ElapseOK) SetPayloadValue(payload io.ReadCloser) {
 	o.Payload = payload
 }
 
@@ -61,6 +81,11 @@ type ElapseForbidden struct {
 func NewElapseForbidden() *ElapseForbidden {
 
 	return &ElapseForbidden{}
+}
+
+// Code gets the status code for the elapse forbidden response
+func (o *ElapseForbidden) Code() int {
+	return 403
 }
 
 // WriteResponse to the client
