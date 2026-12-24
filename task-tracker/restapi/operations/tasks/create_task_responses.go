@@ -29,6 +29,11 @@ func NewCreateTaskCreated() *CreateTaskCreated {
 	return &CreateTaskCreated{}
 }
 
+// Code gets the status code for the create task created response
+func (o *CreateTaskCreated) Code() int {
+	return 201
+}
+
 // WithLocation adds the location to the create task created response
 func (o *CreateTaskCreated) WithLocation(location strfmt.URI) *CreateTaskCreated {
 	o.Location = location
@@ -45,9 +50,9 @@ func (o *CreateTaskCreated) WriteResponse(rw http.ResponseWriter, producer runti
 
 	// response header Location
 
-	location := o.Location.String()
-	if location != "" {
-		rw.Header().Set("Location", location)
+	locationH := o.Location.String()
+	if locationH != "" {
+		rw.Header().Set("Location", locationH)
 	}
 
 	rw.Header().Del(runtime.HeaderContentType) // Remove Content-Type on empty responses
@@ -89,6 +94,11 @@ func (o *CreateTaskDefault) SetStatusCode(code int) {
 	o._statusCode = code
 }
 
+// Code gets the status code for the create task default response
+func (o *CreateTaskDefault) Code() int {
+	return o._statusCode
+}
+
 // WithXErrorCode adds the xErrorCode to the create task default response
 func (o *CreateTaskDefault) WithXErrorCode(xErrorCode string) *CreateTaskDefault {
 	o.XErrorCode = xErrorCode
@@ -111,14 +121,29 @@ func (o *CreateTaskDefault) SetPayload(payload *models.Error) {
 	o.Payload = payload
 }
 
+// WithPayloadValue adds a copy of the payload to the create task default response.
+//
+// Unlike WithPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *CreateTaskDefault) WithPayloadValue(payload models.Error) *CreateTaskDefault {
+	o.Payload = &payload
+	return o
+}
+
+// SetPayloadValue sets a copy of the payload to the create task default response.
+//
+// Unlike SetPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *CreateTaskDefault) SetPayloadValue(payload models.Error) {
+	o.Payload = &payload
+}
+
 // WriteResponse to the client
 func (o *CreateTaskDefault) WriteResponse(rw http.ResponseWriter, producer runtime.Producer) {
 
 	// response header X-Error-Code
 
-	xErrorCode := o.XErrorCode
-	if xErrorCode != "" {
-		rw.Header().Set("X-Error-Code", xErrorCode)
+	xErrorCodeH := o.XErrorCode
+	if xErrorCodeH != "" {
+		rw.Header().Set("X-Error-Code", xErrorCodeH)
 	}
 
 	rw.WriteHeader(o._statusCode)

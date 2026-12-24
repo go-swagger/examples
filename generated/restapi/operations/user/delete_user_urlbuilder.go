@@ -39,9 +39,9 @@ func (o *DeleteUserURL) Build() (*url.URL, error) {
 
 	var _path = "/users/{username}"
 
-	username := o.Username
-	if username != "" {
-		_path = strings.ReplaceAll(_path, "{username}", username)
+	usernameP := o.Username
+	if usernameP != "" {
+		_path = strings.ReplaceAll(_path, "{username}", usernameP)
 	} else {
 		return nil, errors.New("username is required on DeleteUserURL")
 	}

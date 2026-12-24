@@ -28,6 +28,11 @@ func NewGetPetByIDOK() *GetPetByIDOK {
 	return &GetPetByIDOK{}
 }
 
+// Code gets the status code for the get pet by ID OK response
+func (o *GetPetByIDOK) Code() int {
+	return 200
+}
+
 // WithPayload adds the payload to the get pet by ID OK response
 func (o *GetPetByIDOK) WithPayload(payload *models.Pet) *GetPetByIDOK {
 	o.Payload = payload
@@ -37,6 +42,21 @@ func (o *GetPetByIDOK) WithPayload(payload *models.Pet) *GetPetByIDOK {
 // SetPayload sets the payload to the get pet by ID OK response
 func (o *GetPetByIDOK) SetPayload(payload *models.Pet) {
 	o.Payload = payload
+}
+
+// WithPayloadValue adds a copy of the payload to the get pet by ID OK response.
+//
+// Unlike WithPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *GetPetByIDOK) WithPayloadValue(payload models.Pet) *GetPetByIDOK {
+	o.Payload = &payload
+	return o
+}
+
+// SetPayloadValue sets a copy of the payload to the get pet by ID OK response.
+//
+// Unlike SetPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *GetPetByIDOK) SetPayloadValue(payload models.Pet) {
+	o.Payload = &payload
 }
 
 // WriteResponse to the client
@@ -66,6 +86,11 @@ func NewGetPetByIDBadRequest() *GetPetByIDBadRequest {
 	return &GetPetByIDBadRequest{}
 }
 
+// Code gets the status code for the get pet by ID bad request response
+func (o *GetPetByIDBadRequest) Code() int {
+	return 400
+}
+
 // WriteResponse to the client
 func (o *GetPetByIDBadRequest) WriteResponse(rw http.ResponseWriter, producer runtime.Producer) {
 
@@ -87,6 +112,11 @@ type GetPetByIDNotFound struct {
 func NewGetPetByIDNotFound() *GetPetByIDNotFound {
 
 	return &GetPetByIDNotFound{}
+}
+
+// Code gets the status code for the get pet by ID not found response
+func (o *GetPetByIDNotFound) Code() int {
+	return 404
 }
 
 // WriteResponse to the client

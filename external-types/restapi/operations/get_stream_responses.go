@@ -44,6 +44,11 @@ func (o *GetStreamDefault) SetStatusCode(code int) {
 	o._statusCode = code
 }
 
+// Code gets the status code for the get stream default response
+func (o *GetStreamDefault) Code() int {
+	return o._statusCode
+}
+
 // WithPayload adds the payload to the get stream default response
 func (o *GetStreamDefault) WithPayload(payload models.MyStreamer) *GetStreamDefault {
 	o.Payload = payload
@@ -52,6 +57,21 @@ func (o *GetStreamDefault) WithPayload(payload models.MyStreamer) *GetStreamDefa
 
 // SetPayload sets the payload to the get stream default response
 func (o *GetStreamDefault) SetPayload(payload models.MyStreamer) {
+	o.Payload = payload
+}
+
+// WithPayloadValue adds a copy of the payload to the get stream default response.
+//
+// Unlike WithPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *GetStreamDefault) WithPayloadValue(payload models.MyStreamer) *GetStreamDefault {
+	o.Payload = payload
+	return o
+}
+
+// SetPayloadValue sets a copy of the payload to the get stream default response.
+//
+// Unlike SetPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *GetStreamDefault) SetPayloadValue(payload models.MyStreamer) {
 	o.Payload = payload
 }
 

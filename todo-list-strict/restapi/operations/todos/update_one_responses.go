@@ -29,6 +29,11 @@ func NewUpdateOneOK() *UpdateOneOK {
 	return &UpdateOneOK{}
 }
 
+// Code gets the status code for the update one OK response
+func (o *UpdateOneOK) Code() int {
+	return 200
+}
+
 // WithPayload adds the payload to the update one OK response
 func (o *UpdateOneOK) WithPayload(payload *models.Item) *UpdateOneOK {
 	o.Payload = payload
@@ -38,6 +43,21 @@ func (o *UpdateOneOK) WithPayload(payload *models.Item) *UpdateOneOK {
 // SetPayload sets the payload to the update one OK response
 func (o *UpdateOneOK) SetPayload(payload *models.Item) {
 	o.Payload = payload
+}
+
+// WithPayloadValue adds a copy of the payload to the update one OK response.
+//
+// Unlike WithPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *UpdateOneOK) WithPayloadValue(payload models.Item) *UpdateOneOK {
+	o.Payload = &payload
+	return o
+}
+
+// SetPayloadValue sets a copy of the payload to the update one OK response.
+//
+// Unlike SetPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *UpdateOneOK) SetPayloadValue(payload models.Item) {
+	o.Payload = &payload
 }
 
 // WriteResponse to the client
@@ -86,6 +106,11 @@ func (o *UpdateOneDefault) SetStatusCode(code int) {
 	o._statusCode = code
 }
 
+// Code gets the status code for the update one default response
+func (o *UpdateOneDefault) Code() int {
+	return o._statusCode
+}
+
 // WithPayload adds the payload to the update one default response
 func (o *UpdateOneDefault) WithPayload(payload *models.Error) *UpdateOneDefault {
 	o.Payload = payload
@@ -95,6 +120,21 @@ func (o *UpdateOneDefault) WithPayload(payload *models.Error) *UpdateOneDefault 
 // SetPayload sets the payload to the update one default response
 func (o *UpdateOneDefault) SetPayload(payload *models.Error) {
 	o.Payload = payload
+}
+
+// WithPayloadValue adds a copy of the payload to the update one default response.
+//
+// Unlike WithPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *UpdateOneDefault) WithPayloadValue(payload models.Error) *UpdateOneDefault {
+	o.Payload = &payload
+	return o
+}
+
+// SetPayloadValue sets a copy of the payload to the update one default response.
+//
+// Unlike SetPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *UpdateOneDefault) SetPayloadValue(payload models.Error) {
+	o.Payload = &payload
 }
 
 // WriteResponse to the client

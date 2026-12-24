@@ -76,10 +76,10 @@ func (o *ListTasksURL) Build() (*url.URL, error) {
 		}
 	}
 
-	status := stringutils.JoinByFormat(statusIR, "pipes")
+	statusJ := stringutils.JoinByFormat(statusIR, "pipes")
 
-	if len(status) > 0 {
-		qsv := status[0]
+	if len(statusJ) > 0 {
+		qsv := statusJ[0]
 		if qsv != "" {
 			qs.Set("status", qsv)
 		}
@@ -93,10 +93,10 @@ func (o *ListTasksURL) Build() (*url.URL, error) {
 		}
 	}
 
-	tags := stringutils.JoinByFormat(tagsIR, "")
+	tagsJ := stringutils.JoinByFormat(tagsIR, "")
 
-	if len(tags) > 0 {
-		qsv := tags[0]
+	if len(tagsJ) > 0 {
+		qsv := tagsJ[0]
 		if qsv != "" {
 			qs.Set("tags", qsv)
 		}

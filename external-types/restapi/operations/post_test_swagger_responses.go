@@ -45,6 +45,11 @@ func (o *PostTestDefault) SetStatusCode(code int) {
 	o._statusCode = code
 }
 
+// Code gets the status code for the post test default response
+func (o *PostTestDefault) Code() int {
+	return o._statusCode
+}
+
 // WithPayload adds the payload to the post test default response
 func (o *PostTestDefault) WithPayload(payload map[string][]map[string]custom.MyAlternateString) *PostTestDefault {
 	o.Payload = payload
@@ -53,6 +58,21 @@ func (o *PostTestDefault) WithPayload(payload map[string][]map[string]custom.MyA
 
 // SetPayload sets the payload to the post test default response
 func (o *PostTestDefault) SetPayload(payload map[string][]map[string]custom.MyAlternateString) {
+	o.Payload = payload
+}
+
+// WithPayloadValue adds a copy of the payload to the post test default response.
+//
+// Unlike WithPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *PostTestDefault) WithPayloadValue(payload map[string][]map[string]custom.MyAlternateString) *PostTestDefault {
+	o.Payload = payload
+	return o
+}
+
+// SetPayloadValue sets a copy of the payload to the post test default response.
+//
+// Unlike SetPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *PostTestDefault) SetPayloadValue(payload map[string][]map[string]custom.MyAlternateString) {
 	o.Payload = payload
 }
 

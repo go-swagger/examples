@@ -28,6 +28,11 @@ func NewPetUpdateCreated() *PetUpdateCreated {
 	return &PetUpdateCreated{}
 }
 
+// Code gets the status code for the pet update created response
+func (o *PetUpdateCreated) Code() int {
+	return 201
+}
+
 // WithPayload adds the payload to the pet update created response
 func (o *PetUpdateCreated) WithPayload(payload *models.Pet) *PetUpdateCreated {
 	o.Payload = payload
@@ -37,6 +42,21 @@ func (o *PetUpdateCreated) WithPayload(payload *models.Pet) *PetUpdateCreated {
 // SetPayload sets the payload to the pet update created response
 func (o *PetUpdateCreated) SetPayload(payload *models.Pet) {
 	o.Payload = payload
+}
+
+// WithPayloadValue adds a copy of the payload to the pet update created response.
+//
+// Unlike WithPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *PetUpdateCreated) WithPayloadValue(payload models.Pet) *PetUpdateCreated {
+	o.Payload = &payload
+	return o
+}
+
+// SetPayloadValue sets a copy of the payload to the pet update created response.
+//
+// Unlike SetPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *PetUpdateCreated) SetPayloadValue(payload models.Pet) {
+	o.Payload = &payload
 }
 
 // WriteResponse to the client
@@ -66,6 +86,11 @@ func NewPetUpdateBadRequest() *PetUpdateBadRequest {
 	return &PetUpdateBadRequest{}
 }
 
+// Code gets the status code for the pet update bad request response
+func (o *PetUpdateBadRequest) Code() int {
+	return 400
+}
+
 // WriteResponse to the client
 func (o *PetUpdateBadRequest) WriteResponse(rw http.ResponseWriter, producer runtime.Producer) {
 
@@ -89,6 +114,11 @@ func NewPetUpdateNotFound() *PetUpdateNotFound {
 	return &PetUpdateNotFound{}
 }
 
+// Code gets the status code for the pet update not found response
+func (o *PetUpdateNotFound) Code() int {
+	return 404
+}
+
 // WriteResponse to the client
 func (o *PetUpdateNotFound) WriteResponse(rw http.ResponseWriter, producer runtime.Producer) {
 
@@ -110,6 +140,11 @@ type PetUpdateMethodNotAllowed struct {
 func NewPetUpdateMethodNotAllowed() *PetUpdateMethodNotAllowed {
 
 	return &PetUpdateMethodNotAllowed{}
+}
+
+// Code gets the status code for the pet update method not allowed response
+func (o *PetUpdateMethodNotAllowed) Code() int {
+	return 405
 }
 
 // WriteResponse to the client

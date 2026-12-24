@@ -56,9 +56,9 @@ func (o *FindPetsByTagsURL) Build() (*url.URL, error) {
 		}
 	}
 
-	tags := stringutils.JoinByFormat(tagsIR, "multi")
+	tagsJ := stringutils.JoinByFormat(tagsIR, "multi")
 
-	for _, qsv := range tags {
+	for _, qsv := range tagsJ {
 		qs.Add("tags", qsv)
 	}
 

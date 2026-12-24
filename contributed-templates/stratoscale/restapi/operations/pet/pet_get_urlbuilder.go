@@ -41,9 +41,9 @@ func (o *PetGetURL) Build() (*url.URL, error) {
 
 	var _path = "/pet/{petId}"
 
-	petID := conv.FormatInteger(o.PetID)
-	if petID != "" {
-		_path = strings.ReplaceAll(_path, "{petId}", petID)
+	petIDP := conv.FormatInteger(o.PetID)
+	if petIDP != "" {
+		_path = strings.ReplaceAll(_path, "{petId}", petIDP)
 	} else {
 		return nil, errors.New("petID is required on PetGetURL")
 	}

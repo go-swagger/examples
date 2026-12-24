@@ -23,6 +23,11 @@ func NewAddPetMethodNotAllowed() *AddPetMethodNotAllowed {
 	return &AddPetMethodNotAllowed{}
 }
 
+// Code gets the status code for the add pet method not allowed response
+func (o *AddPetMethodNotAllowed) Code() int {
+	return 405
+}
+
 // WriteResponse to the client
 func (o *AddPetMethodNotAllowed) WriteResponse(rw http.ResponseWriter, producer runtime.Producer) {
 

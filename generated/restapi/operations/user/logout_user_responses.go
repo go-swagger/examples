@@ -37,6 +37,11 @@ func (o *LogoutUserDefault) SetStatusCode(code int) {
 	o._statusCode = code
 }
 
+// Code gets the status code for the logout user default response
+func (o *LogoutUserDefault) Code() int {
+	return o._statusCode
+}
+
 // WriteResponse to the client
 func (o *LogoutUserDefault) WriteResponse(rw http.ResponseWriter, producer runtime.Producer) {
 

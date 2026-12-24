@@ -28,6 +28,11 @@ func NewGetUserByNameOK() *GetUserByNameOK {
 	return &GetUserByNameOK{}
 }
 
+// Code gets the status code for the get user by name OK response
+func (o *GetUserByNameOK) Code() int {
+	return 200
+}
+
 // WithPayload adds the payload to the get user by name OK response
 func (o *GetUserByNameOK) WithPayload(payload *models.User) *GetUserByNameOK {
 	o.Payload = payload
@@ -37,6 +42,21 @@ func (o *GetUserByNameOK) WithPayload(payload *models.User) *GetUserByNameOK {
 // SetPayload sets the payload to the get user by name OK response
 func (o *GetUserByNameOK) SetPayload(payload *models.User) {
 	o.Payload = payload
+}
+
+// WithPayloadValue adds a copy of the payload to the get user by name OK response.
+//
+// Unlike WithPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *GetUserByNameOK) WithPayloadValue(payload models.User) *GetUserByNameOK {
+	o.Payload = &payload
+	return o
+}
+
+// SetPayloadValue sets a copy of the payload to the get user by name OK response.
+//
+// Unlike SetPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *GetUserByNameOK) SetPayloadValue(payload models.User) {
+	o.Payload = &payload
 }
 
 // WriteResponse to the client
@@ -66,6 +86,11 @@ func NewGetUserByNameBadRequest() *GetUserByNameBadRequest {
 	return &GetUserByNameBadRequest{}
 }
 
+// Code gets the status code for the get user by name bad request response
+func (o *GetUserByNameBadRequest) Code() int {
+	return 400
+}
+
 // WriteResponse to the client
 func (o *GetUserByNameBadRequest) WriteResponse(rw http.ResponseWriter, producer runtime.Producer) {
 
@@ -87,6 +112,11 @@ type GetUserByNameNotFound struct {
 func NewGetUserByNameNotFound() *GetUserByNameNotFound {
 
 	return &GetUserByNameNotFound{}
+}
+
+// Code gets the status code for the get user by name not found response
+func (o *GetUserByNameNotFound) Code() int {
+	return 404
 }
 
 // WriteResponse to the client

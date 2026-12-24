@@ -28,6 +28,11 @@ func NewSendParcelCreated() *SendParcelCreated {
 	return &SendParcelCreated{}
 }
 
+// Code gets the status code for the send parcel created response
+func (o *SendParcelCreated) Code() int {
+	return 201
+}
+
 // WithPayload adds the payload to the send parcel created response
 func (o *SendParcelCreated) WithPayload(payload *models.Parcel) *SendParcelCreated {
 	o.Payload = payload
@@ -37,6 +42,21 @@ func (o *SendParcelCreated) WithPayload(payload *models.Parcel) *SendParcelCreat
 // SetPayload sets the payload to the send parcel created response
 func (o *SendParcelCreated) SetPayload(payload *models.Parcel) {
 	o.Payload = payload
+}
+
+// WithPayloadValue adds a copy of the payload to the send parcel created response.
+//
+// Unlike WithPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *SendParcelCreated) WithPayloadValue(payload models.Parcel) *SendParcelCreated {
+	o.Payload = &payload
+	return o
+}
+
+// SetPayloadValue sets a copy of the payload to the send parcel created response.
+//
+// Unlike SetPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *SendParcelCreated) SetPayloadValue(payload models.Parcel) {
+	o.Payload = &payload
 }
 
 // WriteResponse to the client
@@ -83,6 +103,11 @@ func (o *SendParcelDefault) SetStatusCode(code int) {
 	o._statusCode = code
 }
 
+// Code gets the status code for the send parcel default response
+func (o *SendParcelDefault) Code() int {
+	return o._statusCode
+}
+
 // WithPayload adds the payload to the send parcel default response
 func (o *SendParcelDefault) WithPayload(payload *models.Error) *SendParcelDefault {
 	o.Payload = payload
@@ -92,6 +117,21 @@ func (o *SendParcelDefault) WithPayload(payload *models.Error) *SendParcelDefaul
 // SetPayload sets the payload to the send parcel default response
 func (o *SendParcelDefault) SetPayload(payload *models.Error) {
 	o.Payload = payload
+}
+
+// WithPayloadValue adds a copy of the payload to the send parcel default response.
+//
+// Unlike WithPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *SendParcelDefault) WithPayloadValue(payload models.Error) *SendParcelDefault {
+	o.Payload = &payload
+	return o
+}
+
+// SetPayloadValue sets a copy of the payload to the send parcel default response.
+//
+// Unlike SetPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *SendParcelDefault) SetPayloadValue(payload models.Error) {
+	o.Payload = &payload
 }
 
 // WriteResponse to the client

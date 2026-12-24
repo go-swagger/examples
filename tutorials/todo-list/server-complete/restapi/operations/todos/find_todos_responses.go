@@ -28,6 +28,11 @@ func NewFindTodosOK() *FindTodosOK {
 	return &FindTodosOK{}
 }
 
+// Code gets the status code for the find todos OK response
+func (o *FindTodosOK) Code() int {
+	return 200
+}
+
 // WithPayload adds the payload to the find todos OK response
 func (o *FindTodosOK) WithPayload(payload []*models.Item) *FindTodosOK {
 	o.Payload = payload
@@ -36,6 +41,21 @@ func (o *FindTodosOK) WithPayload(payload []*models.Item) *FindTodosOK {
 
 // SetPayload sets the payload to the find todos OK response
 func (o *FindTodosOK) SetPayload(payload []*models.Item) {
+	o.Payload = payload
+}
+
+// WithPayloadValue adds a copy of the payload to the find todos OK response.
+//
+// Unlike WithPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *FindTodosOK) WithPayloadValue(payload []*models.Item) *FindTodosOK {
+	o.Payload = payload
+	return o
+}
+
+// SetPayloadValue sets a copy of the payload to the find todos OK response.
+//
+// Unlike SetPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *FindTodosOK) SetPayloadValue(payload []*models.Item) {
 	o.Payload = payload
 }
 
@@ -86,6 +106,11 @@ func (o *FindTodosDefault) SetStatusCode(code int) {
 	o._statusCode = code
 }
 
+// Code gets the status code for the find todos default response
+func (o *FindTodosDefault) Code() int {
+	return o._statusCode
+}
+
 // WithPayload adds the payload to the find todos default response
 func (o *FindTodosDefault) WithPayload(payload *models.Error) *FindTodosDefault {
 	o.Payload = payload
@@ -95,6 +120,21 @@ func (o *FindTodosDefault) WithPayload(payload *models.Error) *FindTodosDefault 
 // SetPayload sets the payload to the find todos default response
 func (o *FindTodosDefault) SetPayload(payload *models.Error) {
 	o.Payload = payload
+}
+
+// WithPayloadValue adds a copy of the payload to the find todos default response.
+//
+// Unlike WithPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *FindTodosDefault) WithPayloadValue(payload models.Error) *FindTodosDefault {
+	o.Payload = &payload
+	return o
+}
+
+// SetPayloadValue sets a copy of the payload to the find todos default response.
+//
+// Unlike SetPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *FindTodosDefault) SetPayloadValue(payload models.Error) {
+	o.Payload = &payload
 }
 
 // WriteResponse to the client

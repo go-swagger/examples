@@ -23,6 +23,11 @@ func NewOrderDeleteNoContent() *OrderDeleteNoContent {
 	return &OrderDeleteNoContent{}
 }
 
+// Code gets the status code for the order delete no content response
+func (o *OrderDeleteNoContent) Code() int {
+	return 204
+}
+
 // WriteResponse to the client
 func (o *OrderDeleteNoContent) WriteResponse(rw http.ResponseWriter, producer runtime.Producer) {
 
@@ -46,6 +51,11 @@ func NewOrderDeleteBadRequest() *OrderDeleteBadRequest {
 	return &OrderDeleteBadRequest{}
 }
 
+// Code gets the status code for the order delete bad request response
+func (o *OrderDeleteBadRequest) Code() int {
+	return 400
+}
+
 // WriteResponse to the client
 func (o *OrderDeleteBadRequest) WriteResponse(rw http.ResponseWriter, producer runtime.Producer) {
 
@@ -67,6 +77,11 @@ type OrderDeleteNotFound struct {
 func NewOrderDeleteNotFound() *OrderDeleteNotFound {
 
 	return &OrderDeleteNotFound{}
+}
+
+// Code gets the status code for the order delete not found response
+func (o *OrderDeleteNotFound) Code() int {
+	return 404
 }
 
 // WriteResponse to the client

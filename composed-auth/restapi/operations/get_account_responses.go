@@ -28,6 +28,11 @@ func NewGetAccountOK() *GetAccountOK {
 	return &GetAccountOK{}
 }
 
+// Code gets the status code for the get account OK response
+func (o *GetAccountOK) Code() int {
+	return 200
+}
+
 // WithPayload adds the payload to the get account OK response
 func (o *GetAccountOK) WithPayload(payload any) *GetAccountOK {
 	o.Payload = payload
@@ -36,6 +41,21 @@ func (o *GetAccountOK) WithPayload(payload any) *GetAccountOK {
 
 // SetPayload sets the payload to the get account OK response
 func (o *GetAccountOK) SetPayload(payload any) {
+	o.Payload = payload
+}
+
+// WithPayloadValue adds a copy of the payload to the get account OK response.
+//
+// Unlike WithPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *GetAccountOK) WithPayloadValue(payload any) *GetAccountOK {
+	o.Payload = payload
+	return o
+}
+
+// SetPayloadValue sets a copy of the payload to the get account OK response.
+//
+// Unlike SetPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *GetAccountOK) SetPayloadValue(payload any) {
 	o.Payload = payload
 }
 
@@ -62,6 +82,11 @@ type GetAccountUnauthorized struct {
 func NewGetAccountUnauthorized() *GetAccountUnauthorized {
 
 	return &GetAccountUnauthorized{}
+}
+
+// Code gets the status code for the get account unauthorized response
+func (o *GetAccountUnauthorized) Code() int {
+	return 401
 }
 
 // WriteResponse to the client
@@ -104,6 +129,11 @@ func (o *GetAccountDefault) SetStatusCode(code int) {
 	o._statusCode = code
 }
 
+// Code gets the status code for the get account default response
+func (o *GetAccountDefault) Code() int {
+	return o._statusCode
+}
+
 // WithPayload adds the payload to the get account default response
 func (o *GetAccountDefault) WithPayload(payload *models.Error) *GetAccountDefault {
 	o.Payload = payload
@@ -113,6 +143,21 @@ func (o *GetAccountDefault) WithPayload(payload *models.Error) *GetAccountDefaul
 // SetPayload sets the payload to the get account default response
 func (o *GetAccountDefault) SetPayload(payload *models.Error) {
 	o.Payload = payload
+}
+
+// WithPayloadValue adds a copy of the payload to the get account default response.
+//
+// Unlike WithPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *GetAccountDefault) WithPayloadValue(payload models.Error) *GetAccountDefault {
+	o.Payload = &payload
+	return o
+}
+
+// SetPayloadValue sets a copy of the payload to the get account default response.
+//
+// Unlike SetPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *GetAccountDefault) SetPayloadValue(payload models.Error) {
+	o.Payload = &payload
 }
 
 // WriteResponse to the client

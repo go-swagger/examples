@@ -25,6 +25,11 @@ func NewUploadTaskFileCreated() *UploadTaskFileCreated {
 	return &UploadTaskFileCreated{}
 }
 
+// Code gets the status code for the upload task file created response
+func (o *UploadTaskFileCreated) Code() int {
+	return 201
+}
+
 // WriteResponse to the client
 func (o *UploadTaskFileCreated) WriteResponse(rw http.ResponseWriter, producer runtime.Producer) {
 
@@ -67,6 +72,11 @@ func (o *UploadTaskFileDefault) SetStatusCode(code int) {
 	o._statusCode = code
 }
 
+// Code gets the status code for the upload task file default response
+func (o *UploadTaskFileDefault) Code() int {
+	return o._statusCode
+}
+
 // WithXErrorCode adds the xErrorCode to the upload task file default response
 func (o *UploadTaskFileDefault) WithXErrorCode(xErrorCode string) *UploadTaskFileDefault {
 	o.XErrorCode = xErrorCode
@@ -89,14 +99,29 @@ func (o *UploadTaskFileDefault) SetPayload(payload *models.Error) {
 	o.Payload = payload
 }
 
+// WithPayloadValue adds a copy of the payload to the upload task file default response.
+//
+// Unlike WithPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *UploadTaskFileDefault) WithPayloadValue(payload models.Error) *UploadTaskFileDefault {
+	o.Payload = &payload
+	return o
+}
+
+// SetPayloadValue sets a copy of the payload to the upload task file default response.
+//
+// Unlike SetPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *UploadTaskFileDefault) SetPayloadValue(payload models.Error) {
+	o.Payload = &payload
+}
+
 // WriteResponse to the client
 func (o *UploadTaskFileDefault) WriteResponse(rw http.ResponseWriter, producer runtime.Producer) {
 
 	// response header X-Error-Code
 
-	xErrorCode := o.XErrorCode
-	if xErrorCode != "" {
-		rw.Header().Set("X-Error-Code", xErrorCode)
+	xErrorCodeH := o.XErrorCode
+	if xErrorCodeH != "" {
+		rw.Header().Set("X-Error-Code", xErrorCodeH)
 	}
 
 	rw.WriteHeader(o._statusCode)
