@@ -56,9 +56,9 @@ func (o *FindPetsByStatusURL) Build() (*url.URL, error) {
 		}
 	}
 
-	status := stringutils.JoinByFormat(statusIR, "multi")
+	statusJ := stringutils.JoinByFormat(statusIR, "multi")
 
-	for _, qsv := range status {
+	for _, qsv := range statusJ {
 		qs.Add("status", qsv)
 	}
 

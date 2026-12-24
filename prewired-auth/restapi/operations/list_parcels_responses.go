@@ -28,6 +28,11 @@ func NewListParcelsOK() *ListParcelsOK {
 	return &ListParcelsOK{}
 }
 
+// Code gets the status code for the list parcels OK response
+func (o *ListParcelsOK) Code() int {
+	return 200
+}
+
 // WithPayload adds the payload to the list parcels OK response
 func (o *ListParcelsOK) WithPayload(payload []*models.Parcel) *ListParcelsOK {
 	o.Payload = payload
@@ -36,6 +41,21 @@ func (o *ListParcelsOK) WithPayload(payload []*models.Parcel) *ListParcelsOK {
 
 // SetPayload sets the payload to the list parcels OK response
 func (o *ListParcelsOK) SetPayload(payload []*models.Parcel) {
+	o.Payload = payload
+}
+
+// WithPayloadValue adds a copy of the payload to the list parcels OK response.
+//
+// Unlike WithPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *ListParcelsOK) WithPayloadValue(payload []*models.Parcel) *ListParcelsOK {
+	o.Payload = payload
+	return o
+}
+
+// SetPayloadValue sets a copy of the payload to the list parcels OK response.
+//
+// Unlike SetPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *ListParcelsOK) SetPayloadValue(payload []*models.Parcel) {
 	o.Payload = payload
 }
 
@@ -86,6 +106,11 @@ func (o *ListParcelsDefault) SetStatusCode(code int) {
 	o._statusCode = code
 }
 
+// Code gets the status code for the list parcels default response
+func (o *ListParcelsDefault) Code() int {
+	return o._statusCode
+}
+
 // WithPayload adds the payload to the list parcels default response
 func (o *ListParcelsDefault) WithPayload(payload *models.Error) *ListParcelsDefault {
 	o.Payload = payload
@@ -95,6 +120,21 @@ func (o *ListParcelsDefault) WithPayload(payload *models.Error) *ListParcelsDefa
 // SetPayload sets the payload to the list parcels default response
 func (o *ListParcelsDefault) SetPayload(payload *models.Error) {
 	o.Payload = payload
+}
+
+// WithPayloadValue adds a copy of the payload to the list parcels default response.
+//
+// Unlike WithPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *ListParcelsDefault) WithPayloadValue(payload models.Error) *ListParcelsDefault {
+	o.Payload = &payload
+	return o
+}
+
+// SetPayloadValue sets a copy of the payload to the list parcels default response.
+//
+// Unlike SetPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *ListParcelsDefault) SetPayloadValue(payload models.Error) {
+	o.Payload = &payload
 }
 
 // WriteResponse to the client

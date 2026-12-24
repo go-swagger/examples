@@ -29,6 +29,11 @@ func NewGetLegacyProductOK() *GetLegacyProductOK {
 	return &GetLegacyProductOK{}
 }
 
+// Code gets the status code for the get legacy product OK response
+func (o *GetLegacyProductOK) Code() int {
+	return 200
+}
+
 // WithETag adds the eTag to the get legacy product OK response
 func (o *GetLegacyProductOK) WithETag(eTag string) *GetLegacyProductOK {
 	o.ETag = eTag
@@ -51,14 +56,29 @@ func (o *GetLegacyProductOK) SetPayload(payload *models.Product) {
 	o.Payload = payload
 }
 
+// WithPayloadValue adds a copy of the payload to the get legacy product OK response.
+//
+// Unlike WithPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *GetLegacyProductOK) WithPayloadValue(payload models.Product) *GetLegacyProductOK {
+	o.Payload = &payload
+	return o
+}
+
+// SetPayloadValue sets a copy of the payload to the get legacy product OK response.
+//
+// Unlike SetPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *GetLegacyProductOK) SetPayloadValue(payload models.Product) {
+	o.Payload = &payload
+}
+
 // WriteResponse to the client
 func (o *GetLegacyProductOK) WriteResponse(rw http.ResponseWriter, producer runtime.Producer) {
 
 	// response header ETag
 
-	eTag := o.ETag
-	if eTag != "" {
-		rw.Header().Set("ETag", eTag)
+	eTagH := o.ETag
+	if eTagH != "" {
+		rw.Header().Set("ETag", eTagH)
 	}
 
 	rw.WriteHeader(200)
@@ -88,6 +108,11 @@ func NewGetLegacyProductNotFound() *GetLegacyProductNotFound {
 	return &GetLegacyProductNotFound{}
 }
 
+// Code gets the status code for the get legacy product not found response
+func (o *GetLegacyProductNotFound) Code() int {
+	return 404
+}
+
 // WithPayload adds the payload to the get legacy product not found response
 func (o *GetLegacyProductNotFound) WithPayload(payload *models.Error) *GetLegacyProductNotFound {
 	o.Payload = payload
@@ -97,6 +122,21 @@ func (o *GetLegacyProductNotFound) WithPayload(payload *models.Error) *GetLegacy
 // SetPayload sets the payload to the get legacy product not found response
 func (o *GetLegacyProductNotFound) SetPayload(payload *models.Error) {
 	o.Payload = payload
+}
+
+// WithPayloadValue adds a copy of the payload to the get legacy product not found response.
+//
+// Unlike WithPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *GetLegacyProductNotFound) WithPayloadValue(payload models.Error) *GetLegacyProductNotFound {
+	o.Payload = &payload
+	return o
+}
+
+// SetPayloadValue sets a copy of the payload to the get legacy product not found response.
+//
+// Unlike SetPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *GetLegacyProductNotFound) SetPayloadValue(payload models.Error) {
+	o.Payload = &payload
 }
 
 // WriteResponse to the client

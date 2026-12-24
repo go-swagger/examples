@@ -28,6 +28,11 @@ func NewGetAuthCallbackOK() *GetAuthCallbackOK {
 	return &GetAuthCallbackOK{}
 }
 
+// Code gets the status code for the get auth callback OK response
+func (o *GetAuthCallbackOK) Code() int {
+	return 200
+}
+
 // WithPayload adds the payload to the get auth callback OK response
 func (o *GetAuthCallbackOK) WithPayload(payload *GetAuthCallbackOKBody) *GetAuthCallbackOK {
 	o.Payload = payload
@@ -37,6 +42,21 @@ func (o *GetAuthCallbackOK) WithPayload(payload *GetAuthCallbackOKBody) *GetAuth
 // SetPayload sets the payload to the get auth callback OK response
 func (o *GetAuthCallbackOK) SetPayload(payload *GetAuthCallbackOKBody) {
 	o.Payload = payload
+}
+
+// WithPayloadValue adds a copy of the payload to the get auth callback OK response.
+//
+// Unlike WithPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *GetAuthCallbackOK) WithPayloadValue(payload GetAuthCallbackOKBody) *GetAuthCallbackOK {
+	o.Payload = &payload
+	return o
+}
+
+// SetPayloadValue sets a copy of the payload to the get auth callback OK response.
+//
+// Unlike SetPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *GetAuthCallbackOK) SetPayloadValue(payload GetAuthCallbackOKBody) {
+	o.Payload = &payload
 }
 
 // WriteResponse to the client
@@ -83,6 +103,11 @@ func (o *GetAuthCallbackDefault) SetStatusCode(code int) {
 	o._statusCode = code
 }
 
+// Code gets the status code for the get auth callback default response
+func (o *GetAuthCallbackDefault) Code() int {
+	return o._statusCode
+}
+
 // WithPayload adds the payload to the get auth callback default response
 func (o *GetAuthCallbackDefault) WithPayload(payload *models.Error) *GetAuthCallbackDefault {
 	o.Payload = payload
@@ -92,6 +117,21 @@ func (o *GetAuthCallbackDefault) WithPayload(payload *models.Error) *GetAuthCall
 // SetPayload sets the payload to the get auth callback default response
 func (o *GetAuthCallbackDefault) SetPayload(payload *models.Error) {
 	o.Payload = payload
+}
+
+// WithPayloadValue adds a copy of the payload to the get auth callback default response.
+//
+// Unlike WithPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *GetAuthCallbackDefault) WithPayloadValue(payload models.Error) *GetAuthCallbackDefault {
+	o.Payload = &payload
+	return o
+}
+
+// SetPayloadValue sets a copy of the payload to the get auth callback default response.
+//
+// Unlike SetPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *GetAuthCallbackDefault) SetPayloadValue(payload models.Error) {
+	o.Payload = &payload
 }
 
 // WriteResponse to the client

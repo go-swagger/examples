@@ -28,6 +28,11 @@ func NewGetOrderByIDOK() *GetOrderByIDOK {
 	return &GetOrderByIDOK{}
 }
 
+// Code gets the status code for the get order by ID OK response
+func (o *GetOrderByIDOK) Code() int {
+	return 200
+}
+
 // WithPayload adds the payload to the get order by ID OK response
 func (o *GetOrderByIDOK) WithPayload(payload *models.Order) *GetOrderByIDOK {
 	o.Payload = payload
@@ -37,6 +42,21 @@ func (o *GetOrderByIDOK) WithPayload(payload *models.Order) *GetOrderByIDOK {
 // SetPayload sets the payload to the get order by ID OK response
 func (o *GetOrderByIDOK) SetPayload(payload *models.Order) {
 	o.Payload = payload
+}
+
+// WithPayloadValue adds a copy of the payload to the get order by ID OK response.
+//
+// Unlike WithPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *GetOrderByIDOK) WithPayloadValue(payload models.Order) *GetOrderByIDOK {
+	o.Payload = &payload
+	return o
+}
+
+// SetPayloadValue sets a copy of the payload to the get order by ID OK response.
+//
+// Unlike SetPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *GetOrderByIDOK) SetPayloadValue(payload models.Order) {
+	o.Payload = &payload
 }
 
 // WriteResponse to the client
@@ -66,6 +86,11 @@ func NewGetOrderByIDBadRequest() *GetOrderByIDBadRequest {
 	return &GetOrderByIDBadRequest{}
 }
 
+// Code gets the status code for the get order by ID bad request response
+func (o *GetOrderByIDBadRequest) Code() int {
+	return 400
+}
+
 // WriteResponse to the client
 func (o *GetOrderByIDBadRequest) WriteResponse(rw http.ResponseWriter, producer runtime.Producer) {
 
@@ -87,6 +112,11 @@ type GetOrderByIDNotFound struct {
 func NewGetOrderByIDNotFound() *GetOrderByIDNotFound {
 
 	return &GetOrderByIDNotFound{}
+}
+
+// Code gets the status code for the get order by ID not found response
+func (o *GetOrderByIDNotFound) Code() int {
+	return 404
 }
 
 // WriteResponse to the client

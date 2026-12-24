@@ -43,6 +43,11 @@ func (o *PutTestDefault) SetStatusCode(code int) {
 	o._statusCode = code
 }
 
+// Code gets the status code for the put test default response
+func (o *PutTestDefault) Code() int {
+	return o._statusCode
+}
+
 // WithPayload adds the payload to the put test default response
 func (o *PutTestDefault) WithPayload(payload map[string]custom.MyAlternateString) *PutTestDefault {
 	o.Payload = payload
@@ -51,6 +56,21 @@ func (o *PutTestDefault) WithPayload(payload map[string]custom.MyAlternateString
 
 // SetPayload sets the payload to the put test default response
 func (o *PutTestDefault) SetPayload(payload map[string]custom.MyAlternateString) {
+	o.Payload = payload
+}
+
+// WithPayloadValue adds a copy of the payload to the put test default response.
+//
+// Unlike WithPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *PutTestDefault) WithPayloadValue(payload map[string]custom.MyAlternateString) *PutTestDefault {
+	o.Payload = payload
+	return o
+}
+
+// SetPayloadValue sets a copy of the payload to the put test default response.
+//
+// Unlike SetPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *PutTestDefault) SetPayloadValue(payload map[string]custom.MyAlternateString) {
 	o.Payload = payload
 }
 

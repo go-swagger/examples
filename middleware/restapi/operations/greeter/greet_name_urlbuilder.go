@@ -39,9 +39,9 @@ func (o *GreetNameURL) Build() (*url.URL, error) {
 
 	var _path = "/greet/{name}"
 
-	name := o.Name
-	if name != "" {
-		_path = strings.ReplaceAll(_path, "{name}", name)
+	nameP := o.Name
+	if nameP != "" {
+		_path = strings.ReplaceAll(_path, "{name}", nameP)
 	} else {
 		return nil, errors.New("name is required on GreetNameURL")
 	}

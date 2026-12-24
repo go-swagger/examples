@@ -23,6 +23,11 @@ func NewUpdatePetBadRequest() *UpdatePetBadRequest {
 	return &UpdatePetBadRequest{}
 }
 
+// Code gets the status code for the update pet bad request response
+func (o *UpdatePetBadRequest) Code() int {
+	return 400
+}
+
 // WriteResponse to the client
 func (o *UpdatePetBadRequest) WriteResponse(rw http.ResponseWriter, producer runtime.Producer) {
 
@@ -46,6 +51,11 @@ func NewUpdatePetNotFound() *UpdatePetNotFound {
 	return &UpdatePetNotFound{}
 }
 
+// Code gets the status code for the update pet not found response
+func (o *UpdatePetNotFound) Code() int {
+	return 404
+}
+
 // WriteResponse to the client
 func (o *UpdatePetNotFound) WriteResponse(rw http.ResponseWriter, producer runtime.Producer) {
 
@@ -67,6 +77,11 @@ type UpdatePetMethodNotAllowed struct {
 func NewUpdatePetMethodNotAllowed() *UpdatePetMethodNotAllowed {
 
 	return &UpdatePetMethodNotAllowed{}
+}
+
+// Code gets the status code for the update pet method not allowed response
+func (o *UpdatePetMethodNotAllowed) Code() int {
+	return 405
 }
 
 // WriteResponse to the client

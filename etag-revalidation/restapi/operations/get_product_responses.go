@@ -29,6 +29,11 @@ func NewGetProductOK() *GetProductOK {
 	return &GetProductOK{}
 }
 
+// Code gets the status code for the get product OK response
+func (o *GetProductOK) Code() int {
+	return 200
+}
+
 // WithETag adds the eTag to the get product OK response
 func (o *GetProductOK) WithETag(eTag string) *GetProductOK {
 	o.ETag = eTag
@@ -51,14 +56,29 @@ func (o *GetProductOK) SetPayload(payload *models.Product) {
 	o.Payload = payload
 }
 
+// WithPayloadValue adds a copy of the payload to the get product OK response.
+//
+// Unlike WithPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *GetProductOK) WithPayloadValue(payload models.Product) *GetProductOK {
+	o.Payload = &payload
+	return o
+}
+
+// SetPayloadValue sets a copy of the payload to the get product OK response.
+//
+// Unlike SetPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *GetProductOK) SetPayloadValue(payload models.Product) {
+	o.Payload = &payload
+}
+
 // WriteResponse to the client
 func (o *GetProductOK) WriteResponse(rw http.ResponseWriter, producer runtime.Producer) {
 
 	// response header ETag
 
-	eTag := o.ETag
-	if eTag != "" {
-		rw.Header().Set("ETag", eTag)
+	eTagH := o.ETag
+	if eTagH != "" {
+		rw.Header().Set("ETag", eTagH)
 	}
 
 	rw.WriteHeader(200)
@@ -86,6 +106,11 @@ func NewGetProductNotModified() *GetProductNotModified {
 	return &GetProductNotModified{}
 }
 
+// Code gets the status code for the get product not modified response
+func (o *GetProductNotModified) Code() int {
+	return 304
+}
+
 // WithETag adds the eTag to the get product not modified response
 func (o *GetProductNotModified) WithETag(eTag string) *GetProductNotModified {
 	o.ETag = eTag
@@ -102,9 +127,9 @@ func (o *GetProductNotModified) WriteResponse(rw http.ResponseWriter, producer r
 
 	// response header ETag
 
-	eTag := o.ETag
-	if eTag != "" {
-		rw.Header().Set("ETag", eTag)
+	eTagH := o.ETag
+	if eTagH != "" {
+		rw.Header().Set("ETag", eTagH)
 	}
 
 	rw.Header().Del(runtime.HeaderContentType) // Remove Content-Type on empty responses
@@ -130,6 +155,11 @@ func NewGetProductNotFound() *GetProductNotFound {
 	return &GetProductNotFound{}
 }
 
+// Code gets the status code for the get product not found response
+func (o *GetProductNotFound) Code() int {
+	return 404
+}
+
 // WithPayload adds the payload to the get product not found response
 func (o *GetProductNotFound) WithPayload(payload *models.Error) *GetProductNotFound {
 	o.Payload = payload
@@ -139,6 +169,21 @@ func (o *GetProductNotFound) WithPayload(payload *models.Error) *GetProductNotFo
 // SetPayload sets the payload to the get product not found response
 func (o *GetProductNotFound) SetPayload(payload *models.Error) {
 	o.Payload = payload
+}
+
+// WithPayloadValue adds a copy of the payload to the get product not found response.
+//
+// Unlike WithPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *GetProductNotFound) WithPayloadValue(payload models.Error) *GetProductNotFound {
+	o.Payload = &payload
+	return o
+}
+
+// SetPayloadValue sets a copy of the payload to the get product not found response.
+//
+// Unlike SetPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *GetProductNotFound) SetPayloadValue(payload models.Error) {
+	o.Payload = &payload
 }
 
 // WriteResponse to the client

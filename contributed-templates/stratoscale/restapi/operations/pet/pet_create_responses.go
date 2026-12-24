@@ -28,6 +28,11 @@ func NewPetCreateCreated() *PetCreateCreated {
 	return &PetCreateCreated{}
 }
 
+// Code gets the status code for the pet create created response
+func (o *PetCreateCreated) Code() int {
+	return 201
+}
+
 // WithPayload adds the payload to the pet create created response
 func (o *PetCreateCreated) WithPayload(payload *models.Pet) *PetCreateCreated {
 	o.Payload = payload
@@ -37,6 +42,21 @@ func (o *PetCreateCreated) WithPayload(payload *models.Pet) *PetCreateCreated {
 // SetPayload sets the payload to the pet create created response
 func (o *PetCreateCreated) SetPayload(payload *models.Pet) {
 	o.Payload = payload
+}
+
+// WithPayloadValue adds a copy of the payload to the pet create created response.
+//
+// Unlike WithPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *PetCreateCreated) WithPayloadValue(payload models.Pet) *PetCreateCreated {
+	o.Payload = &payload
+	return o
+}
+
+// SetPayloadValue sets a copy of the payload to the pet create created response.
+//
+// Unlike SetPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *PetCreateCreated) SetPayloadValue(payload models.Pet) {
+	o.Payload = &payload
 }
 
 // WriteResponse to the client
@@ -64,6 +84,11 @@ type PetCreateMethodNotAllowed struct {
 func NewPetCreateMethodNotAllowed() *PetCreateMethodNotAllowed {
 
 	return &PetCreateMethodNotAllowed{}
+}
+
+// Code gets the status code for the pet create method not allowed response
+func (o *PetCreateMethodNotAllowed) Code() int {
+	return 405
 }
 
 // WriteResponse to the client

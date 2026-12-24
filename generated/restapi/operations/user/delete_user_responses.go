@@ -23,6 +23,11 @@ func NewDeleteUserBadRequest() *DeleteUserBadRequest {
 	return &DeleteUserBadRequest{}
 }
 
+// Code gets the status code for the delete user bad request response
+func (o *DeleteUserBadRequest) Code() int {
+	return 400
+}
+
 // WriteResponse to the client
 func (o *DeleteUserBadRequest) WriteResponse(rw http.ResponseWriter, producer runtime.Producer) {
 
@@ -44,6 +49,11 @@ type DeleteUserNotFound struct {
 func NewDeleteUserNotFound() *DeleteUserNotFound {
 
 	return &DeleteUserNotFound{}
+}
+
+// Code gets the status code for the delete user not found response
+func (o *DeleteUserNotFound) Code() int {
+	return 404
 }
 
 // WriteResponse to the client

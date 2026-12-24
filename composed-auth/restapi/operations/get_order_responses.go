@@ -28,6 +28,11 @@ func NewGetOrderOK() *GetOrderOK {
 	return &GetOrderOK{}
 }
 
+// Code gets the status code for the get order OK response
+func (o *GetOrderOK) Code() int {
+	return 200
+}
+
 // WithPayload adds the payload to the get order OK response
 func (o *GetOrderOK) WithPayload(payload *models.Order) *GetOrderOK {
 	o.Payload = payload
@@ -37,6 +42,21 @@ func (o *GetOrderOK) WithPayload(payload *models.Order) *GetOrderOK {
 // SetPayload sets the payload to the get order OK response
 func (o *GetOrderOK) SetPayload(payload *models.Order) {
 	o.Payload = payload
+}
+
+// WithPayloadValue adds a copy of the payload to the get order OK response.
+//
+// Unlike WithPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *GetOrderOK) WithPayloadValue(payload models.Order) *GetOrderOK {
+	o.Payload = &payload
+	return o
+}
+
+// SetPayloadValue sets a copy of the payload to the get order OK response.
+//
+// Unlike SetPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *GetOrderOK) SetPayloadValue(payload models.Order) {
+	o.Payload = &payload
 }
 
 // WriteResponse to the client
@@ -66,6 +86,11 @@ func NewGetOrderUnauthorized() *GetOrderUnauthorized {
 	return &GetOrderUnauthorized{}
 }
 
+// Code gets the status code for the get order unauthorized response
+func (o *GetOrderUnauthorized) Code() int {
+	return 401
+}
+
 // WriteResponse to the client
 func (o *GetOrderUnauthorized) WriteResponse(rw http.ResponseWriter, producer runtime.Producer) {
 
@@ -87,6 +112,11 @@ type GetOrderForbidden struct {
 func NewGetOrderForbidden() *GetOrderForbidden {
 
 	return &GetOrderForbidden{}
+}
+
+// Code gets the status code for the get order forbidden response
+func (o *GetOrderForbidden) Code() int {
+	return 403
 }
 
 // WriteResponse to the client
@@ -129,6 +159,11 @@ func (o *GetOrderDefault) SetStatusCode(code int) {
 	o._statusCode = code
 }
 
+// Code gets the status code for the get order default response
+func (o *GetOrderDefault) Code() int {
+	return o._statusCode
+}
+
 // WithPayload adds the payload to the get order default response
 func (o *GetOrderDefault) WithPayload(payload *models.Error) *GetOrderDefault {
 	o.Payload = payload
@@ -138,6 +173,21 @@ func (o *GetOrderDefault) WithPayload(payload *models.Error) *GetOrderDefault {
 // SetPayload sets the payload to the get order default response
 func (o *GetOrderDefault) SetPayload(payload *models.Error) {
 	o.Payload = payload
+}
+
+// WithPayloadValue adds a copy of the payload to the get order default response.
+//
+// Unlike WithPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *GetOrderDefault) WithPayloadValue(payload models.Error) *GetOrderDefault {
+	o.Payload = &payload
+	return o
+}
+
+// SetPayloadValue sets a copy of the payload to the get order default response.
+//
+// Unlike SetPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *GetOrderDefault) SetPayloadValue(payload models.Error) {
+	o.Payload = &payload
 }
 
 // WriteResponse to the client

@@ -39,9 +39,9 @@ func (o *MoveParcelURL) Build() (*url.URL, error) {
 
 	var _path = "/parcels/{id}/location"
 
-	id := o.ID
-	if id != "" {
-		_path = strings.ReplaceAll(_path, "{id}", id)
+	idP := o.ID
+	if idP != "" {
+		_path = strings.ReplaceAll(_path, "{id}", idP)
 	} else {
 		return nil, errors.New("id is required on MoveParcelURL")
 	}

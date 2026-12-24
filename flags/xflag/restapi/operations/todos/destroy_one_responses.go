@@ -25,6 +25,11 @@ func NewDestroyOneNoContent() *DestroyOneNoContent {
 	return &DestroyOneNoContent{}
 }
 
+// Code gets the status code for the destroy one no content response
+func (o *DestroyOneNoContent) Code() int {
+	return 204
+}
+
 // WriteResponse to the client
 func (o *DestroyOneNoContent) WriteResponse(rw http.ResponseWriter, producer runtime.Producer) {
 
@@ -65,6 +70,11 @@ func (o *DestroyOneDefault) SetStatusCode(code int) {
 	o._statusCode = code
 }
 
+// Code gets the status code for the destroy one default response
+func (o *DestroyOneDefault) Code() int {
+	return o._statusCode
+}
+
 // WithPayload adds the payload to the destroy one default response
 func (o *DestroyOneDefault) WithPayload(payload *models.Error) *DestroyOneDefault {
 	o.Payload = payload
@@ -74,6 +84,21 @@ func (o *DestroyOneDefault) WithPayload(payload *models.Error) *DestroyOneDefaul
 // SetPayload sets the payload to the destroy one default response
 func (o *DestroyOneDefault) SetPayload(payload *models.Error) {
 	o.Payload = payload
+}
+
+// WithPayloadValue adds a copy of the payload to the destroy one default response.
+//
+// Unlike WithPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *DestroyOneDefault) WithPayloadValue(payload models.Error) *DestroyOneDefault {
+	o.Payload = &payload
+	return o
+}
+
+// SetPayloadValue sets a copy of the payload to the destroy one default response.
+//
+// Unlike SetPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *DestroyOneDefault) SetPayloadValue(payload models.Error) {
+	o.Payload = &payload
 }
 
 // WriteResponse to the client

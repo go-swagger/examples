@@ -28,6 +28,11 @@ func NewPetUploadImageOK() *PetUploadImageOK {
 	return &PetUploadImageOK{}
 }
 
+// Code gets the status code for the pet upload image OK response
+func (o *PetUploadImageOK) Code() int {
+	return 200
+}
+
 // WithPayload adds the payload to the pet upload image OK response
 func (o *PetUploadImageOK) WithPayload(payload *models.APIResponse) *PetUploadImageOK {
 	o.Payload = payload
@@ -37,6 +42,21 @@ func (o *PetUploadImageOK) WithPayload(payload *models.APIResponse) *PetUploadIm
 // SetPayload sets the payload to the pet upload image OK response
 func (o *PetUploadImageOK) SetPayload(payload *models.APIResponse) {
 	o.Payload = payload
+}
+
+// WithPayloadValue adds a copy of the payload to the pet upload image OK response.
+//
+// Unlike WithPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *PetUploadImageOK) WithPayloadValue(payload models.APIResponse) *PetUploadImageOK {
+	o.Payload = &payload
+	return o
+}
+
+// SetPayloadValue sets a copy of the payload to the pet upload image OK response.
+//
+// Unlike SetPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *PetUploadImageOK) SetPayloadValue(payload models.APIResponse) {
+	o.Payload = &payload
 }
 
 // WriteResponse to the client

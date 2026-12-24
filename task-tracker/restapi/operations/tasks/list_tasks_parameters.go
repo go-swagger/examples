@@ -175,7 +175,7 @@ func (o *ListTasksParams) bindStatus(rawData []string, hasKey bool, formats strf
 func (o *ListTasksParams) validateStatus(formats strfmt.Registry) error {
 
 	// uniqueItems: true
-	if err := validate.UniqueItems("status", "query", o.Status); err != nil {
+	if err := validate.UniqueScalarItems("status", "query", o.Status); err != nil {
 		return err
 	}
 	return nil
@@ -215,7 +215,7 @@ func (o *ListTasksParams) bindTags(rawData []string, hasKey bool, formats strfmt
 func (o *ListTasksParams) validateTags(formats strfmt.Registry) error {
 
 	// uniqueItems: true
-	if err := validate.UniqueItems("tags", "query", o.Tags); err != nil {
+	if err := validate.UniqueScalarItems("tags", "query", o.Tags); err != nil {
 		return err
 	}
 	return nil

@@ -28,6 +28,11 @@ func NewGetLoginOK() *GetLoginOK {
 	return &GetLoginOK{}
 }
 
+// Code gets the status code for the get login OK response
+func (o *GetLoginOK) Code() int {
+	return 200
+}
+
 // WithPayload adds the payload to the get login OK response
 func (o *GetLoginOK) WithPayload(payload *GetLoginOKBody) *GetLoginOK {
 	o.Payload = payload
@@ -37,6 +42,21 @@ func (o *GetLoginOK) WithPayload(payload *GetLoginOKBody) *GetLoginOK {
 // SetPayload sets the payload to the get login OK response
 func (o *GetLoginOK) SetPayload(payload *GetLoginOKBody) {
 	o.Payload = payload
+}
+
+// WithPayloadValue adds a copy of the payload to the get login OK response.
+//
+// Unlike WithPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *GetLoginOK) WithPayloadValue(payload GetLoginOKBody) *GetLoginOK {
+	o.Payload = &payload
+	return o
+}
+
+// SetPayloadValue sets a copy of the payload to the get login OK response.
+//
+// Unlike SetPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *GetLoginOK) SetPayloadValue(payload GetLoginOKBody) {
+	o.Payload = &payload
 }
 
 // WriteResponse to the client
@@ -83,6 +103,11 @@ func (o *GetLoginDefault) SetStatusCode(code int) {
 	o._statusCode = code
 }
 
+// Code gets the status code for the get login default response
+func (o *GetLoginDefault) Code() int {
+	return o._statusCode
+}
+
 // WithPayload adds the payload to the get login default response
 func (o *GetLoginDefault) WithPayload(payload *models.Error) *GetLoginDefault {
 	o.Payload = payload
@@ -92,6 +117,21 @@ func (o *GetLoginDefault) WithPayload(payload *models.Error) *GetLoginDefault {
 // SetPayload sets the payload to the get login default response
 func (o *GetLoginDefault) SetPayload(payload *models.Error) {
 	o.Payload = payload
+}
+
+// WithPayloadValue adds a copy of the payload to the get login default response.
+//
+// Unlike WithPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *GetLoginDefault) WithPayloadValue(payload models.Error) *GetLoginDefault {
+	o.Payload = &payload
+	return o
+}
+
+// SetPayloadValue sets a copy of the payload to the get login default response.
+//
+// Unlike SetPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *GetLoginDefault) SetPayloadValue(payload models.Error) {
+	o.Payload = &payload
 }
 
 // WriteResponse to the client

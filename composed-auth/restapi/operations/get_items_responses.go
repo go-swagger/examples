@@ -28,6 +28,11 @@ func NewGetItemsOK() *GetItemsOK {
 	return &GetItemsOK{}
 }
 
+// Code gets the status code for the get items OK response
+func (o *GetItemsOK) Code() int {
+	return 200
+}
+
 // WithPayload adds the payload to the get items OK response
 func (o *GetItemsOK) WithPayload(payload []models.Item) *GetItemsOK {
 	o.Payload = payload
@@ -36,6 +41,21 @@ func (o *GetItemsOK) WithPayload(payload []models.Item) *GetItemsOK {
 
 // SetPayload sets the payload to the get items OK response
 func (o *GetItemsOK) SetPayload(payload []models.Item) {
+	o.Payload = payload
+}
+
+// WithPayloadValue adds a copy of the payload to the get items OK response.
+//
+// Unlike WithPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *GetItemsOK) WithPayloadValue(payload []models.Item) *GetItemsOK {
+	o.Payload = payload
+	return o
+}
+
+// SetPayloadValue sets a copy of the payload to the get items OK response.
+//
+// Unlike SetPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *GetItemsOK) SetPayloadValue(payload []models.Item) {
 	o.Payload = payload
 }
 
@@ -86,6 +106,11 @@ func (o *GetItemsDefault) SetStatusCode(code int) {
 	o._statusCode = code
 }
 
+// Code gets the status code for the get items default response
+func (o *GetItemsDefault) Code() int {
+	return o._statusCode
+}
+
 // WithPayload adds the payload to the get items default response
 func (o *GetItemsDefault) WithPayload(payload *models.Error) *GetItemsDefault {
 	o.Payload = payload
@@ -95,6 +120,21 @@ func (o *GetItemsDefault) WithPayload(payload *models.Error) *GetItemsDefault {
 // SetPayload sets the payload to the get items default response
 func (o *GetItemsDefault) SetPayload(payload *models.Error) {
 	o.Payload = payload
+}
+
+// WithPayloadValue adds a copy of the payload to the get items default response.
+//
+// Unlike WithPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *GetItemsDefault) WithPayloadValue(payload models.Error) *GetItemsDefault {
+	o.Payload = &payload
+	return o
+}
+
+// SetPayloadValue sets a copy of the payload to the get items default response.
+//
+// Unlike SetPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *GetItemsDefault) SetPayloadValue(payload models.Error) {
+	o.Payload = &payload
 }
 
 // WriteResponse to the client

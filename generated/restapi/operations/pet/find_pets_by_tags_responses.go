@@ -28,6 +28,11 @@ func NewFindPetsByTagsOK() *FindPetsByTagsOK {
 	return &FindPetsByTagsOK{}
 }
 
+// Code gets the status code for the find pets by tags OK response
+func (o *FindPetsByTagsOK) Code() int {
+	return 200
+}
+
 // WithPayload adds the payload to the find pets by tags OK response
 func (o *FindPetsByTagsOK) WithPayload(payload []*models.Pet) *FindPetsByTagsOK {
 	o.Payload = payload
@@ -36,6 +41,21 @@ func (o *FindPetsByTagsOK) WithPayload(payload []*models.Pet) *FindPetsByTagsOK 
 
 // SetPayload sets the payload to the find pets by tags OK response
 func (o *FindPetsByTagsOK) SetPayload(payload []*models.Pet) {
+	o.Payload = payload
+}
+
+// WithPayloadValue adds a copy of the payload to the find pets by tags OK response.
+//
+// Unlike WithPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *FindPetsByTagsOK) WithPayloadValue(payload []*models.Pet) *FindPetsByTagsOK {
+	o.Payload = payload
+	return o
+}
+
+// SetPayloadValue sets a copy of the payload to the find pets by tags OK response.
+//
+// Unlike SetPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *FindPetsByTagsOK) SetPayloadValue(payload []*models.Pet) {
 	o.Payload = payload
 }
 
@@ -67,6 +87,11 @@ type FindPetsByTagsBadRequest struct {
 func NewFindPetsByTagsBadRequest() *FindPetsByTagsBadRequest {
 
 	return &FindPetsByTagsBadRequest{}
+}
+
+// Code gets the status code for the find pets by tags bad request response
+func (o *FindPetsByTagsBadRequest) Code() int {
+	return 400
 }
 
 // WriteResponse to the client

@@ -41,9 +41,9 @@ func (o *ElapseURL) Build() (*url.URL, error) {
 
 	var _path = "/elapse/{length}"
 
-	length := conv.FormatInteger(o.Length)
-	if length != "" {
-		_path = strings.ReplaceAll(_path, "{length}", length)
+	lengthP := conv.FormatInteger(o.Length)
+	if lengthP != "" {
+		_path = strings.ReplaceAll(_path, "{length}", lengthP)
 	} else {
 		return nil, errors.New("length is required on ElapseURL")
 	}

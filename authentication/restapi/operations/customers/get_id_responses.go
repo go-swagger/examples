@@ -28,6 +28,11 @@ func NewGetIDOK() *GetIDOK {
 	return &GetIDOK{}
 }
 
+// Code gets the status code for the get ID OK response
+func (o *GetIDOK) Code() int {
+	return 200
+}
+
 // WithPayload adds the payload to the get ID OK response
 func (o *GetIDOK) WithPayload(payload *models.Customer) *GetIDOK {
 	o.Payload = payload
@@ -37,6 +42,21 @@ func (o *GetIDOK) WithPayload(payload *models.Customer) *GetIDOK {
 // SetPayload sets the payload to the get ID OK response
 func (o *GetIDOK) SetPayload(payload *models.Customer) {
 	o.Payload = payload
+}
+
+// WithPayloadValue adds a copy of the payload to the get ID OK response.
+//
+// Unlike WithPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *GetIDOK) WithPayloadValue(payload models.Customer) *GetIDOK {
+	o.Payload = &payload
+	return o
+}
+
+// SetPayloadValue sets a copy of the payload to the get ID OK response.
+//
+// Unlike SetPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *GetIDOK) SetPayloadValue(payload models.Customer) {
+	o.Payload = &payload
 }
 
 // WriteResponse to the client
@@ -69,6 +89,11 @@ func NewGetIDUnauthorized() *GetIDUnauthorized {
 	return &GetIDUnauthorized{}
 }
 
+// Code gets the status code for the get ID unauthorized response
+func (o *GetIDUnauthorized) Code() int {
+	return 401
+}
+
 // WithPayload adds the payload to the get ID unauthorized response
 func (o *GetIDUnauthorized) WithPayload(payload *models.Error) *GetIDUnauthorized {
 	o.Payload = payload
@@ -78,6 +103,21 @@ func (o *GetIDUnauthorized) WithPayload(payload *models.Error) *GetIDUnauthorize
 // SetPayload sets the payload to the get ID unauthorized response
 func (o *GetIDUnauthorized) SetPayload(payload *models.Error) {
 	o.Payload = payload
+}
+
+// WithPayloadValue adds a copy of the payload to the get ID unauthorized response.
+//
+// Unlike WithPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *GetIDUnauthorized) WithPayloadValue(payload models.Error) *GetIDUnauthorized {
+	o.Payload = &payload
+	return o
+}
+
+// SetPayloadValue sets a copy of the payload to the get ID unauthorized response.
+//
+// Unlike SetPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *GetIDUnauthorized) SetPayloadValue(payload models.Error) {
+	o.Payload = &payload
 }
 
 // WriteResponse to the client
@@ -110,6 +150,11 @@ func NewGetIDNotFound() *GetIDNotFound {
 	return &GetIDNotFound{}
 }
 
+// Code gets the status code for the get ID not found response
+func (o *GetIDNotFound) Code() int {
+	return 404
+}
+
 // WithPayload adds the payload to the get ID not found response
 func (o *GetIDNotFound) WithPayload(payload *models.Error) *GetIDNotFound {
 	o.Payload = payload
@@ -119,6 +164,21 @@ func (o *GetIDNotFound) WithPayload(payload *models.Error) *GetIDNotFound {
 // SetPayload sets the payload to the get ID not found response
 func (o *GetIDNotFound) SetPayload(payload *models.Error) {
 	o.Payload = payload
+}
+
+// WithPayloadValue adds a copy of the payload to the get ID not found response.
+//
+// Unlike WithPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *GetIDNotFound) WithPayloadValue(payload models.Error) *GetIDNotFound {
+	o.Payload = &payload
+	return o
+}
+
+// SetPayloadValue sets a copy of the payload to the get ID not found response.
+//
+// Unlike SetPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *GetIDNotFound) SetPayloadValue(payload models.Error) {
+	o.Payload = &payload
 }
 
 // WriteResponse to the client
@@ -165,6 +225,11 @@ func (o *GetIDDefault) SetStatusCode(code int) {
 	o._statusCode = code
 }
 
+// Code gets the status code for the get ID default response
+func (o *GetIDDefault) Code() int {
+	return o._statusCode
+}
+
 // WithPayload adds the payload to the get ID default response
 func (o *GetIDDefault) WithPayload(payload *models.Error) *GetIDDefault {
 	o.Payload = payload
@@ -174,6 +239,21 @@ func (o *GetIDDefault) WithPayload(payload *models.Error) *GetIDDefault {
 // SetPayload sets the payload to the get ID default response
 func (o *GetIDDefault) SetPayload(payload *models.Error) {
 	o.Payload = payload
+}
+
+// WithPayloadValue adds a copy of the payload to the get ID default response.
+//
+// Unlike WithPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *GetIDDefault) WithPayloadValue(payload models.Error) *GetIDDefault {
+	o.Payload = &payload
+	return o
+}
+
+// SetPayloadValue sets a copy of the payload to the get ID default response.
+//
+// Unlike SetPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *GetIDDefault) SetPayloadValue(payload models.Error) {
+	o.Payload = &payload
 }
 
 // WriteResponse to the client

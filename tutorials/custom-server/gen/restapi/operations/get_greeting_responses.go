@@ -27,6 +27,11 @@ func NewGetGreetingOK() *GetGreetingOK {
 	return &GetGreetingOK{}
 }
 
+// Code gets the status code for the get greeting OK response
+func (o *GetGreetingOK) Code() int {
+	return 200
+}
+
 // WithPayload adds the payload to the get greeting OK response
 func (o *GetGreetingOK) WithPayload(payload string) *GetGreetingOK {
 	o.Payload = payload
@@ -35,6 +40,21 @@ func (o *GetGreetingOK) WithPayload(payload string) *GetGreetingOK {
 
 // SetPayload sets the payload to the get greeting OK response
 func (o *GetGreetingOK) SetPayload(payload string) {
+	o.Payload = payload
+}
+
+// WithPayloadValue adds a copy of the payload to the get greeting OK response.
+//
+// Unlike WithPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *GetGreetingOK) WithPayloadValue(payload string) *GetGreetingOK {
+	o.Payload = payload
+	return o
+}
+
+// SetPayloadValue sets a copy of the payload to the get greeting OK response.
+//
+// Unlike SetPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *GetGreetingOK) SetPayloadValue(payload string) {
 	o.Payload = payload
 }
 

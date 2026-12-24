@@ -29,6 +29,11 @@ func NewUpdateProductOK() *UpdateProductOK {
 	return &UpdateProductOK{}
 }
 
+// Code gets the status code for the update product OK response
+func (o *UpdateProductOK) Code() int {
+	return 200
+}
+
 // WithETag adds the eTag to the update product OK response
 func (o *UpdateProductOK) WithETag(eTag string) *UpdateProductOK {
 	o.ETag = eTag
@@ -51,14 +56,29 @@ func (o *UpdateProductOK) SetPayload(payload *models.Product) {
 	o.Payload = payload
 }
 
+// WithPayloadValue adds a copy of the payload to the update product OK response.
+//
+// Unlike WithPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *UpdateProductOK) WithPayloadValue(payload models.Product) *UpdateProductOK {
+	o.Payload = &payload
+	return o
+}
+
+// SetPayloadValue sets a copy of the payload to the update product OK response.
+//
+// Unlike SetPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *UpdateProductOK) SetPayloadValue(payload models.Product) {
+	o.Payload = &payload
+}
+
 // WriteResponse to the client
 func (o *UpdateProductOK) WriteResponse(rw http.ResponseWriter, producer runtime.Producer) {
 
 	// response header ETag
 
-	eTag := o.ETag
-	if eTag != "" {
-		rw.Header().Set("ETag", eTag)
+	eTagH := o.ETag
+	if eTagH != "" {
+		rw.Header().Set("ETag", eTagH)
 	}
 
 	rw.WriteHeader(200)
@@ -88,6 +108,11 @@ func NewUpdateProductNotFound() *UpdateProductNotFound {
 	return &UpdateProductNotFound{}
 }
 
+// Code gets the status code for the update product not found response
+func (o *UpdateProductNotFound) Code() int {
+	return 404
+}
+
 // WithPayload adds the payload to the update product not found response
 func (o *UpdateProductNotFound) WithPayload(payload *models.Error) *UpdateProductNotFound {
 	o.Payload = payload
@@ -97,6 +122,21 @@ func (o *UpdateProductNotFound) WithPayload(payload *models.Error) *UpdateProduc
 // SetPayload sets the payload to the update product not found response
 func (o *UpdateProductNotFound) SetPayload(payload *models.Error) {
 	o.Payload = payload
+}
+
+// WithPayloadValue adds a copy of the payload to the update product not found response.
+//
+// Unlike WithPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *UpdateProductNotFound) WithPayloadValue(payload models.Error) *UpdateProductNotFound {
+	o.Payload = &payload
+	return o
+}
+
+// SetPayloadValue sets a copy of the payload to the update product not found response.
+//
+// Unlike SetPayload, it takes the payload by value, whether the Payload field is a pointer or not.
+func (o *UpdateProductNotFound) SetPayloadValue(payload models.Error) {
+	o.Payload = &payload
 }
 
 // WriteResponse to the client
