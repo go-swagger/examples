@@ -8,14 +8,14 @@ require (
 	github.com/go-openapi/errors v0.22.9
 	github.com/go-openapi/go-yaml v0.0.8
 	github.com/go-openapi/loads v0.27.0
-	github.com/go-openapi/runtime v0.35.0
-	github.com/go-openapi/runtime/server-middleware v0.35.0
+	github.com/go-openapi/runtime v0.35.1
+	github.com/go-openapi/runtime/server-middleware v0.35.1
 	github.com/go-openapi/spec v1.0.4
-	github.com/go-openapi/strfmt v0.28.1
-	github.com/go-openapi/swag/cmdutils v0.30.1
+	github.com/go-openapi/strfmt v0.28.2
+	github.com/go-openapi/swag/cmdutils v0.31.0
 	github.com/go-openapi/swag/conv v0.31.0
 	github.com/go-openapi/swag/jsonutils v0.31.0
-	github.com/go-openapi/swag/netutils v0.30.1
+	github.com/go-openapi/swag/netutils v0.31.0
 	github.com/go-openapi/swag/stringutils v0.31.0
 	github.com/go-openapi/swag/typeutils v0.31.0
 	github.com/go-openapi/testify/v2 v2.9.1
