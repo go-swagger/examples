@@ -23,7 +23,7 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
-    uses: go-openapi/ci-workflows/.github/workflows/auto-merge.yml@c60ec6eaad77eff054015b7c774bdf6d11d35730 # v0.6.8
+    uses: go-openapi/ci-workflows/.github/workflows/auto-merge.yml@d159366afd38556d8df21908ce26cc557ad71091 # v0.6.9
     with:
       enable-organization-bot: "false"
 
@@ -54,7 +54,7 @@ jobs:
         run: gh pr review --approve "$PR_URL"
       -
         name: Wait for all workflow runs to complete
-        uses: go-openapi/gh-actions/ci-jobs/wait-pending-jobs@7668cf11fc8d478a9a91d4039cdf9d26f98981d8 # v1.5.0
+        uses: go-openapi/gh-actions/ci-jobs/wait-pending-jobs@b957e179672bff2e8288063356a5e0792d8e1b57 # v1.5.1
         with:
           pr-url: ${{ env.PR_URL }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
