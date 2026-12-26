@@ -63,12 +63,12 @@ type GetAuthCallbackOKBody struct {
 	AccessToken string `json:"access_token,omitempty"`
 }
 
-// Validate validates this get auth callback OK body
+// Validate this get auth callback OK body.
 func (o *GetAuthCallbackOKBody) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
-// ContextValidate validates this get auth callback OK body based on context it is used
+// ContextValidate this get auth callback OK body based on the context (e.g. read-only).
 func (o *GetAuthCallbackOKBody) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }

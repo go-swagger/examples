@@ -27,7 +27,7 @@ type Order struct {
 	OrderLines []*OrderLine `json:"orderLines"`
 }
 
-// Validate validates this order
+// Validate this order.
 func (m *Order) Validate(formats strfmt.Registry) error {
 	var res []error
 
@@ -84,7 +84,7 @@ func (m *Order) validateOrderLines(formats strfmt.Registry) error {
 	return nil
 }
 
-// ContextValidate validate this order based on the context it is used
+// ContextValidate this order based on the context (e.g. read-only).
 func (m *Order) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
 	var res []error
 
@@ -160,7 +160,7 @@ type OrderLine struct {
 	Quantity *int32 `json:"quantity"`
 }
 
-// Validate validates this order line
+// Validate this order line.
 func (m *OrderLine) Validate(formats strfmt.Registry) error {
 	var res []error
 
@@ -215,7 +215,7 @@ func (m *OrderLine) validateQuantity(formats strfmt.Registry) error {
 	return nil
 }
 
-// ContextValidate validate this order line based on the context it is used
+// ContextValidate this order line based on the context (e.g. read-only).
 func (m *OrderLine) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
 	var res []error
 

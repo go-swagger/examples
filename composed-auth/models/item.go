@@ -13,12 +13,12 @@ import (
 // swagger:model Item
 type Item string
 
-// Validate validates this item
+// Validate this item.
 func (m Item) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
-// ContextValidate validates this item based on context it is used
+// ContextValidate this item based on the context (e.g. read-only).
 func (m Item) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }

@@ -278,7 +278,7 @@ func (o *MultiAuthExampleAPI) RegisterFormat(name string, format strfmt.Format, 
 	o.formats.Add(name, format, validator)
 }
 
-// Validate validates the registrations in the MultiAuthExampleAPI
+// Validate the registrations in the MultiAuthExampleAPI
 func (o *MultiAuthExampleAPI) Validate() error {
 	var unregistered []string
 

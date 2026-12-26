@@ -199,7 +199,7 @@ func (o *AToDoListApplicationAPI) RegisterFormat(name string, format strfmt.Form
 	o.formats.Add(name, format, validator)
 }
 
-// Validate validates the registrations in the AToDoListApplicationAPI
+// Validate the registrations in the AToDoListApplicationAPI
 func (o *AToDoListApplicationAPI) Validate() error {
 	var unregistered []string
 

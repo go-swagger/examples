@@ -48,7 +48,7 @@ type Milestone struct {
 	Stats *MilestoneStats `json:"stats,omitempty"`
 }
 
-// Validate validates this milestone
+// Validate this milestone.
 func (m *Milestone) Validate(formats strfmt.Registry) error {
 	var res []error
 
@@ -126,7 +126,7 @@ func (m *Milestone) validateStats(formats strfmt.Registry) error {
 	return nil
 }
 
-// ContextValidate validate this milestone based on the context it is used
+// ContextValidate this milestone based on the context (e.g. read-only).
 func (m *Milestone) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
 	var res []error
 
@@ -200,12 +200,12 @@ type MilestoneStats struct {
 	Total int32 `json:"total,omitempty"`
 }
 
-// Validate validates this milestone stats
+// Validate this milestone stats.
 func (m *MilestoneStats) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
-// ContextValidate validates this milestone stats based on context it is used
+// ContextValidate this milestone stats based on the context (e.g. read-only).
 func (m *MilestoneStats) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }

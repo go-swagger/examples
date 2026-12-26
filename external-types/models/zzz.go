@@ -130,7 +130,7 @@ type Zzz struct {
 	ReqMeta *MyType `json:"reqMeta"`
 }
 
-// Validate validates this zzz
+// Validate this zzz.
 func (m *Zzz) Validate(formats strfmt.Registry) error {
 	var res []error
 
@@ -576,7 +576,7 @@ func (m *Zzz) validateReqMeta(formats strfmt.Registry) error {
 	return nil
 }
 
-// ContextValidate validate this zzz based on the context it is used
+// ContextValidate this zzz based on the context (e.g. read-only).
 func (m *Zzz) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
 	var res []error
 

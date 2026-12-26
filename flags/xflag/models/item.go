@@ -29,7 +29,7 @@ type Item struct {
 	ID int64 `json:"id,omitempty"`
 }
 
-// Validate validates this item
+// Validate this item.
 func (m *Item) Validate(formats strfmt.Registry) error {
 	var res []error
 
@@ -56,7 +56,7 @@ func (m *Item) validateDescription(formats strfmt.Registry) error {
 	return nil
 }
 
-// ContextValidate validate this item based on the context it is used
+// ContextValidate this item based on the context (e.g. read-only).
 func (m *Item) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
 	var res []error
 

@@ -88,7 +88,7 @@ type AddCommentToTaskBody struct {
 	UserID *int64 `json:"userId"`
 }
 
-// Validate validates this add comment to task body
+// Validate this add comment to task body.
 func (o *AddCommentToTaskBody) Validate(formats strfmt.Registry) error {
 	var res []error
 
@@ -124,7 +124,7 @@ func (o *AddCommentToTaskBody) validateUserID(formats strfmt.Registry) error {
 	return nil
 }
 
-// ContextValidate validates this add comment to task body based on context it is used
+// ContextValidate this add comment to task body based on the context (e.g. read-only).
 func (o *AddCommentToTaskBody) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }

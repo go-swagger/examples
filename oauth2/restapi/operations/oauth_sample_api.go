@@ -198,7 +198,7 @@ func (o *OauthSampleAPI) RegisterFormat(name string, format strfmt.Format, valid
 	o.formats.Add(name, format, validator)
 }
 
-// Validate validates the registrations in the OauthSampleAPI
+// Validate the registrations in the OauthSampleAPI
 func (o *OauthSampleAPI) Validate() error {
 	var unregistered []string
 

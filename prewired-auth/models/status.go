@@ -18,12 +18,12 @@ type Status struct {
 	Status string `json:"status,omitempty"`
 }
 
-// Validate validates this status
+// Validate this status.
 func (m *Status) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
-// ContextValidate validates this status based on context it is used
+// ContextValidate this status based on the context (e.g. read-only).
 func (m *Status) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }

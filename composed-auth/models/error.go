@@ -24,7 +24,7 @@ type Error struct {
 	Message *string `json:"message"`
 }
 
-// Validate validates this error
+// Validate this error.
 func (m *Error) Validate(formats strfmt.Registry) error {
 	var res []error
 
@@ -47,7 +47,7 @@ func (m *Error) validateMessage(formats strfmt.Registry) error {
 	return nil
 }
 
-// ContextValidate validates this error based on context it is used
+// ContextValidate this error based on the context (e.g. read-only).
 func (m *Error) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }

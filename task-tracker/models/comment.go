@@ -39,7 +39,7 @@ type Comment struct {
 	User *UserCard `json:"user"`
 }
 
-// Validate validates this comment
+// Validate this comment.
 func (m *Comment) Validate(formats strfmt.Registry) error {
 	var res []error
 
@@ -106,7 +106,7 @@ func (m *Comment) validateUser(formats strfmt.Registry) error {
 	return nil
 }
 
-// ContextValidate validate this comment based on the context it is used
+// ContextValidate this comment based on the context (e.g. read-only).
 func (m *Comment) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
 	var res []error
 

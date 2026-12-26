@@ -129,7 +129,7 @@ func (m Task) MarshalJSON() ([]byte, error) {
 	return jsonutils.ConcatJSON(_parts...), nil
 }
 
-// Validate validates this task
+// Validate this task.
 func (m *Task) Validate(formats strfmt.Registry) error {
 	var res []error
 
@@ -287,7 +287,7 @@ func (m *Task) validateReportedBy(formats strfmt.Registry) error {
 	return nil
 }
 
-// ContextValidate validate this task based on the context it is used
+// ContextValidate this task based on the context (e.g. read-only).
 func (m *Task) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
 	var res []error
 
@@ -642,7 +642,7 @@ func (m TaskAttachmentsAnon) MarshalJSON() ([]byte, error) {
 	return jsonutils.ConcatJSON(props, additional), nil
 }
 
-// Validate validates this task attachments anon
+// Validate this task attachments anon.
 func (m *TaskAttachmentsAnon) Validate(formats strfmt.Registry) error {
 	var res []error
 
@@ -701,7 +701,7 @@ func (m *TaskAttachmentsAnon) validateURL(formats strfmt.Registry) error {
 	return nil
 }
 
-// ContextValidate validate this task attachments anon based on the context it is used
+// ContextValidate this task attachments anon based on the context (e.g. read-only).
 func (m *TaskAttachmentsAnon) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
 	var res []error
 

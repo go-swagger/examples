@@ -65,7 +65,7 @@ func (m ValidationError) MarshalJSON() ([]byte, error) {
 	return jsonutils.ConcatJSON(_parts...), nil
 }
 
-// Validate validates this validation error
+// Validate this validation error.
 func (m *ValidationError) Validate(formats strfmt.Registry) error {
 	var res []error
 
@@ -80,7 +80,7 @@ func (m *ValidationError) Validate(formats strfmt.Registry) error {
 	return nil
 }
 
-// ContextValidate validate this validation error based on the context it is used
+// ContextValidate this validation error based on the context (e.g. read-only).
 func (m *ValidationError) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
 	var res []error
 

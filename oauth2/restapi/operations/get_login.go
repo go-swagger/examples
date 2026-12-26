@@ -63,12 +63,12 @@ type GetLoginOKBody struct {
 	AccessToken string `json:"access_token,omitempty"`
 }
 
-// Validate validates this get login OK body
+// Validate this get login OK body.
 func (o *GetLoginOKBody) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
-// ContextValidate validates this get login OK body based on context it is used
+// ContextValidate this get login OK body based on the context (e.g. read-only).
 func (o *GetLoginOKBody) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }

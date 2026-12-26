@@ -58,7 +58,7 @@ type UserCard struct {
 	ScreenName *string `json:"screenName"`
 }
 
-// Validate validates this user card
+// Validate this user card.
 func (m *UserCard) Validate(formats strfmt.Registry) error {
 	var res []error
 
@@ -122,7 +122,7 @@ func (m *UserCard) validateScreenName(formats strfmt.Registry) error {
 	return nil
 }
 
-// ContextValidate validate this user card based on the context it is used
+// ContextValidate this user card based on the context (e.g. read-only).
 func (m *UserCard) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
 	var res []error
 

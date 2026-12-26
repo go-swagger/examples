@@ -21,7 +21,7 @@ import (
 // swagger:model MyCustomMapNullable
 type MyCustomMapNullable map[string]map[string]*alternate.MyAlternateType
 
-// Validate validates this my custom map nullable
+// Validate this my custom map nullable.
 func (m MyCustomMapNullable) Validate(formats strfmt.Registry) error {
 	var res []error
 
@@ -57,7 +57,7 @@ func (m MyCustomMapNullable) Validate(formats strfmt.Registry) error {
 	return nil
 }
 
-// ContextValidate validates this my custom map nullable based on context it is used
+// ContextValidate this my custom map nullable based on the context (e.g. read-only).
 func (m MyCustomMapNullable) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }

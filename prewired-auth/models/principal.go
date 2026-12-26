@@ -4,13 +4,12 @@ package models
 
 import (
 	"context"
-	"encoding/json"
+	"slices"
 
 	"github.com/go-openapi/errors"
 	"github.com/go-openapi/strfmt"
 	"github.com/go-openapi/swag/jsonutils"
 	"github.com/go-openapi/swag/typeutils"
-	"github.com/go-openapi/validate"
 )
 
 // Principal who sends the request
@@ -26,7 +25,7 @@ type Principal struct {
 	Name string `json:"name,omitempty"`
 }
 
-// Validate validates this principal
+// Validate this principal.
 func (m *Principal) Validate(formats strfmt.Registry) error {
 	var res []error
 
@@ -40,50 +39,42 @@ func (m *Principal) Validate(formats strfmt.Registry) error {
 	return nil
 }
 
-var principalTypeKindPropEnum []any
-
-func init() {
-	var res []string
-	if err := json.Unmarshal([]byte(`["customer","partner","tracking","carrier"]`), &res); err != nil {
-		panic(err)
-	}
-	for _, v := range res {
-		principalTypeKindPropEnum = append(principalTypeKindPropEnum, v)
-	}
-}
-
 const (
 
-	// PrincipalKindCustomer captures enum value "customer"
+	// PrincipalKindCustomer captures enum value "customer".
 	PrincipalKindCustomer string = "customer"
 
-	// PrincipalKindPartner captures enum value "partner"
+	// PrincipalKindPartner captures enum value "partner".
 	PrincipalKindPartner string = "partner"
 
-	// PrincipalKindTracking captures enum value "tracking"
+	// PrincipalKindTracking captures enum value "tracking".
 	PrincipalKindTracking string = "tracking"
 
-	// PrincipalKindCarrier captures enum value "carrier"
+	// PrincipalKindCarrier captures enum value "carrier".
 	PrincipalKindCarrier string = "carrier"
 )
 
-// prop value enum
-func (m *Principal) validateKindEnum(path, location string, value string) error {
-	if err := validate.EnumCase(path, location, value, principalTypeKindPropEnum, true); err != nil {
-		return err
-	}
-	return nil
+var principalTypeKindPropEnum = []string{
+	PrincipalKindCustomer,
+	PrincipalKindPartner,
+	PrincipalKindTracking,
+	PrincipalKindCarrier,
 }
 
-// PrincipalKindEnumValues returns the allowed values, in the order of the spec.
-// The slice is a copy: changing it does not change validation.
-func PrincipalKindEnumValues() []string {
-	values := make([]string, len(principalTypeKindPropEnum))
-	for i, value := range principalTypeKindPropEnum {
-		values[i] = value.(string)
+func (m *Principal) validateKindEnum(path, location string, value string) error {
+	switch value {
+	case PrincipalKindCustomer, PrincipalKindPartner, PrincipalKindTracking, PrincipalKindCarrier:
+		return nil
+	default:
+		return errors.EnumFailT(path, location, value, principalTypeKindPropEnum)
 	}
+}
 
-	return values
+// PrincipalKindEnumValues returns the allowed values.
+//
+// The returned slice is a shallow copy.
+func PrincipalKindEnumValues() []string {
+	return slices.Clone(principalTypeKindPropEnum)
 }
 
 func (m *Principal) validateKind(formats strfmt.Registry) error {
@@ -99,7 +90,7 @@ func (m *Principal) validateKind(formats strfmt.Registry) error {
 	return nil
 }
 
-// ContextValidate validates this principal based on context it is used
+// ContextValidate this principal based on the context (e.g. read-only).
 func (m *Principal) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }

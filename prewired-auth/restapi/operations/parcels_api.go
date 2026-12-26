@@ -299,7 +299,7 @@ func (o *ParcelsAPI) RegisterFormat(name string, format strfmt.Format, validator
 	o.formats.Add(name, format, validator)
 }
 
-// Validate validates the registrations in the ParcelsAPI
+// Validate the registrations in the ParcelsAPI
 func (o *ParcelsAPI) Validate() error {
 	var unregistered []string
 

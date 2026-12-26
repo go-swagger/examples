@@ -37,7 +37,7 @@ type Order struct {
 	Status string `json:"status,omitempty"`
 }
 
-// Validate validates this order
+// Validate this order.
 func (m *Order) Validate(formats strfmt.Registry) error {
 	var res []error
 
@@ -63,7 +63,7 @@ func (m *Order) validateShipDate(formats strfmt.Registry) error {
 	return nil
 }
 
-// ContextValidate validates this order based on context it is used
+// ContextValidate this order based on the context (e.g. read-only).
 func (m *Order) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }

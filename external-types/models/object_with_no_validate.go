@@ -23,7 +23,7 @@ type ObjectWithNoValidate struct {
 	Request httpext.Request `json:"request,omitempty"`
 }
 
-// Validate validates this object with no validate
+// Validate this object with no validate.
 func (m *ObjectWithNoValidate) Validate(formats strfmt.Registry) error {
 	var res []error
 
@@ -45,7 +45,7 @@ func (m *ObjectWithNoValidate) validateRequest(formats strfmt.Registry) error {
 	return nil
 }
 
-// ContextValidate validates this object with no validate based on context it is used
+// ContextValidate this object with no validate based on the context (e.g. read-only).
 func (m *ObjectWithNoValidate) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }

@@ -21,12 +21,12 @@ type Tag struct {
 	Name string `json:"name,omitempty"`
 }
 
-// Validate validates this tag
+// Validate this tag.
 func (m *Tag) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
-// ContextValidate validates this tag based on context it is used
+// ContextValidate this tag based on the context (e.g. read-only).
 func (m *Tag) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }

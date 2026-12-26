@@ -4,8 +4,8 @@ package models
 
 import (
 	"context"
-	"encoding/json"
 	stderrors "errors"
+	"slices"
 	"strconv"
 
 	"github.com/go-openapi/errors"
@@ -95,7 +95,7 @@ type TaskCard struct {
 	Title *string `json:"title"`
 }
 
-// Validate validates this task card
+// Validate this task card.
 func (m *TaskCard) Validate(formats strfmt.Registry) error {
 	var res []error
 
@@ -247,50 +247,42 @@ func (m *TaskCard) validateSeverity(formats strfmt.Registry) error {
 	return nil
 }
 
-var taskCardTypeStatusPropEnum []any
-
-func init() {
-	var res []string
-	if err := json.Unmarshal([]byte(`["open","closed","ignored","rejected"]`), &res); err != nil {
-		panic(err)
-	}
-	for _, v := range res {
-		taskCardTypeStatusPropEnum = append(taskCardTypeStatusPropEnum, v)
-	}
-}
-
 const (
 
-	// TaskCardStatusOpen captures enum value "open"
+	// TaskCardStatusOpen captures enum value "open".
 	TaskCardStatusOpen string = "open"
 
-	// TaskCardStatusClosed captures enum value "closed"
+	// TaskCardStatusClosed captures enum value "closed".
 	TaskCardStatusClosed string = "closed"
 
-	// TaskCardStatusIgnored captures enum value "ignored"
+	// TaskCardStatusIgnored captures enum value "ignored".
 	TaskCardStatusIgnored string = "ignored"
 
-	// TaskCardStatusRejected captures enum value "rejected"
+	// TaskCardStatusRejected captures enum value "rejected".
 	TaskCardStatusRejected string = "rejected"
 )
 
-// prop value enum
-func (m *TaskCard) validateStatusEnum(path, location string, value string) error {
-	if err := validate.EnumCase(path, location, value, taskCardTypeStatusPropEnum, true); err != nil {
-		return err
-	}
-	return nil
+var taskCardTypeStatusPropEnum = []string{
+	TaskCardStatusOpen,
+	TaskCardStatusClosed,
+	TaskCardStatusIgnored,
+	TaskCardStatusRejected,
 }
 
-// TaskCardStatusEnumValues returns the allowed values, in the order of the spec.
-// The slice is a copy: changing it does not change validation.
-func TaskCardStatusEnumValues() []string {
-	values := make([]string, len(taskCardTypeStatusPropEnum))
-	for i, value := range taskCardTypeStatusPropEnum {
-		values[i] = value.(string)
+func (m *TaskCard) validateStatusEnum(path, location string, value string) error {
+	switch value {
+	case TaskCardStatusOpen, TaskCardStatusClosed, TaskCardStatusIgnored, TaskCardStatusRejected:
+		return nil
+	default:
+		return errors.EnumFailT(path, location, value, taskCardTypeStatusPropEnum)
 	}
+}
 
-	return values
+// TaskCardStatusEnumValues returns the allowed values.
+//
+// The returned slice is a shallow copy.
+func TaskCardStatusEnumValues() []string {
+	return slices.Clone(taskCardTypeStatusPropEnum)
 }
 
 func (m *TaskCard) validateStatus(formats strfmt.Registry) error {
@@ -354,7 +346,7 @@ func (m *TaskCard) validateTitle(formats strfmt.Registry) error {
 	return nil
 }
 
-// ContextValidate validate this task card based on the context it is used
+// ContextValidate this task card based on the context (e.g. read-only).
 func (m *TaskCard) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
 	var res []error
 

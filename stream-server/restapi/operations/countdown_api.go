@@ -147,7 +147,7 @@ func (o *CountdownAPI) RegisterFormat(name string, format strfmt.Format, validat
 	o.formats.Add(name, format, validator)
 }
 
-// Validate validates the registrations in the CountdownAPI
+// Validate the registrations in the CountdownAPI
 func (o *CountdownAPI) Validate() error {
 	var unregistered []string
 

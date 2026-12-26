@@ -94,6 +94,31 @@ type ListTasksParams struct {
 	inner innerParams
 }
 
+const (
+
+	// ListTasksParamsStatusItemsOpen captures enum value "open".
+	ListTasksParamsStatusItemsOpen string = "open"
+
+	// ListTasksParamsStatusItemsClosed captures enum value "closed".
+	ListTasksParamsStatusItemsClosed string = "closed"
+
+	// ListTasksParamsStatusItemsIgnored captures enum value "ignored".
+	ListTasksParamsStatusItemsIgnored string = "ignored"
+
+	// ListTasksParamsStatusItemsRejected captures enum value "rejected".
+	ListTasksParamsStatusItemsRejected string = "rejected"
+)
+
+// ListTasksParamsStatusItemsEnumValues returns the allowed values of the listTasks parameter status.items.
+func ListTasksParamsStatusItemsEnumValues() []string {
+	return []string{
+		ListTasksParamsStatusItemsOpen,
+		ListTasksParamsStatusItemsClosed,
+		ListTasksParamsStatusItemsIgnored,
+		ListTasksParamsStatusItemsRejected,
+	}
+}
+
 // WithDefaults hydrates default values in the list tasks params (not the query body).
 //
 // All values with no default are reset to their zero value.

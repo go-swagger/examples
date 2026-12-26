@@ -21,7 +21,7 @@ type Greeting struct {
 	Message *string `json:"message"`
 }
 
-// Validate validates this greeting
+// Validate this greeting.
 func (m *Greeting) Validate(formats strfmt.Registry) error {
 	var res []error
 
@@ -44,7 +44,7 @@ func (m *Greeting) validateMessage(formats strfmt.Registry) error {
 	return nil
 }
 
-// ContextValidate validates this greeting based on context it is used
+// ContextValidate this greeting based on the context (e.g. read-only).
 func (m *Greeting) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }

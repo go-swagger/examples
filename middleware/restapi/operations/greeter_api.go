@@ -158,7 +158,7 @@ func (o *GreeterAPI) RegisterFormat(name string, format strfmt.Format, validator
 	o.formats.Add(name, format, validator)
 }
 
-// Validate validates the registrations in the GreeterAPI
+// Validate the registrations in the GreeterAPI
 func (o *GreeterAPI) Validate() error {
 	var unregistered []string
 

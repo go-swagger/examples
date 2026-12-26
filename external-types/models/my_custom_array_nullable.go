@@ -22,7 +22,7 @@ import (
 // swagger:model MyCustomArrayNullable
 type MyCustomArrayNullable []*alternate.MyAlternateType
 
-// Validate validates this my custom array nullable
+// Validate this my custom array nullable.
 func (m MyCustomArrayNullable) Validate(formats strfmt.Registry) error {
 	var res []error
 
@@ -54,7 +54,7 @@ func (m MyCustomArrayNullable) Validate(formats strfmt.Registry) error {
 	return nil
 }
 
-// ContextValidate validates this my custom array nullable based on context it is used
+// ContextValidate this my custom array nullable based on the context (e.g. read-only).
 func (m MyCustomArrayNullable) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }

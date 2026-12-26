@@ -4,8 +4,8 @@ package models
 
 import (
 	"context"
-	"encoding/json"
 	stderrors "errors"
+	"slices"
 	"strconv"
 
 	"github.com/go-openapi/errors"
@@ -43,7 +43,7 @@ type Pet struct {
 	Tags []*Tag `json:"tags"`
 }
 
-// Validate validates this pet
+// Validate this pet.
 func (m *Pet) Validate(formats strfmt.Registry) error {
 	var res []error
 
@@ -114,47 +114,38 @@ func (m *Pet) validatePhotoURLs(formats strfmt.Registry) error {
 	return nil
 }
 
-var petTypeStatusPropEnum []any
-
-func init() {
-	var res []string
-	if err := json.Unmarshal([]byte(`["available","pending","sold"]`), &res); err != nil {
-		panic(err)
-	}
-	for _, v := range res {
-		petTypeStatusPropEnum = append(petTypeStatusPropEnum, v)
-	}
-}
-
 const (
 
-	// PetStatusAvailable captures enum value "available"
+	// PetStatusAvailable captures enum value "available".
 	PetStatusAvailable string = "available"
 
-	// PetStatusPending captures enum value "pending"
+	// PetStatusPending captures enum value "pending".
 	PetStatusPending string = "pending"
 
-	// PetStatusSold captures enum value "sold"
+	// PetStatusSold captures enum value "sold".
 	PetStatusSold string = "sold"
 )
 
-// prop value enum
-func (m *Pet) validateStatusEnum(path, location string, value string) error {
-	if err := validate.EnumCase(path, location, value, petTypeStatusPropEnum, true); err != nil {
-		return err
-	}
-	return nil
+var petTypeStatusPropEnum = []string{
+	PetStatusAvailable,
+	PetStatusPending,
+	PetStatusSold,
 }
 
-// PetStatusEnumValues returns the allowed values, in the order of the spec.
-// The slice is a copy: changing it does not change validation.
-func PetStatusEnumValues() []string {
-	values := make([]string, len(petTypeStatusPropEnum))
-	for i, value := range petTypeStatusPropEnum {
-		values[i] = value.(string)
+func (m *Pet) validateStatusEnum(path, location string, value string) error {
+	switch value {
+	case PetStatusAvailable, PetStatusPending, PetStatusSold:
+		return nil
+	default:
+		return errors.EnumFailT(path, location, value, petTypeStatusPropEnum)
 	}
+}
 
-	return values
+// PetStatusEnumValues returns the allowed values.
+//
+// The returned slice is a shallow copy.
+func PetStatusEnumValues() []string {
+	return slices.Clone(petTypeStatusPropEnum)
 }
 
 func (m *Pet) validateStatus(formats strfmt.Registry) error {
@@ -200,7 +191,7 @@ func (m *Pet) validateTags(formats strfmt.Registry) error {
 	return nil
 }
 
-// ContextValidate validate this pet based on the context it is used
+// ContextValidate this pet based on the context (e.g. read-only).
 func (m *Pet) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
 	var res []error
 
