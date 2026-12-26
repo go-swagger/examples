@@ -4,7 +4,7 @@ package models
 
 import (
 	"context"
-	"encoding/json"
+	"slices"
 
 	"github.com/go-openapi/errors"
 	"github.com/go-openapi/strfmt"
@@ -40,7 +40,7 @@ type Order struct {
 	Status string `json:"status,omitempty"`
 }
 
-// Validate validates this order
+// Validate this order.
 func (m *Order) Validate(formats strfmt.Registry) error {
 	var res []error
 
@@ -70,47 +70,38 @@ func (m *Order) validateShipDate(formats strfmt.Registry) error {
 	return nil
 }
 
-var orderTypeStatusPropEnum []any
-
-func init() {
-	var res []string
-	if err := json.Unmarshal([]byte(`["placed","approved","delivered"]`), &res); err != nil {
-		panic(err)
-	}
-	for _, v := range res {
-		orderTypeStatusPropEnum = append(orderTypeStatusPropEnum, v)
-	}
-}
-
 const (
 
-	// OrderStatusPlaced captures enum value "placed"
+	// OrderStatusPlaced captures enum value "placed".
 	OrderStatusPlaced string = "placed"
 
-	// OrderStatusApproved captures enum value "approved"
+	// OrderStatusApproved captures enum value "approved".
 	OrderStatusApproved string = "approved"
 
-	// OrderStatusDelivered captures enum value "delivered"
+	// OrderStatusDelivered captures enum value "delivered".
 	OrderStatusDelivered string = "delivered"
 )
 
-// prop value enum
-func (m *Order) validateStatusEnum(path, location string, value string) error {
-	if err := validate.EnumCase(path, location, value, orderTypeStatusPropEnum, true); err != nil {
-		return err
-	}
-	return nil
+var orderTypeStatusPropEnum = []string{
+	OrderStatusPlaced,
+	OrderStatusApproved,
+	OrderStatusDelivered,
 }
 
-// OrderStatusEnumValues returns the allowed values, in the order of the spec.
-// The slice is a copy: changing it does not change validation.
-func OrderStatusEnumValues() []string {
-	values := make([]string, len(orderTypeStatusPropEnum))
-	for i, value := range orderTypeStatusPropEnum {
-		values[i] = value.(string)
+func (m *Order) validateStatusEnum(path, location string, value string) error {
+	switch value {
+	case OrderStatusPlaced, OrderStatusApproved, OrderStatusDelivered:
+		return nil
+	default:
+		return errors.EnumFailT(path, location, value, orderTypeStatusPropEnum)
 	}
+}
 
-	return values
+// OrderStatusEnumValues returns the allowed values.
+//
+// The returned slice is a shallow copy.
+func OrderStatusEnumValues() []string {
+	return slices.Clone(orderTypeStatusPropEnum)
 }
 
 func (m *Order) validateStatus(formats strfmt.Registry) error {
@@ -126,7 +117,7 @@ func (m *Order) validateStatus(formats strfmt.Registry) error {
 	return nil
 }
 
-// ContextValidate validates this order based on context it is used
+// ContextValidate this order based on the context (e.g. read-only).
 func (m *Order) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }

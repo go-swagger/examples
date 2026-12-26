@@ -30,7 +30,7 @@ type Product struct {
 	Price *float64 `json:"price"`
 }
 
-// Validate validates this product
+// Validate this product.
 func (m *Product) Validate(formats strfmt.Registry) error {
 	var res []error
 
@@ -70,7 +70,7 @@ func (m *Product) validatePrice(formats strfmt.Registry) error {
 	return nil
 }
 
-// ContextValidate validate this product based on the context it is used
+// ContextValidate this product based on the context (e.g. read-only).
 func (m *Product) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
 	var res []error
 

@@ -38,12 +38,12 @@ type MyReaderObject struct {
 	Reader3 fred.MyAlternateStreamer `json:"reader3,omitempty"`
 }
 
-// Validate validates this my reader object
+// Validate this my reader object.
 func (m *MyReaderObject) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
-// ContextValidate validates this my reader object based on context it is used
+// ContextValidate this my reader object based on the context (e.g. read-only).
 func (m *MyReaderObject) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }

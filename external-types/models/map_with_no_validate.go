@@ -17,7 +17,7 @@ import (
 // swagger:model MapWithNoValidate
 type MapWithNoValidate map[string]httpext.Request
 
-// Validate validates this map with no validate
+// Validate this map with no validate.
 func (m MapWithNoValidate) Validate(formats strfmt.Registry) error {
 	var res []error
 
@@ -27,7 +27,7 @@ func (m MapWithNoValidate) Validate(formats strfmt.Registry) error {
 	return nil
 }
 
-// ContextValidate validates this map with no validate based on context it is used
+// ContextValidate this map with no validate based on the context (e.g. read-only).
 func (m MapWithNoValidate) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }

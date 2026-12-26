@@ -17,7 +17,7 @@ import (
 // swagger:model MapOfPrimitives
 type MapOfPrimitives map[string]timeext.Duration
 
-// Validate validates this map of primitives
+// Validate this map of primitives.
 func (m MapOfPrimitives) Validate(formats strfmt.Registry) error {
 	var res []error
 
@@ -27,7 +27,7 @@ func (m MapOfPrimitives) Validate(formats strfmt.Registry) error {
 	return nil
 }
 
-// ContextValidate validates this map of primitives based on context it is used
+// ContextValidate this map of primitives based on the context (e.g. read-only).
 func (m MapOfPrimitives) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }

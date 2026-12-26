@@ -21,7 +21,7 @@ import (
 // swagger:model MyCustomMap
 type MyCustomMap map[string]map[string]alternate.MyAlternateType
 
-// Validate validates this my custom map
+// Validate this my custom map.
 func (m MyCustomMap) Validate(formats strfmt.Registry) error {
 	var res []error
 
@@ -54,7 +54,7 @@ func (m MyCustomMap) Validate(formats strfmt.Registry) error {
 	return nil
 }
 
-// ContextValidate validates this my custom map based on context it is used
+// ContextValidate this my custom map based on the context (e.g. read-only).
 func (m MyCustomMap) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }

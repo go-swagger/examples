@@ -39,12 +39,12 @@ type User struct {
 	Username string `json:"username,omitempty"`
 }
 
-// Validate validates this user
+// Validate this user.
 func (m *User) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
-// ContextValidate validates this user based on context it is used
+// ContextValidate this user based on the context (e.g. read-only).
 func (m *User) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }

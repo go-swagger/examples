@@ -21,12 +21,12 @@ type Category struct {
 	Name string `json:"name,omitempty"`
 }
 
-// Validate validates this category
+// Validate this category.
 func (m *Category) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
-// ContextValidate validates this category based on context it is used
+// ContextValidate this category based on the context (e.g. read-only).
 func (m *Category) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }

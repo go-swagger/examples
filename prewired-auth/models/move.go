@@ -22,7 +22,7 @@ type Move struct {
 	Location *string `json:"location"`
 }
 
-// Validate validates this move
+// Validate this move.
 func (m *Move) Validate(formats strfmt.Registry) error {
 	var res []error
 
@@ -49,7 +49,7 @@ func (m *Move) validateLocation(formats strfmt.Registry) error {
 	return nil
 }
 
-// ContextValidate validates this move based on context it is used
+// ContextValidate this move based on the context (e.g. read-only).
 func (m *Move) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }

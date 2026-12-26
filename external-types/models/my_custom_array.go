@@ -22,7 +22,7 @@ import (
 // swagger:model MyCustomArray
 type MyCustomArray []alternate.MyAlternateType
 
-// Validate validates this my custom array
+// Validate this my custom array.
 func (m MyCustomArray) Validate(formats strfmt.Registry) error {
 	var res []error
 
@@ -49,7 +49,7 @@ func (m MyCustomArray) Validate(formats strfmt.Registry) error {
 	return nil
 }
 
-// ContextValidate validates this my custom array based on context it is used
+// ContextValidate this my custom array based on the context (e.g. read-only).
 func (m MyCustomArray) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }

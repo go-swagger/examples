@@ -256,7 +256,7 @@ func (o *TaskTrackerAPI) RegisterFormat(name string, format strfmt.Format, valid
 	o.formats.Add(name, format, validator)
 }
 
-// Validate validates the registrations in the TaskTrackerAPI
+// Validate the registrations in the TaskTrackerAPI
 func (o *TaskTrackerAPI) Validate() error {
 	var unregistered []string
 

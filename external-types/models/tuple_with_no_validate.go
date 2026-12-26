@@ -106,7 +106,7 @@ func (m TupleWithNoValidate) MarshalJSON() ([]byte, error) {
 	return json.Marshal(data)
 }
 
-// Validate validates this tuple with no validate
+// Validate this tuple with no validate.
 func (m *TupleWithNoValidate) Validate(formats strfmt.Registry) error {
 	var res []error
 
@@ -151,7 +151,7 @@ func (m *TupleWithNoValidate) validateTupleWithNoValidateItems(formats strfmt.Re
 	return nil
 }
 
-// ContextValidate validates this tuple with no validate based on context it is used
+// ContextValidate this tuple with no validate based on the context (e.g. read-only).
 func (m *TupleWithNoValidate) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }

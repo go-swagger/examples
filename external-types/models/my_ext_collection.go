@@ -19,7 +19,7 @@ import (
 // swagger:model MyExtCollection
 type MyExtCollection []go_ext.MyExtType
 
-// Validate validates this my ext collection
+// Validate this my ext collection.
 func (m MyExtCollection) Validate(formats strfmt.Registry) error {
 	var res []error
 
@@ -46,7 +46,7 @@ func (m MyExtCollection) Validate(formats strfmt.Registry) error {
 	return nil
 }
 
-// ContextValidate validate this my ext collection based on the context it is used
+// ContextValidate this my ext collection based on the context (e.g. read-only).
 func (m MyExtCollection) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
 	var res []error
 

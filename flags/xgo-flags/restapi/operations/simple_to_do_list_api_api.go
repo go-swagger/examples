@@ -201,7 +201,7 @@ func (o *SimpleToDoListAPIAPI) RegisterFormat(name string, format strfmt.Format,
 	o.formats.Add(name, format, validator)
 }
 
-// Validate validates the registrations in the SimpleToDoListAPIAPI
+// Validate the registrations in the SimpleToDoListAPIAPI
 func (o *SimpleToDoListAPIAPI) Validate() error {
 	var unregistered []string
 

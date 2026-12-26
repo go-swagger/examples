@@ -22,7 +22,7 @@ type SocialID struct {
 	Ssn *string `json:"ssn"`
 }
 
-// Validate validates this social ID
+// Validate this social ID.
 func (m *SocialID) Validate(formats strfmt.Registry) error {
 	var res []error
 
@@ -49,7 +49,7 @@ func (m *SocialID) validateSsn(formats strfmt.Registry) error {
 	return nil
 }
 
-// ContextValidate validates this social ID based on context it is used
+// ContextValidate this social ID based on the context (e.g. read-only).
 func (m *SocialID) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }

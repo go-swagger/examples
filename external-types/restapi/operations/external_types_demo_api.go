@@ -177,7 +177,7 @@ func (o *ExternalTypesDemoAPI) RegisterFormat(name string, format strfmt.Format,
 	o.formats.Add(name, format, validator)
 }
 
-// Validate validates the registrations in the ExternalTypesDemoAPI
+// Validate the registrations in the ExternalTypesDemoAPI
 func (o *ExternalTypesDemoAPI) Validate() error {
 	var unregistered []string
 

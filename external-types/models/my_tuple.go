@@ -114,7 +114,7 @@ func (m MyTuple) MarshalJSON() ([]byte, error) {
 	return json.Marshal(data)
 }
 
-// Validate validates this my tuple
+// Validate this my tuple.
 func (m *MyTuple) Validate(formats strfmt.Registry) error {
 	var res []error
 
@@ -212,7 +212,7 @@ func (m *MyTuple) validateMyTupleItems(formats strfmt.Registry) error {
 	return nil
 }
 
-// ContextValidate validate this my tuple based on the context it is used
+// ContextValidate this my tuple based on the context (e.g. read-only).
 func (m *MyTuple) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
 	var res []error
 

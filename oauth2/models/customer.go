@@ -45,7 +45,7 @@ type Customer struct {
 	Surname *string `json:"surname"`
 }
 
-// Validate validates this customer
+// Validate this customer.
 func (m *Customer) Validate(formats strfmt.Registry) error {
 	var res []error
 
@@ -136,7 +136,7 @@ func (m *Customer) validateSurname(formats strfmt.Registry) error {
 	return nil
 }
 
-// ContextValidate validate this customer based on the context it is used
+// ContextValidate this customer based on the context (e.g. read-only).
 func (m *Customer) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
 	var res []error
 

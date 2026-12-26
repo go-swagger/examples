@@ -164,7 +164,7 @@ func (o *CatalogAPI) RegisterFormat(name string, format strfmt.Format, validator
 	o.formats.Add(name, format, validator)
 }
 
-// Validate validates the registrations in the CatalogAPI
+// Validate the registrations in the CatalogAPI
 func (o *CatalogAPI) Validate() error {
 	var unregistered []string
 

@@ -5,6 +5,7 @@ package tasks
 import (
 	"fmt"
 	"net/http"
+	"slices"
 
 	"github.com/go-openapi/errors"
 	"github.com/go-openapi/runtime"
@@ -53,6 +54,35 @@ type ListTasksParams struct {
 	// Unique: true
 	// In: query
 	Tags []string
+}
+
+const (
+
+	// ListTasksParamsStatusItemsOpen captures enum value "open".
+	ListTasksParamsStatusItemsOpen string = "open"
+
+	// ListTasksParamsStatusItemsClosed captures enum value "closed".
+	ListTasksParamsStatusItemsClosed string = "closed"
+
+	// ListTasksParamsStatusItemsIgnored captures enum value "ignored".
+	ListTasksParamsStatusItemsIgnored string = "ignored"
+
+	// ListTasksParamsStatusItemsRejected captures enum value "rejected".
+	ListTasksParamsStatusItemsRejected string = "rejected"
+)
+
+var listTasksParamsStatusItemsEnum = []string{
+	ListTasksParamsStatusItemsOpen,
+	ListTasksParamsStatusItemsClosed,
+	ListTasksParamsStatusItemsIgnored,
+	ListTasksParamsStatusItemsRejected,
+}
+
+// ListTasksParamsStatusItemsEnumValues returns the allowed values of the listTasks parameter status.items.
+//
+// The returned slice is a shallow copy.
+func ListTasksParamsStatusItemsEnumValues() []string {
+	return slices.Clone(listTasksParamsStatusItemsEnum)
 }
 
 // BindRequest both binds and validates a request, it assumes that complex things implement a Validatable(strfmt.Registry) error interface
@@ -156,8 +186,10 @@ func (o *ListTasksParams) bindStatus(rawData []string, hasKey bool, formats strf
 	for i, statusIV := range statusIC {
 		statusI := statusIV
 
-		if err := validate.EnumCase(fmt.Sprintf("%s.%v", "status", i), "query", statusI, []any{"open", "closed", "ignored", "rejected"}, true); err != nil {
-			return err
+		switch statusI {
+		case ListTasksParamsStatusItemsOpen, ListTasksParamsStatusItemsClosed, ListTasksParamsStatusItemsIgnored, ListTasksParamsStatusItemsRejected:
+		default:
+			return errors.EnumFailT(fmt.Sprintf("%s.%v", "status", i), "query", statusI, listTasksParamsStatusItemsEnum)
 		}
 
 		statusIR = append(statusIR, statusI)

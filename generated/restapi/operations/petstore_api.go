@@ -347,7 +347,7 @@ func (o *PetstoreAPI) RegisterFormat(name string, format strfmt.Format, validato
 	o.formats.Add(name, format, validator)
 }
 
-// Validate validates the registrations in the PetstoreAPI
+// Validate the registrations in the PetstoreAPI
 func (o *PetstoreAPI) Validate() error {
 	var unregistered []string
 

@@ -73,6 +73,27 @@ type PetListParams struct {
 	inner innerParams
 }
 
+const (
+
+	// PetListParamsStatusItemsAvailable captures enum value "available".
+	PetListParamsStatusItemsAvailable string = "available"
+
+	// PetListParamsStatusItemsPending captures enum value "pending".
+	PetListParamsStatusItemsPending string = "pending"
+
+	// PetListParamsStatusItemsSold captures enum value "sold".
+	PetListParamsStatusItemsSold string = "sold"
+)
+
+// PetListParamsStatusItemsEnumValues returns the allowed values of the PetList parameter status.items.
+func PetListParamsStatusItemsEnumValues() []string {
+	return []string{
+		PetListParamsStatusItemsAvailable,
+		PetListParamsStatusItemsPending,
+		PetListParamsStatusItemsSold,
+	}
+}
+
 // WithDefaults hydrates default values in the pet list params (not the query body).
 //
 // All values with no default are reset to their zero value.

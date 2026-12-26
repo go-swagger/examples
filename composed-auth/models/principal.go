@@ -21,12 +21,12 @@ type Principal struct {
 	Roles []string `json:"roles"`
 }
 
-// Validate validates this principal
+// Validate this principal.
 func (m *Principal) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
-// ContextValidate validates this principal based on context it is used
+// ContextValidate this principal based on the context (e.g. read-only).
 func (m *Principal) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }

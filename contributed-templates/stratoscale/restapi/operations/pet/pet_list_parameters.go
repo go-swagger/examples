@@ -5,12 +5,12 @@ package pet
 import (
 	"fmt"
 	"net/http"
+	"slices"
 
 	"github.com/go-openapi/errors"
 	"github.com/go-openapi/runtime"
 	"github.com/go-openapi/runtime/middleware"
 	"github.com/go-openapi/strfmt"
-	"github.com/go-openapi/validate"
 )
 
 // NewPetListParams creates a new PetListParams object
@@ -33,6 +33,31 @@ type PetListParams struct {
 	// In: query
 	// Collection Format: multi
 	Status []string
+}
+
+const (
+
+	// PetListParamsStatusItemsAvailable captures enum value "available".
+	PetListParamsStatusItemsAvailable string = "available"
+
+	// PetListParamsStatusItemsPending captures enum value "pending".
+	PetListParamsStatusItemsPending string = "pending"
+
+	// PetListParamsStatusItemsSold captures enum value "sold".
+	PetListParamsStatusItemsSold string = "sold"
+)
+
+var petListParamsStatusItemsEnum = []string{
+	PetListParamsStatusItemsAvailable,
+	PetListParamsStatusItemsPending,
+	PetListParamsStatusItemsSold,
+}
+
+// PetListParamsStatusItemsEnumValues returns the allowed values of the PetList parameter status.items.
+//
+// The returned slice is a shallow copy.
+func PetListParamsStatusItemsEnumValues() []string {
+	return slices.Clone(petListParamsStatusItemsEnum)
 }
 
 // BindRequest both binds and validates a request, it assumes that complex things implement a Validatable(strfmt.Registry) error interface
@@ -72,8 +97,10 @@ func (o *PetListParams) bindStatus(rawData []string, hasKey bool, formats strfmt
 	for i, statusIV := range statusIC {
 		statusI := statusIV
 
-		if err := validate.EnumCase(fmt.Sprintf("%s.%v", "status", i), "query", statusI, []any{"available", "pending", "sold"}, true); err != nil {
-			return err
+		switch statusI {
+		case PetListParamsStatusItemsAvailable, PetListParamsStatusItemsPending, PetListParamsStatusItemsSold:
+		default:
+			return errors.EnumFailT(fmt.Sprintf("%s.%v", "status", i), "query", statusI, petListParamsStatusItemsEnum)
 		}
 
 		statusIR = append(statusIR, statusI)

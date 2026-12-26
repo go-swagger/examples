@@ -18,7 +18,7 @@ import (
 // swagger:model ArrayWithNoValidate
 type ArrayWithNoValidate []httpext.Request
 
-// Validate validates this array with no validate
+// Validate this array with no validate.
 func (m ArrayWithNoValidate) Validate(formats strfmt.Registry) error {
 	var res []error
 
@@ -38,7 +38,7 @@ func (m ArrayWithNoValidate) Validate(formats strfmt.Registry) error {
 	return nil
 }
 
-// ContextValidate validates this array with no validate based on context it is used
+// ContextValidate this array with no validate based on the context (e.g. read-only).
 func (m ArrayWithNoValidate) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }

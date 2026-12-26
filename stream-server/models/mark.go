@@ -21,7 +21,7 @@ type Mark struct {
 	Remains *int64 `json:"remains"`
 }
 
-// Validate validates this mark
+// Validate this mark.
 func (m *Mark) Validate(formats strfmt.Registry) error {
 	var res []error
 
@@ -44,7 +44,7 @@ func (m *Mark) validateRemains(formats strfmt.Registry) error {
 	return nil
 }
 
-// ContextValidate validates this mark based on context it is used
+// ContextValidate this mark based on the context (e.g. read-only).
 func (m *Mark) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }

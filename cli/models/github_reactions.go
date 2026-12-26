@@ -24,12 +24,12 @@ type GithubReactions struct {
 	Confused int64 `json:"confused,omitempty"`
 }
 
-// Validate validates this github reactions
+// Validate this github reactions.
 func (m *GithubReactions) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
-// ContextValidate validates this github reactions based on context it is used
+// ContextValidate this github reactions based on the context (e.g. read-only).
 func (m *GithubReactions) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }

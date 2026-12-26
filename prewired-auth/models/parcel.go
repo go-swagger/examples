@@ -34,7 +34,7 @@ type Parcel struct {
 	Sender string `json:"sender,omitempty"`
 }
 
-// Validate validates this parcel
+// Validate this parcel.
 func (m *Parcel) Validate(formats strfmt.Registry) error {
 	var res []error
 
@@ -61,7 +61,7 @@ func (m *Parcel) validateRecipient(formats strfmt.Registry) error {
 	return nil
 }
 
-// ContextValidate validate this parcel based on the context it is used
+// ContextValidate this parcel based on the context (e.g. read-only).
 func (m *Parcel) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
 	var res []error
 

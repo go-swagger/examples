@@ -41,7 +41,7 @@ type Pet struct {
 	Tags []*Tag `json:"tags"`
 }
 
-// Validate validates this pet
+// Validate this pet.
 func (m *Pet) Validate(formats strfmt.Registry) error {
 	var res []error
 
@@ -138,7 +138,7 @@ func (m *Pet) validateTags(formats strfmt.Registry) error {
 	return nil
 }
 
-// ContextValidate validate this pet based on the context it is used
+// ContextValidate this pet based on the context (e.g. read-only).
 func (m *Pet) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
 	var res []error
 

@@ -201,7 +201,7 @@ func (o *TodoListAPI) RegisterFormat(name string, format strfmt.Format, validato
 	o.formats.Add(name, format, validator)
 }
 
-// Validate validates the registrations in the TodoListAPI
+// Validate the registrations in the TodoListAPI
 func (o *TodoListAPI) Validate() error {
 	var unregistered []string
 

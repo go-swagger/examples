@@ -47,7 +47,7 @@ type MyInterfaceObject struct {
 	Iface3 jsonext.RawMessage `json:"iface3"`
 }
 
-// Validate validates this my interface object
+// Validate this my interface object.
 func (m *MyInterfaceObject) Validate(formats strfmt.Registry) error {
 	var res []error
 
@@ -83,7 +83,7 @@ func (m *MyInterfaceObject) validateIface3(formats strfmt.Registry) error {
 	return nil
 }
 
-// ContextValidate validates this my interface object based on context it is used
+// ContextValidate this my interface object based on the context (e.g. read-only).
 func (m *MyInterfaceObject) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }

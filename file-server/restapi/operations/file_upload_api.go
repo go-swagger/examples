@@ -153,7 +153,7 @@ func (o *FileUploadAPI) RegisterFormat(name string, format strfmt.Format, valida
 	o.formats.Add(name, format, validator)
 }
 
-// Validate validates the registrations in the FileUploadAPI
+// Validate the registrations in the FileUploadAPI
 func (o *FileUploadAPI) Validate() error {
 	var unregistered []string
 
