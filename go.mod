@@ -5,11 +5,11 @@ go 1.26.0
 require (
 	github.com/coreos/go-oidc/v3 v3.22.0
 	github.com/go-openapi/analysis v1.0.5
-	github.com/go-openapi/errors v0.22.9
+	github.com/go-openapi/errors v0.23.0
 	github.com/go-openapi/go-yaml v0.0.8
 	github.com/go-openapi/loads v0.27.0
-	github.com/go-openapi/runtime v0.35.1
-	github.com/go-openapi/runtime/server-middleware v0.35.1
+	github.com/go-openapi/runtime v0.36.0
+	github.com/go-openapi/runtime/server-middleware v0.36.0
 	github.com/go-openapi/spec v1.0.4
 	github.com/go-openapi/strfmt v0.28.2
 	github.com/go-openapi/swag/cmdutils v0.31.0
@@ -54,10 +54,10 @@ require (
 	github.com/inconshreveable/mousetrap v1.1.0 // indirect
 	github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822 // indirect
 	github.com/oklog/ulid/v2 v2.1.2 // indirect
-	github.com/pandatix/go-abnf v0.5.5 // indirect
+	github.com/pandatix/go-abnf v0.6.0 // indirect
 	github.com/pelletier/go-toml/v2 v2.4.3 // indirect
 	github.com/prometheus/client_model v0.6.3 // indirect
-	github.com/prometheus/common v0.74.0 // indirect
+	github.com/prometheus/common v0.75.0 // indirect
 	github.com/prometheus/procfs v0.23.0 // indirect
 	github.com/rogpeppe/go-internal v1.16.0 // indirect
 	github.com/russross/blackfriday/v2 v2.1.0 // indirect
