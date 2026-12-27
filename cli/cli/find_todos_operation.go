@@ -35,10 +35,10 @@ func runOperationTodosFindTodos(cmd *cobra.Command, args []string) error {
 	}
 	// retrieve flag values from cmd and fill params
 	params := todos.NewFindTodosParams()
-	if err, _ = retrieveOperationTodosFindTodosLimitFlag(params, "", cmd); err != nil {
+	if err, _ = retrieveOperationTodosFindTodosParamLimitFlag(params, "", cmd); err != nil {
 		return err
 	}
-	if err, _ = retrieveOperationTodosFindTodosSinceFlag(params, "", cmd); err != nil {
+	if err, _ = retrieveOperationTodosFindTodosParamSinceFlag(params, "", cmd); err != nil {
 		return err
 	}
 	if dryRun {
@@ -60,16 +60,16 @@ func runOperationTodosFindTodos(cmd *cobra.Command, args []string) error {
 
 // registerOperationTodosFindTodosParamFlags registers all flags needed to fill params
 func registerOperationTodosFindTodosParamFlags(cmd *cobra.Command) error {
-	if err := registerOperationTodosFindTodosLimitParamFlags("", cmd); err != nil {
+	if err := registerOperationTodosFindTodosParamLimitFlags("", cmd); err != nil {
 		return err
 	}
-	if err := registerOperationTodosFindTodosSinceParamFlags("", cmd); err != nil {
+	if err := registerOperationTodosFindTodosParamSinceFlags("", cmd); err != nil {
 		return err
 	}
 	return nil
 }
 
-func registerOperationTodosFindTodosLimitParamFlags(cmdPrefix string, cmd *cobra.Command) error {
+func registerOperationTodosFindTodosParamLimitFlags(cmdPrefix string, cmd *cobra.Command) error {
 
 	flagLimitDescription := ``
 
@@ -87,7 +87,7 @@ func registerOperationTodosFindTodosLimitParamFlags(cmdPrefix string, cmd *cobra
 	return nil
 }
 
-func registerOperationTodosFindTodosSinceParamFlags(cmdPrefix string, cmd *cobra.Command) error {
+func registerOperationTodosFindTodosParamSinceFlags(cmdPrefix string, cmd *cobra.Command) error {
 
 	flagSinceDescription := ``
 
@@ -105,7 +105,7 @@ func registerOperationTodosFindTodosSinceParamFlags(cmdPrefix string, cmd *cobra
 	return nil
 }
 
-func retrieveOperationTodosFindTodosLimitFlag(m *todos.FindTodosParams, cmdPrefix string, cmd *cobra.Command) (error, bool) {
+func retrieveOperationTodosFindTodosParamLimitFlag(m *todos.FindTodosParams, cmdPrefix string, cmd *cobra.Command) (error, bool) {
 	retAdded := false
 	if cmd.Flags().Changed("limit") {
 
@@ -127,7 +127,7 @@ func retrieveOperationTodosFindTodosLimitFlag(m *todos.FindTodosParams, cmdPrefi
 	return nil, retAdded
 }
 
-func retrieveOperationTodosFindTodosSinceFlag(m *todos.FindTodosParams, cmdPrefix string, cmd *cobra.Command) (error, bool) {
+func retrieveOperationTodosFindTodosParamSinceFlag(m *todos.FindTodosParams, cmdPrefix string, cmd *cobra.Command) (error, bool) {
 	retAdded := false
 	if cmd.Flags().Changed("since") {
 

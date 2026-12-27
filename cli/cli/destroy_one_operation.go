@@ -35,7 +35,7 @@ func runOperationTodosDestroyOne(cmd *cobra.Command, args []string) error {
 	}
 	// retrieve flag values from cmd and fill params
 	params := todos.NewDestroyOneParams()
-	if err, _ = retrieveOperationTodosDestroyOneIDFlag(params, "", cmd); err != nil {
+	if err, _ = retrieveOperationTodosDestroyOneParamIDFlag(params, "", cmd); err != nil {
 		return err
 	}
 	if dryRun {
@@ -57,13 +57,13 @@ func runOperationTodosDestroyOne(cmd *cobra.Command, args []string) error {
 
 // registerOperationTodosDestroyOneParamFlags registers all flags needed to fill params
 func registerOperationTodosDestroyOneParamFlags(cmd *cobra.Command) error {
-	if err := registerOperationTodosDestroyOneIDParamFlags("", cmd); err != nil {
+	if err := registerOperationTodosDestroyOneParamIDFlags("", cmd); err != nil {
 		return err
 	}
 	return nil
 }
 
-func registerOperationTodosDestroyOneIDParamFlags(cmdPrefix string, cmd *cobra.Command) error {
+func registerOperationTodosDestroyOneParamIDFlags(cmdPrefix string, cmd *cobra.Command) error {
 
 	flagIDDescription := `Required. `
 
@@ -81,7 +81,7 @@ func registerOperationTodosDestroyOneIDParamFlags(cmdPrefix string, cmd *cobra.C
 	return nil
 }
 
-func retrieveOperationTodosDestroyOneIDFlag(m *todos.DestroyOneParams, cmdPrefix string, cmd *cobra.Command) (error, bool) {
+func retrieveOperationTodosDestroyOneParamIDFlag(m *todos.DestroyOneParams, cmdPrefix string, cmd *cobra.Command) (error, bool) {
 	retAdded := false
 	if cmd.Flags().Changed("id") {
 

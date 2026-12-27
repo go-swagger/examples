@@ -37,10 +37,10 @@ func runOperationTodosUpdateOne(cmd *cobra.Command, args []string) error {
 	}
 	// retrieve flag values from cmd and fill params
 	params := todos.NewUpdateOneParams()
-	if err, _ = retrieveOperationTodosUpdateOneBodyFlag(params, "", cmd); err != nil {
+	if err, _ = retrieveOperationTodosUpdateOneParamBodyFlag(params, "", cmd); err != nil {
 		return err
 	}
-	if err, _ = retrieveOperationTodosUpdateOneIDFlag(params, "", cmd); err != nil {
+	if err, _ = retrieveOperationTodosUpdateOneParamIDFlag(params, "", cmd); err != nil {
 		return err
 	}
 	if dryRun {
@@ -62,16 +62,16 @@ func runOperationTodosUpdateOne(cmd *cobra.Command, args []string) error {
 
 // registerOperationTodosUpdateOneParamFlags registers all flags needed to fill params
 func registerOperationTodosUpdateOneParamFlags(cmd *cobra.Command) error {
-	if err := registerOperationTodosUpdateOneBodyParamFlags("", cmd); err != nil {
+	if err := registerOperationTodosUpdateOneParamBodyFlags("", cmd); err != nil {
 		return err
 	}
-	if err := registerOperationTodosUpdateOneIDParamFlags("", cmd); err != nil {
+	if err := registerOperationTodosUpdateOneParamIDFlags("", cmd); err != nil {
 		return err
 	}
 	return nil
 }
 
-func registerOperationTodosUpdateOneBodyParamFlags(cmdPrefix string, cmd *cobra.Command) error {
+func registerOperationTodosUpdateOneParamBodyFlags(cmdPrefix string, cmd *cobra.Command) error {
 
 	var flagBodyName string
 	if cmdPrefix == "" {
@@ -90,7 +90,7 @@ func registerOperationTodosUpdateOneBodyParamFlags(cmdPrefix string, cmd *cobra.
 	return nil
 }
 
-func registerOperationTodosUpdateOneIDParamFlags(cmdPrefix string, cmd *cobra.Command) error {
+func registerOperationTodosUpdateOneParamIDFlags(cmdPrefix string, cmd *cobra.Command) error {
 
 	flagIDDescription := `Required. `
 
@@ -108,7 +108,7 @@ func registerOperationTodosUpdateOneIDParamFlags(cmdPrefix string, cmd *cobra.Co
 	return nil
 }
 
-func retrieveOperationTodosUpdateOneBodyFlag(m *todos.UpdateOneParams, cmdPrefix string, cmd *cobra.Command) (error, bool) {
+func retrieveOperationTodosUpdateOneParamBodyFlag(m *todos.UpdateOneParams, cmdPrefix string, cmd *cobra.Command) (error, bool) {
 	retAdded := false
 	if cmd.Flags().Changed("body") {
 		// Read body string from cmd and unmarshal
@@ -148,7 +148,7 @@ func retrieveOperationTodosUpdateOneBodyFlag(m *todos.UpdateOneParams, cmdPrefix
 	return nil, retAdded
 }
 
-func retrieveOperationTodosUpdateOneIDFlag(m *todos.UpdateOneParams, cmdPrefix string, cmd *cobra.Command) (error, bool) {
+func retrieveOperationTodosUpdateOneParamIDFlag(m *todos.UpdateOneParams, cmdPrefix string, cmd *cobra.Command) (error, bool) {
 	retAdded := false
 	if cmd.Flags().Changed("id") {
 

@@ -37,10 +37,10 @@ func runOperationOperationsPutTest2766(cmd *cobra.Command, args []string) error 
 	}
 	// retrieve flag values from cmd and fill params
 	params := operations.NewPutTest2766Params()
-	if err, _ = retrieveOperationOperationsPutTest2766MinusOneFlag(params, "", cmd); err != nil {
+	if err, _ = retrieveOperationOperationsPutTest2766ParamMinusOneFlag(params, "", cmd); err != nil {
 		return err
 	}
-	if err, _ = retrieveOperationOperationsPutTest2766BodyFlag(params, "", cmd); err != nil {
+	if err, _ = retrieveOperationOperationsPutTest2766ParamBodyFlag(params, "", cmd); err != nil {
 		return err
 	}
 	if dryRun {
@@ -62,16 +62,16 @@ func runOperationOperationsPutTest2766(cmd *cobra.Command, args []string) error 
 
 // registerOperationOperationsPutTest2766ParamFlags registers all flags needed to fill params
 func registerOperationOperationsPutTest2766ParamFlags(cmd *cobra.Command) error {
-	if err := registerOperationOperationsPutTest2766MinusOneParamFlags("", cmd); err != nil {
+	if err := registerOperationOperationsPutTest2766ParamMinusOneFlags("", cmd); err != nil {
 		return err
 	}
-	if err := registerOperationOperationsPutTest2766BodyParamFlags("", cmd); err != nil {
+	if err := registerOperationOperationsPutTest2766ParamBodyFlags("", cmd); err != nil {
 		return err
 	}
 	return nil
 }
 
-func registerOperationOperationsPutTest2766MinusOneParamFlags(cmdPrefix string, cmd *cobra.Command) error {
+func registerOperationOperationsPutTest2766ParamMinusOneFlags(cmdPrefix string, cmd *cobra.Command) error {
 
 	flagMinusOneDescription := ``
 
@@ -89,7 +89,7 @@ func registerOperationOperationsPutTest2766MinusOneParamFlags(cmdPrefix string, 
 	return nil
 }
 
-func registerOperationOperationsPutTest2766BodyParamFlags(cmdPrefix string, cmd *cobra.Command) error {
+func registerOperationOperationsPutTest2766ParamBodyFlags(cmdPrefix string, cmd *cobra.Command) error {
 
 	var flagBodyName string
 	if cmdPrefix == "" {
@@ -108,7 +108,7 @@ func registerOperationOperationsPutTest2766BodyParamFlags(cmdPrefix string, cmd 
 	return nil
 }
 
-func retrieveOperationOperationsPutTest2766MinusOneFlag(m *operations.PutTest2766Params, cmdPrefix string, cmd *cobra.Command) (error, bool) {
+func retrieveOperationOperationsPutTest2766ParamMinusOneFlag(m *operations.PutTest2766Params, cmdPrefix string, cmd *cobra.Command) (error, bool) {
 	retAdded := false
 	if cmd.Flags().Changed("-1") {
 
@@ -130,7 +130,7 @@ func retrieveOperationOperationsPutTest2766MinusOneFlag(m *operations.PutTest276
 	return nil, retAdded
 }
 
-func retrieveOperationOperationsPutTest2766BodyFlag(m *operations.PutTest2766Params, cmdPrefix string, cmd *cobra.Command) (error, bool) {
+func retrieveOperationOperationsPutTest2766ParamBodyFlag(m *operations.PutTest2766Params, cmdPrefix string, cmd *cobra.Command) (error, bool) {
 	retAdded := false
 	if cmd.Flags().Changed("body") {
 		// Read body string from cmd and unmarshal

@@ -37,7 +37,7 @@ func runOperationTodosAddOne(cmd *cobra.Command, args []string) error {
 	}
 	// retrieve flag values from cmd and fill params
 	params := todos.NewAddOneParams()
-	if err, _ = retrieveOperationTodosAddOneBodyFlag(params, "", cmd); err != nil {
+	if err, _ = retrieveOperationTodosAddOneParamBodyFlag(params, "", cmd); err != nil {
 		return err
 	}
 	if dryRun {
@@ -59,13 +59,13 @@ func runOperationTodosAddOne(cmd *cobra.Command, args []string) error {
 
 // registerOperationTodosAddOneParamFlags registers all flags needed to fill params
 func registerOperationTodosAddOneParamFlags(cmd *cobra.Command) error {
-	if err := registerOperationTodosAddOneBodyParamFlags("", cmd); err != nil {
+	if err := registerOperationTodosAddOneParamBodyFlags("", cmd); err != nil {
 		return err
 	}
 	return nil
 }
 
-func registerOperationTodosAddOneBodyParamFlags(cmdPrefix string, cmd *cobra.Command) error {
+func registerOperationTodosAddOneParamBodyFlags(cmdPrefix string, cmd *cobra.Command) error {
 
 	var flagBodyName string
 	if cmdPrefix == "" {
@@ -84,7 +84,7 @@ func registerOperationTodosAddOneBodyParamFlags(cmdPrefix string, cmd *cobra.Com
 	return nil
 }
 
-func retrieveOperationTodosAddOneBodyFlag(m *todos.AddOneParams, cmdPrefix string, cmd *cobra.Command) (error, bool) {
+func retrieveOperationTodosAddOneParamBodyFlag(m *todos.AddOneParams, cmdPrefix string, cmd *cobra.Command) (error, bool) {
 	retAdded := false
 	if cmd.Flags().Changed("body") {
 		// Read body string from cmd and unmarshal
