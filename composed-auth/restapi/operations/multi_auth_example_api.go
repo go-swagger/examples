@@ -278,6 +278,15 @@ func (o *MultiAuthExampleAPI) RegisterFormat(name string, format strfmt.Format, 
 	o.formats.Add(name, format, validator)
 }
 
+// RegisterNumberFormat registers a custom format validator for a "number" or an "integer".
+//
+// It panics if the registry rejects the format.
+func (o *MultiAuthExampleAPI) RegisterNumberFormat(swaggerType, name string, format strfmt.NumberFormat, validator strfmt.Validator) {
+	if err := o.formats.(strfmt.ExtendedRegistry).AddNumber(swaggerType, name, format, validator); err != nil {
+		panic(err)
+	}
+}
+
 // Validate the registrations in the MultiAuthExampleAPI
 func (o *MultiAuthExampleAPI) Validate() error {
 	var unregistered []string
