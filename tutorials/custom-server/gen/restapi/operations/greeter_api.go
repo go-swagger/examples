@@ -147,6 +147,15 @@ func (o *GreeterAPI) RegisterFormat(name string, format strfmt.Format, validator
 	o.formats.Add(name, format, validator)
 }
 
+// RegisterNumberFormat registers a custom format validator for a "number" or an "integer".
+//
+// It panics if the registry rejects the format.
+func (o *GreeterAPI) RegisterNumberFormat(swaggerType, name string, format strfmt.NumberFormat, validator strfmt.Validator) {
+	if err := o.formats.(strfmt.ExtendedRegistry).AddNumber(swaggerType, name, format, validator); err != nil {
+		panic(err)
+	}
+}
+
 // Validate the registrations in the GreeterAPI
 func (o *GreeterAPI) Validate() error {
 	var unregistered []string
