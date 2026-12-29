@@ -3,7 +3,7 @@
 package tasks
 
 import (
-	"errors"
+	stderrors "errors"
 	"net/url"
 	golangswaggerpaths "path"
 	"strings"
@@ -45,7 +45,7 @@ func (o *UploadTaskFileURL) Build() (*url.URL, error) {
 	if idP != "" {
 		_path = strings.ReplaceAll(_path, "{id}", idP)
 	} else {
-		return nil, errors.New("id is required on UploadTaskFileURL")
+		return nil, stderrors.New("id is required on UploadTaskFileURL")
 	}
 
 	_basePath := o._basePath
@@ -76,10 +76,10 @@ func (o *UploadTaskFileURL) String() string {
 // BuildFull builds a full url with scheme, host, path and query string
 func (o *UploadTaskFileURL) BuildFull(scheme, host string) (*url.URL, error) {
 	if scheme == "" {
-		return nil, errors.New("scheme is required for a full url on UploadTaskFileURL")
+		return nil, stderrors.New("scheme is required for a full url on UploadTaskFileURL")
 	}
 	if host == "" {
-		return nil, errors.New("host is required for a full url on UploadTaskFileURL")
+		return nil, stderrors.New("host is required for a full url on UploadTaskFileURL")
 	}
 
 	base, err := o.Build()

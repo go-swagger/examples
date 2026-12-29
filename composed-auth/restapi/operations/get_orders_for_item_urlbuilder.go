@@ -3,7 +3,7 @@
 package operations
 
 import (
-	"errors"
+	stderrors "errors"
 	"net/url"
 	golangswaggerpaths "path"
 	"strings"
@@ -43,7 +43,7 @@ func (o *GetOrdersForItemURL) Build() (*url.URL, error) {
 	if itemIDP != "" {
 		_path = strings.ReplaceAll(_path, "{itemID}", itemIDP)
 	} else {
-		return nil, errors.New("itemID is required on GetOrdersForItemURL")
+		return nil, stderrors.New("itemID is required on GetOrdersForItemURL")
 	}
 
 	_basePath := o._basePath
@@ -74,10 +74,10 @@ func (o *GetOrdersForItemURL) String() string {
 // BuildFull builds a full url with scheme, host, path and query string
 func (o *GetOrdersForItemURL) BuildFull(scheme, host string) (*url.URL, error) {
 	if scheme == "" {
-		return nil, errors.New("scheme is required for a full url on GetOrdersForItemURL")
+		return nil, stderrors.New("scheme is required for a full url on GetOrdersForItemURL")
 	}
 	if host == "" {
-		return nil, errors.New("host is required for a full url on GetOrdersForItemURL")
+		return nil, stderrors.New("host is required for a full url on GetOrdersForItemURL")
 	}
 
 	base, err := o.Build()

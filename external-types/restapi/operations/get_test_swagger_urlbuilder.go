@@ -3,7 +3,7 @@
 package operations
 
 import (
-	"errors"
+	stderrors "errors"
 	"net/url"
 	golangswaggerpaths "path"
 )
@@ -59,10 +59,10 @@ func (o *GetTestURL) String() string {
 // BuildFull builds a full url with scheme, host, path and query string
 func (o *GetTestURL) BuildFull(scheme, host string) (*url.URL, error) {
 	if scheme == "" {
-		return nil, errors.New("scheme is required for a full url on GetTestURL")
+		return nil, stderrors.New("scheme is required for a full url on GetTestURL")
 	}
 	if host == "" {
-		return nil, errors.New("host is required for a full url on GetTestURL")
+		return nil, stderrors.New("host is required for a full url on GetTestURL")
 	}
 
 	base, err := o.Build()

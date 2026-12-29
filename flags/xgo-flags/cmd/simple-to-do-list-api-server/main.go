@@ -3,7 +3,7 @@
 package main
 
 import (
-	"errors"
+	stderrors "errors"
 	"log"
 	"os"
 
@@ -23,7 +23,7 @@ func main() {
 	if _, err := parser.Parse(); err != nil {
 		code := 1
 		fe := new(flags.Error)
-		if errors.As(err, &fe) {
+		if stderrors.As(err, &fe) {
 			if fe.Type == flags.ErrHelp {
 				code = 0
 			}

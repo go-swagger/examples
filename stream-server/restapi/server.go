@@ -7,7 +7,7 @@ import (
 	"context"
 	"crypto/tls"
 	"crypto/x509"
-	"errors"
+	stderrors "errors"
 	"log"
 	"net"
 	"net/http"
@@ -163,7 +163,7 @@ func (s *Server) Serve() (err error) {
 	// set default handler, if none is set
 	if s.handler == nil {
 		if s.api == nil {
-			return errors.New("can't create the default handler, as no api is set")
+			return stderrors.New("can't create the default handler, as no api is set")
 		}
 
 		s.SetHandler(s.api.Serve(nil))
@@ -191,7 +191,7 @@ func (s *Server) Serve() (err error) {
 		s.Logf("Serving countdown at unix://%s", s.SocketPath)
 		go func(l net.Listener) {
 			defer wg.Done()
-			if errServe := domainSocket.Serve(l); errServe != nil && !errors.Is(errServe, http.ErrServerClosed) {
+			if errServe := domainSocket.Serve(l); errServe != nil && !stderrors.Is(errServe, http.ErrServerClosed) {
 				s.Fatalf("%v", errServe)
 			}
 			s.Logf("Stopped serving countdown at unix://%s", s.SocketPath)
@@ -221,7 +221,7 @@ func (s *Server) Serve() (err error) {
 		s.Logf("Serving countdown at http://%s", s.httpServerL.Addr())
 		go func(l net.Listener) {
 			defer wg.Done()
-			if errServe := httpServer.Serve(l); errServe != nil && !errors.Is(errServe, http.ErrServerClosed) {
+			if errServe := httpServer.Serve(l); errServe != nil && !stderrors.Is(errServe, http.ErrServerClosed) {
 				s.Fatalf("%v", errServe)
 			}
 			s.Logf("Stopped serving countdown at http://%s", l.Addr())
@@ -286,7 +286,7 @@ func (s *Server) Serve() (err error) {
 			caCertPool := x509.NewCertPool()
 			ok := caCertPool.AppendCertsFromPEM(caCert)
 			if !ok {
-				return errors.New("cannot parse CA certificate")
+				return stderrors.New("cannot parse CA certificate")
 			}
 			httpsServer.TLSConfig.ClientCAs = caCertPool
 			httpsServer.TLSConfig.ClientAuth = tls.RequireAndVerifyClientCert
@@ -317,7 +317,7 @@ func (s *Server) Serve() (err error) {
 		s.Logf("Serving countdown at https://%s", s.httpsServerL.Addr())
 		go func(l net.Listener) {
 			defer wg.Done()
-			if errServe := httpsServer.Serve(l); errServe != nil && !errors.Is(errServe, http.ErrServerClosed) {
+			if errServe := httpsServer.Serve(l); errServe != nil && !stderrors.Is(errServe, http.ErrServerClosed) {
 				s.Fatalf("%v", errServe)
 			}
 			s.Logf("Stopped serving countdown at https://%s", l.Addr())

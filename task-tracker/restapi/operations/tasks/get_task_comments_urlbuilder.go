@@ -3,7 +3,7 @@
 package tasks
 
 import (
-	"errors"
+	stderrors "errors"
 	"net/url"
 	golangswaggerpaths "path"
 	"strings"
@@ -49,7 +49,7 @@ func (o *GetTaskCommentsURL) Build() (*url.URL, error) {
 	if idP != "" {
 		_path = strings.ReplaceAll(_path, "{id}", idP)
 	} else {
-		return nil, errors.New("id is required on GetTaskCommentsURL")
+		return nil, stderrors.New("id is required on GetTaskCommentsURL")
 	}
 
 	_basePath := o._basePath
@@ -100,10 +100,10 @@ func (o *GetTaskCommentsURL) String() string {
 // BuildFull builds a full url with scheme, host, path and query string
 func (o *GetTaskCommentsURL) BuildFull(scheme, host string) (*url.URL, error) {
 	if scheme == "" {
-		return nil, errors.New("scheme is required for a full url on GetTaskCommentsURL")
+		return nil, stderrors.New("scheme is required for a full url on GetTaskCommentsURL")
 	}
 	if host == "" {
-		return nil, errors.New("host is required for a full url on GetTaskCommentsURL")
+		return nil, stderrors.New("host is required for a full url on GetTaskCommentsURL")
 	}
 
 	base, err := o.Build()
