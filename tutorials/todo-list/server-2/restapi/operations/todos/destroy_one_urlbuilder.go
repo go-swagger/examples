@@ -3,7 +3,7 @@
 package todos
 
 import (
-	"errors"
+	stderrors "errors"
 	"net/url"
 	golangswaggerpaths "path"
 	"strings"
@@ -45,7 +45,7 @@ func (o *DestroyOneURL) Build() (*url.URL, error) {
 	if idP != "" {
 		_path = strings.ReplaceAll(_path, "{id}", idP)
 	} else {
-		return nil, errors.New("id is required on DestroyOneURL")
+		return nil, stderrors.New("id is required on DestroyOneURL")
 	}
 
 	_basePath := o._basePath
@@ -73,10 +73,10 @@ func (o *DestroyOneURL) String() string {
 // BuildFull builds a full url with scheme, host, path and query string
 func (o *DestroyOneURL) BuildFull(scheme, host string) (*url.URL, error) {
 	if scheme == "" {
-		return nil, errors.New("scheme is required for a full url on DestroyOneURL")
+		return nil, stderrors.New("scheme is required for a full url on DestroyOneURL")
 	}
 	if host == "" {
-		return nil, errors.New("host is required for a full url on DestroyOneURL")
+		return nil, stderrors.New("host is required for a full url on DestroyOneURL")
 	}
 
 	base, err := o.Build()

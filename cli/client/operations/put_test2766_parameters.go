@@ -65,6 +65,9 @@ PutTest2766Params contains all the parameters to send to the API endpoint
 */
 type PutTest2766Params struct {
 
+	// PlusOne.
+	PlusOne *int64
+
 	// MinusOne.
 	MinusOne *int64
 
@@ -128,6 +131,17 @@ func (o *PutTest2766Params) SetHTTPClient(client *http.Client) {
 	o.HTTPClient = client
 }
 
+// WithPlusOne adds the plusOne to the put test2766 params.
+func (o *PutTest2766Params) WithPlusOne(plusOne *int64) *PutTest2766Params {
+	o.SetPlusOne(plusOne)
+	return o
+}
+
+// SetPlusOne adds the plusOne to the put test2766 params.
+func (o *PutTest2766Params) SetPlusOne(plusOne *int64) {
+	o.PlusOne = plusOne
+}
+
 // WithMinusOne adds the minusOne to the put test2766 params.
 func (o *PutTest2766Params) WithMinusOne(minusOne *int64) *PutTest2766Params {
 	o.SetMinusOne(minusOne)
@@ -156,6 +170,23 @@ func (o *PutTest2766Params) WriteToRequest(r runtime.ClientRequest, reg strfmt.R
 		return err
 	}
 	var res []error
+
+	if o.PlusOne != nil {
+
+		// query param +1
+		var qrPlusOne int64
+
+		if o.PlusOne != nil {
+			qrPlusOne = *o.PlusOne
+		}
+		qPlusOne := conv.FormatInteger(qrPlusOne)
+		if qPlusOne != "" {
+
+			if err := r.SetQueryParam("+1", qPlusOne); err != nil {
+				return err
+			}
+		}
+	}
 
 	if o.MinusOne != nil {
 

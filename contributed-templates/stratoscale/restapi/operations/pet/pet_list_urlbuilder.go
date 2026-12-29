@@ -3,7 +3,7 @@
 package pet
 
 import (
-	"errors"
+	stderrors "errors"
 	"net/url"
 	golangswaggerpaths "path"
 
@@ -86,10 +86,10 @@ func (o *PetListURL) String() string {
 // BuildFull builds a full url with scheme, host, path and query string
 func (o *PetListURL) BuildFull(scheme, host string) (*url.URL, error) {
 	if scheme == "" {
-		return nil, errors.New("scheme is required for a full url on PetListURL")
+		return nil, stderrors.New("scheme is required for a full url on PetListURL")
 	}
 	if host == "" {
-		return nil, errors.New("host is required for a full url on PetListURL")
+		return nil, stderrors.New("host is required for a full url on PetListURL")
 	}
 
 	base, err := o.Build()
