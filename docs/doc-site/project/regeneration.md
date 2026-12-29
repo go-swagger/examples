@@ -34,6 +34,13 @@ holds a table with one entry per example: which directories to clean, and the ex
 Because the command list is data, adding or changing an example's generation is a
 one-line edit to that table — not a shell script to maintain.
 
+The `custom-formats` example runs `swagger build`, which downloads the go-swagger version of the installed `swagger`. If that
+version comes from a local checkout or a fork, give the directory of the source:
+
+```sh
+SWAGGER_SOURCE=/path/to/go-swagger go run ./hack/tools regen
+```
+
 ## Auth material for runnable examples
 
 A few examples need secrets to actually *run* (TLS certificates, JWT signing keys).

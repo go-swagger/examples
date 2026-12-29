@@ -162,6 +162,17 @@ var steps = []regenStep{
 		},
 	},
 	{
+		// this example needs its own swagger, with the formats of the package shop
+		dir:      "custom-formats",
+		preserve: []string{"restapi/configure_shop.go"},
+		clean:    []string{"bin", "client", "cmd", "models", "restapi"},
+		commands: [][]string{
+			swaggerBuild("--with", "./shop", "--output", "bin/swagger-shop"),
+			{"./bin/swagger-shop", "generate", "server", "-A", "Shop", "-f", "./swagger.yml"},
+			{"./bin/swagger-shop", "generate", "client", "-A", "Shop", "-f", "./swagger.yml"},
+		},
+	},
+	{
 		dir:   "stream-client",
 		clean: []string{"client"},
 		commands: [][]string{
@@ -243,6 +254,19 @@ var steps = []regenStep{
 				"--client-package=stratoscale-client"},
 		},
 	},
+}
+
+// swaggerBuild returns a swagger build command.
+//
+// It builds the version of the installed swagger. Set SWAGGER_SOURCE to the directory of the go-swagger source when Go can't
+// download that version, for example in a fork.
+func swaggerBuild(args ...string) []string {
+	command := append([]string{"swagger", "build"}, args...)
+	if source := os.Getenv("SWAGGER_SOURCE"); source != "" {
+		command = append(command, "--source", source)
+	}
+
+	return command
 }
 
 func runRegen() error {

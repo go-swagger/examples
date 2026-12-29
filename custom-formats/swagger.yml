@@ -1,0 +1,87 @@
+swagger: "2.0"
+info:
+  title: Shop
+  description: A shop whose articles have a SKU and an exact price
+  version: 1.0.0
+basePath: /api
+consumes: [application/json]
+produces: [application/json]
+paths:
+  /articles:
+    get:
+      operationId: listArticles
+      summary: List the articles up to a price
+      # snippet:max-price
+      parameters:
+        - name: maxPrice
+          in: query
+          type: number
+          format: price
+          minimum: 0.01
+          default: 100.00
+      # endsnippet:max-price
+      responses:
+        200:
+          description: the articles, by SKU
+          schema:
+            type: array
+            items: {$ref: "#/definitions/Article"}
+        default: {$ref: "#/responses/Error"}
+    post:
+      operationId: addArticle
+      summary: Add an article, or replace the one with the same SKU
+      parameters:
+        - name: article
+          in: body
+          required: true
+          schema: {$ref: "#/definitions/Article"}
+      responses:
+        201:
+          description: the article
+          schema: {$ref: "#/definitions/Article"}
+        default: {$ref: "#/responses/Error"}
+  /articles/{sku}:
+    get:
+      operationId: getArticle
+      summary: Get an article
+      parameters:
+        - name: sku
+          in: path
+          required: true
+          type: string
+          format: sku
+      responses:
+        200:
+          description: the article
+          schema: {$ref: "#/definitions/Article"}
+        404: {$ref: "#/responses/Error"}
+        default: {$ref: "#/responses/Error"}
+responses:
+  Error:
+    description: an error
+    schema: {$ref: "#/definitions/Error"}
+definitions:
+  # snippet:article
+  Article:
+    type: object
+    required: [sku, name, price]
+    properties:
+      sku:
+        type: string
+        format: sku
+        example: TEA-0042
+      name:
+        type: string
+        minLength: 1
+      price:
+        type: number
+        format: price
+        minimum: 0.01
+        example: 12.50
+  # endsnippet:article
+  Error:
+    type: object
+    required: [message]
+    properties:
+      code: {type: integer, format: int32}
+      message: {type: string}

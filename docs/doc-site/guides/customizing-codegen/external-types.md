@@ -56,5 +56,6 @@ show the tuple binding.
 
 ## Related
 
+- [Custom formats](../custom-formats/) — give a Go type to a `format`, everywhere in the spec.
 - [Custom templates](../custom-templates/) — reshape the generated code itself.
 - [Generation flags](../generation-flags/) — control model/target packages.
