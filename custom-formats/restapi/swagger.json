@@ -1,0 +1,163 @@
+{
+  "consumes": [
+    "application/json"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "swagger": "2.0",
+  "info": {
+    "description": "A shop whose articles have a SKU and an exact price",
+    "title": "Shop",
+    "version": "1.0.0"
+  },
+  "basePath": "/api",
+  "paths": {
+    "/articles": {
+      "get": {
+        "summary": "List the articles up to a price",
+        "operationId": "listArticles",
+        "parameters": [
+          {
+            "minimum": 0.01,
+            "type": "number",
+            "format": "price",
+            "default": 100,
+            "name": "maxPrice",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "the articles, by SKU",
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/Article"
+              }
+            }
+          },
+          "default": {
+            "description": "an error",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Add an article, or replace the one with the same SKU",
+        "operationId": "addArticle",
+        "parameters": [
+          {
+            "name": "article",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/Article"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "the article",
+            "schema": {
+              "$ref": "#/definitions/Article"
+            }
+          },
+          "default": {
+            "description": "an error",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          }
+        }
+      }
+    },
+    "/articles/{sku}": {
+      "get": {
+        "summary": "Get an article",
+        "operationId": "getArticle",
+        "parameters": [
+          {
+            "type": "string",
+            "format": "sku",
+            "name": "sku",
+            "in": "path",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "the article",
+            "schema": {
+              "$ref": "#/definitions/Article"
+            }
+          },
+          "404": {
+            "description": "an error",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          },
+          "default": {
+            "description": "an error",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "Article": {
+      "type": "object",
+      "required": [
+        "sku",
+        "name",
+        "price"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "price": {
+          "type": "number",
+          "format": "price",
+          "minimum": 0.01,
+          "example": 12.5
+        },
+        "sku": {
+          "type": "string",
+          "format": "sku",
+          "example": "TEA-0042"
+        }
+      }
+    },
+    "Error": {
+      "type": "object",
+      "required": [
+        "message"
+      ],
+      "properties": {
+        "code": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "message": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "responses": {
+    "Error": {
+      "description": "an error",
+      "schema": {
+        "$ref": "#/definitions/Error"
+      }
+    }
+  }
+}
