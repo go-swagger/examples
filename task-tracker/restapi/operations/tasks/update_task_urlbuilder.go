@@ -3,7 +3,7 @@
 package tasks
 
 import (
-	"errors"
+	stderrors "errors"
 	"net/url"
 	golangswaggerpaths "path"
 	"strings"
@@ -45,7 +45,7 @@ func (o *UpdateTaskURL) Build() (*url.URL, error) {
 	if idP != "" {
 		_path = strings.ReplaceAll(_path, "{id}", idP)
 	} else {
-		return nil, errors.New("id is required on UpdateTaskURL")
+		return nil, stderrors.New("id is required on UpdateTaskURL")
 	}
 
 	_basePath := o._basePath
@@ -76,10 +76,10 @@ func (o *UpdateTaskURL) String() string {
 // BuildFull builds a full url with scheme, host, path and query string
 func (o *UpdateTaskURL) BuildFull(scheme, host string) (*url.URL, error) {
 	if scheme == "" {
-		return nil, errors.New("scheme is required for a full url on UpdateTaskURL")
+		return nil, stderrors.New("scheme is required for a full url on UpdateTaskURL")
 	}
 	if host == "" {
-		return nil, errors.New("host is required for a full url on UpdateTaskURL")
+		return nil, stderrors.New("host is required for a full url on UpdateTaskURL")
 	}
 
 	base, err := o.Build()

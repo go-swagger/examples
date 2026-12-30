@@ -3,7 +3,7 @@
 package user
 
 import (
-	"errors"
+	stderrors "errors"
 	"net/url"
 	golangswaggerpaths "path"
 )
@@ -62,10 +62,10 @@ func (o *CreateUserURL) String() string {
 // BuildFull builds a full url with scheme, host, path and query string
 func (o *CreateUserURL) BuildFull(scheme, host string) (*url.URL, error) {
 	if scheme == "" {
-		return nil, errors.New("scheme is required for a full url on CreateUserURL")
+		return nil, stderrors.New("scheme is required for a full url on CreateUserURL")
 	}
 	if host == "" {
-		return nil, errors.New("host is required for a full url on CreateUserURL")
+		return nil, stderrors.New("host is required for a full url on CreateUserURL")
 	}
 
 	base, err := o.Build()

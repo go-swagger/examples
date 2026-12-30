@@ -37,6 +37,9 @@ func runOperationOperationsPutTest2766(cmd *cobra.Command, args []string) error 
 	}
 	// retrieve flag values from cmd and fill params
 	params := operations.NewPutTest2766Params()
+	if err, _ = retrieveOperationOperationsPutTest2766ParamPlusOneFlag(params, "", cmd); err != nil {
+		return err
+	}
 	if err, _ = retrieveOperationOperationsPutTest2766ParamMinusOneFlag(params, "", cmd); err != nil {
 		return err
 	}
@@ -62,12 +65,33 @@ func runOperationOperationsPutTest2766(cmd *cobra.Command, args []string) error 
 
 // registerOperationOperationsPutTest2766ParamFlags registers all flags needed to fill params
 func registerOperationOperationsPutTest2766ParamFlags(cmd *cobra.Command) error {
+	if err := registerOperationOperationsPutTest2766ParamPlusOneFlags("", cmd); err != nil {
+		return err
+	}
 	if err := registerOperationOperationsPutTest2766ParamMinusOneFlags("", cmd); err != nil {
 		return err
 	}
 	if err := registerOperationOperationsPutTest2766ParamBodyFlags("", cmd); err != nil {
 		return err
 	}
+	return nil
+}
+
+func registerOperationOperationsPutTest2766ParamPlusOneFlags(cmdPrefix string, cmd *cobra.Command) error {
+
+	flagPlusOneDescription := ``
+
+	var flagPlusOneName string
+	if cmdPrefix == "" {
+		flagPlusOneName = "+1"
+	} else {
+		flagPlusOneName = fmt.Sprintf("%v.%s", cmdPrefix, "+1")
+	}
+
+	var flagPlusOneDefault int64
+
+	_ = cmd.PersistentFlags().Int64(flagPlusOneName, flagPlusOneDefault, flagPlusOneDescription)
+
 	return nil
 }
 
@@ -106,6 +130,28 @@ func registerOperationOperationsPutTest2766ParamBodyFlags(cmdPrefix string, cmd 
 	}
 
 	return nil
+}
+
+func retrieveOperationOperationsPutTest2766ParamPlusOneFlag(m *operations.PutTest2766Params, cmdPrefix string, cmd *cobra.Command) (error, bool) {
+	retAdded := false
+	if cmd.Flags().Changed("+1") {
+
+		var flagPlusOneName string
+		if cmdPrefix == "" {
+			flagPlusOneName = "+1"
+		} else {
+			flagPlusOneName = fmt.Sprintf("%v.%s", cmdPrefix, "+1")
+		}
+
+		flagPlusOneValue, err := cmd.Flags().GetInt64(flagPlusOneName)
+		if err != nil {
+			return err, false
+		}
+		m.PlusOne = &flagPlusOneValue
+
+	}
+
+	return nil, retAdded
 }
 
 func retrieveOperationOperationsPutTest2766ParamMinusOneFlag(m *operations.PutTest2766Params, cmdPrefix string, cmd *cobra.Command) (error, bool) {

@@ -3,7 +3,7 @@
 package operations
 
 import (
-	"errors"
+	stderrors "errors"
 	"net/url"
 	golangswaggerpaths "path"
 	"strings"
@@ -45,7 +45,7 @@ func (o *ElapseURL) Build() (*url.URL, error) {
 	if lengthP != "" {
 		_path = strings.ReplaceAll(_path, "{length}", lengthP)
 	} else {
-		return nil, errors.New("length is required on ElapseURL")
+		return nil, stderrors.New("length is required on ElapseURL")
 	}
 
 	_basePath := o._basePath
@@ -76,10 +76,10 @@ func (o *ElapseURL) String() string {
 // BuildFull builds a full url with scheme, host, path and query string
 func (o *ElapseURL) BuildFull(scheme, host string) (*url.URL, error) {
 	if scheme == "" {
-		return nil, errors.New("scheme is required for a full url on ElapseURL")
+		return nil, stderrors.New("scheme is required for a full url on ElapseURL")
 	}
 	if host == "" {
-		return nil, errors.New("host is required for a full url on ElapseURL")
+		return nil, stderrors.New("host is required for a full url on ElapseURL")
 	}
 
 	base, err := o.Build()
