@@ -879,7 +879,7 @@
       }
     },
     "Temperature": {
-      "description": "the directory go-units is not a Go name. The generated code imports the package as units.",
+      "description": "the directory go-units is not a Go name. The generated code imports the package as go_units.",
       "type": "number",
       "x-go-type": {
         "import": {
