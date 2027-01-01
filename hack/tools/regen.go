@@ -154,11 +154,20 @@ var steps = []regenStep{
 	},
 	{
 		dir:      "external-types",
-		preserve: []string{"fred/my_type.go", "models/my_type.go"},
-		clean:    []string{"cmd", "models", "restapi"},
+		preserve: []string{"models/station_types.go"},
+		clean:    []string{"client", "cmd", "models", "restapi"},
 		mkdirs:   []string{"models"},
 		commands: [][]string{
-			{"swagger", "generate", "server", "--skip-validation", "-f", "example-external-types.yaml", "-A", "external-types-demo"},
+			{"swagger", "generate", "server", "-A", "Weather", "-f", "./swagger.yml"},
+			{"swagger", "generate", "client", "-A", "Weather", "-f", "./swagger.yml"},
+		},
+	},
+	{
+		// tuples are not valid in Swagger 2.0
+		dir:   "external-types/tuples",
+		clean: []string{"models"},
+		commands: [][]string{
+			{"swagger", "generate", "model", "--skip-validation", "-f", "./swagger.yml"},
 		},
 	},
 	{

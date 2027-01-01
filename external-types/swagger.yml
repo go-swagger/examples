@@ -1,0 +1,690 @@
+---
+swagger: "2.0"
+info:
+  version: "1.0"
+  title: Weather stations
+  description: |
+    A network of weather stations, whose models use Go types of our own with x-go-type.
+
+    x-go-type works on schemas only: a query parameter, a path parameter or a response header keeps its plain type.
+basePath: /api
+consumes: [application/json]
+produces: [application/json]
+
+paths:
+  /stations:
+    get:
+      operationId: listStations
+      responses:
+        200:
+          description: every station. Network is a generated array of Station.
+          schema:
+            $ref: '#/definitions/Network'
+
+  /sites:
+    put:
+      operationId: putSite
+      parameters:
+        - in: body
+          name: site
+          required: true
+          description: a $ref to an external definition, imported with an alias (where.Point)
+          schema:
+            $ref: '#/definitions/Site'
+      responses:
+        200:
+          description: an inline map of external types (map[string]climate.Zone). No model is generated.
+          schema:
+            type: object
+            additionalProperties:
+              type: string
+              x-go-type:
+                type: Zone
+                import:
+                  package: github.com/go-swagger/examples/external-types/geo
+                  alias: climate
+
+  /temperatures:
+    post:
+      operationId: addTemperatures
+      parameters:
+        - in: body
+          name: temperatures
+          description: an inline array of external types ([]measure.Celsius). No model is generated.
+          schema:
+            type: array
+            items:
+              type: number
+              x-go-type:
+                type: Celsius
+                import:
+                  package: github.com/go-swagger/examples/external-types/go-units
+                  alias: measure
+      responses:
+        200:
+          description: an inline map of arrays of maps of external types (map[string][]map[string]measure.Celsius)
+          schema:
+            type: object
+            additionalProperties:
+              type: array
+              items:
+                type: object
+                additionalProperties:
+                  type: number
+                  x-go-type:
+                    type: Celsius
+                    import:
+                      package: github.com/go-swagger/examples/external-types/go-units
+                      alias: measure
+
+  /position:
+    get:
+      operationId: getPosition
+      responses:
+        200:
+          description: an inline external type as a response. The client payload is a geo.Point.
+          schema:
+            type: object
+            x-go-type:
+              type: Point
+              import:
+                package: github.com/go-swagger/examples/external-types/geo
+
+  /snapshots:
+    post:
+      operationId: addSnapshot
+      consumes: [application/octet-stream]
+      produces: [application/octet-stream]
+      parameters:
+        - in: body
+          name: data
+          required: true
+          description: a binary body read in full as a []byte, a builtin type that needs no import
+          schema:
+            type: string
+            format: binary
+            x-go-type:
+              type: '[]byte'
+      responses:
+        200:
+          description: the same bytes
+          schema:
+            type: string
+            format: binary
+            x-go-type:
+              type: '[]byte'
+
+  /snapshots/latest:
+    get:
+      operationId: getLatestSnapshot
+      produces: [application/octet-stream]
+      responses:
+        200:
+          description: a stream, with an external type of the models package
+          schema:
+            $ref: '#/definitions/CameraSnapshot'
+
+definitions:
+  #
+  # 1. Where the Go type comes from, and when it is a pointer.
+  #
+  Station:
+    description: |
+      A station. Its properties use external types from the models package (StationCode, SensorSpec, Floor), from
+      another package (geo.Altitude), with an alias (climate.Zone), from go-openapi (strfmt) and builtin (string).
+
+      A required property is a pointer, except for slices and maps. hints.nullable or x-nullable makes a pointer too.
+    type: object
+    required: [requiredCode, requiredSensors, requiredFloor, requiredAltitude, requiredZones]
+    properties:
+      code:
+        $ref: '#/definitions/StationCode'
+      sensors:
+        description: an array of an external type of the models package. maxItems is checked, then each Validate.
+        type: array
+        maxItems: 15
+        items:
+          type: object
+          x-go-type:
+            type: SensorSpec
+      floor:
+        description: an integer with an external type of the models package. maximum is not checked.
+        type: integer
+        maximum: 15
+        x-go-type:
+          type: Floor
+      # snippet:x-go-type
+      altitude:
+        description: an external type from the package geo
+        x-go-type:
+          type: Altitude
+          import:
+            package: github.com/go-swagger/examples/external-types/geo
+      # endsnippet:x-go-type
+      zones:
+        type: array
+        items:
+          type: string
+          x-go-type:
+            type: Zone
+            import:
+              package: github.com/go-swagger/examples/external-types/geo
+              alias: climate
+
+      requiredCode:
+        $ref: '#/definitions/StationCode'
+      requiredSensors:
+        type: array
+        items:
+          type: object
+          x-go-type:
+            type: SensorSpec
+      requiredFloor:
+        type: integer
+        x-go-type:
+          type: Floor
+      requiredAltitude:
+        x-go-type:
+          type: Altitude
+          import:
+            package: github.com/go-swagger/examples/external-types/geo
+      requiredZones:
+        type: array
+        items:
+          type: string
+          x-go-type:
+            type: Zone
+            import:
+              package: github.com/go-swagger/examples/external-types/geo
+              alias: climate
+
+      nullableCode:
+        description: x-nullable next to a $ref is ignored
+        $ref: '#/definitions/StationCode'
+        x-nullable: true
+      nullableSensors:
+        description: hints.nullable gives an array of pointers
+        type: array
+        items:
+          type: object
+          x-go-type:
+            type: SensorSpec
+            hints:
+              nullable: true
+      nullableFloor:
+        type: integer
+        x-go-type:
+          type: Floor
+        x-nullable: true
+      nullableAltitude:
+        x-go-type:
+          type: Altitude
+          import:
+            package: github.com/go-swagger/examples/external-types/geo
+          hints:
+            nullable: true
+      nullableZones:
+        type: array
+        items:
+          type: string
+          x-go-type:
+            type: Zone
+            import:
+              package: github.com/go-swagger/examples/external-types/geo
+              alias: climate
+          x-nullable: true
+
+      note:
+        description: a builtin type needs no import, and is not validated
+        type: string
+        x-go-type:
+          type: string
+      updatedAt:
+        description: a type of go-openapi/strfmt keeps its package name, and is not validated
+        type: string
+        format: date-time
+        x-go-type:
+          type: DateTime
+          import:
+            package: github.com/go-openapi/strfmt
+      contact:
+        description: with noValidation false, Validate checks the format of a strfmt type
+        type: string
+        format: email
+        x-go-type:
+          type: Email
+          import:
+            package: github.com/go-openapi/strfmt
+          hints:
+            noValidation: false
+      fault:
+        description: a package named errors clashes with go-openapi/errors, and is imported as errorsext
+        type: string
+        x-go-type:
+          type: Code
+          import:
+            package: github.com/go-swagger/examples/external-types/errors
+      installedAt:
+        $ref: '#/definitions/InstalledAt'
+      lastSeen:
+        $ref: '#/definitions/LastSeen'
+      battery:
+        $ref: '#/definitions/Battery'
+
+  StationCode:
+    description: an external type of the models package, written by hand in station_types.go
+    type: string
+    x-go-type:
+      type: StationCode
+
+  Network:
+    type: array
+    items:
+      $ref: '#/definitions/Station'
+
+  #
+  # 2. A definition replaced by an external type, and collections of it.
+  #
+  Site:
+    description: no model is generated. References use where.Point, the alias set here.
+    type: object
+    x-go-type:
+      type: Point
+      import:
+        package: github.com/go-swagger/examples/external-types/geo
+        alias: where
+
+  Sites:
+    description: a generated array of an external type ([]where.Point). Validate calls Validate on each item.
+    type: array
+    items:
+      type: object
+      x-go-type:
+        type: Point
+        import:
+          package: github.com/go-swagger/examples/external-types/geo
+          alias: where
+
+  OptionalSites:
+    description: hints.nullable gives an array of pointers ([]*where.Point)
+    type: array
+    items:
+      type: object
+      x-go-type:
+        type: Point
+        import:
+          package: github.com/go-swagger/examples/external-types/geo
+          alias: where
+        hints:
+          nullable: true
+
+  SitesByRegion:
+    description: a generated map of maps of an external type (map[string]map[string]where.Point)
+    type: object
+    additionalProperties:
+      type: object
+      additionalProperties:
+        type: object
+        x-go-type:
+          type: Point
+          import:
+            package: github.com/go-swagger/examples/external-types/geo
+            alias: where
+
+  OptionalSitesByRegion:
+    description: x-nullable gives a map of maps of pointers (map[string]map[string]*where.Point)
+    type: object
+    additionalProperties:
+      type: object
+      additionalProperties:
+        type: object
+        x-go-type:
+          type: Point
+          import:
+            package: github.com/go-swagger/examples/external-types/geo
+            alias: where
+        x-nullable: true
+
+  Temperature:
+    description: the directory go-units is not a Go name. The generated code imports the package as go_units.
+    type: number
+    x-go-type:
+      type: Celsius
+      import:
+        package: github.com/go-swagger/examples/external-types/go-units
+
+  Temperatures:
+    type: array
+    items:
+      $ref: '#/definitions/Temperature'
+
+  #
+  # 3. Streams and interfaces: never a pointer, not validated.
+  #
+  CameraSnapshot:
+    description: a stream (binary format) with an external type of the models package
+    type: string
+    format: binary
+    x-go-type:
+      type: Snapshot
+
+  RadarFeed:
+    description: three ways to refer to a stream
+    type: object
+    properties:
+      latest:
+        $ref: '#/definitions/CameraSnapshot'
+      scan:
+        description: an inline stream, known from format binary
+        type: string
+        format: binary
+        x-go-type:
+          type: Image
+          import:
+            package: github.com/go-swagger/examples/external-types/radar
+            alias: scan
+      archive:
+        description: an inline stream, known from hints.kind
+        x-go-type:
+          type: Image
+          import:
+            package: github.com/go-swagger/examples/external-types/radar
+          hints:
+            kind: stream
+
+  Shape:
+    description: an external interface. hints.kind interface turns off the pointer and Validate.
+    x-go-type:
+      type: Shape
+      import:
+        package: github.com/go-swagger/examples/external-types/geo
+      hints:
+        kind: interface
+
+  CheckedRegion:
+    description: an external interface with a Validate method. noValidation false makes the models call it.
+    x-go-type:
+      type: Region
+      import:
+        package: github.com/go-swagger/examples/external-types/geo
+      hints:
+        kind: interface
+        noValidation: false
+
+  Outline:
+    description: |
+      Required interfaces are not pointers. Validate checks that they are not nil, and calls Validate on region only.
+    type: object
+    required: [area, boundary, region, raw]
+    properties:
+      hint:
+        $ref: '#/definitions/Shape'
+      boundary:
+        $ref: '#/definitions/Shape'
+      region:
+        $ref: '#/definitions/CheckedRegion'
+      area:
+        description: an inline interface
+        x-go-type:
+          type: Shape
+          import:
+            package: github.com/go-swagger/examples/external-types/geo
+          hints:
+            kind: interface
+      raw:
+        description: |
+          A json.RawMessage, imported as jsonext. nullable false keeps a required []byte from being a pointer.
+        x-go-type:
+          type: RawMessage
+          import:
+            package: encoding/json
+          hints:
+            nullable: false
+            noValidation: true
+
+  #
+  # 4. Types without a Validate method: noValidation and embedded.
+  #
+  InstalledAt:
+    description: a struct that embeds time.Time, and gets Validate methods that do nothing
+    type: string
+    format: date-time
+    x-go-type:
+      type: Time
+      import:
+        package: time
+      embedded: true
+
+  LastSeen:
+    description: |
+      A struct that embeds *time.Time. A zero value marshals as null, and null unmarshals to a nil pointer.
+    type: string
+    format: date-time
+    x-go-type:
+      type: Time
+      import:
+        package: time
+      embedded: true
+      hints:
+        nullable: true
+
+  Probe:
+    description: an http.Request, which has no Validate method. noValidation makes the models skip it.
+    type: object
+    x-go-type:
+      type: Request
+      import:
+        package: net/http
+      hints:
+        noValidation: true
+
+  ProbeLog:
+    description: an object without a type, that refers to Probe
+    properties:
+      request:
+        $ref: '#/definitions/Probe'
+
+  ProbeRecord:
+    type: object
+    properties:
+      request:
+        $ref: '#/definitions/Probe'
+
+  ProbeCheck:
+    type: object
+    required: [mainRequest]
+    properties:
+      request:
+        $ref: '#/definitions/Probe'
+      mainRequest:
+        $ref: '#/definitions/Probe'
+
+  Probes:
+    type: array
+    maxItems: 12
+    uniqueItems: true
+    items:
+      $ref: '#/definitions/Probe'
+
+  ProbesByName:
+    type: object
+    additionalProperties:
+      $ref: '#/definitions/Probe'
+
+  Interval:
+    description: a time.Duration, with noValidation
+    type: integer
+    x-go-type:
+      type: Duration
+      import:
+        package: time
+      hints:
+        noValidation: true
+
+  Intervals:
+    type: object
+    additionalProperties:
+      $ref: '#/definitions/Interval'
+
+  #
+  # 5. Kinds: an external type that is a slice, a map or a primitive, used by $ref.
+  #
+  Path:
+    description: a geo.Path, a slice of points
+    type: array
+    items:
+      type: object
+    x-go-type:
+      type: Path
+      import:
+        package: github.com/go-swagger/examples/external-types/geo
+      hints:
+        kind: array
+
+  Labels:
+    description: a geo.Labels, a map
+    type: object
+    x-go-type:
+      type: Labels
+      import:
+        package: github.com/go-swagger/examples/external-types/geo
+      hints:
+        kind: map
+
+  Battery:
+    description: a units.Level, an integer with a Validate method
+    type: integer
+    x-go-type:
+      type: Level
+      import:
+        package: github.com/go-swagger/examples/external-types/go-units
+      hints:
+        kind: primitive
+
+  Survey:
+    description: the kinds above in arrays and maps
+    type: object
+    properties:
+      routes:
+        type: array
+        items:
+          $ref: '#/definitions/Path'
+      labelsByStation:
+        type: object
+        additionalProperties:
+          $ref: '#/definitions/Labels'
+      batteries:
+        type: object
+        additionalProperties:
+          $ref: '#/definitions/Battery'
+      shapes:
+        type: array
+        items:
+          $ref: '#/definitions/Shape'
+      regions:
+        type: object
+        additionalProperties:
+          $ref: '#/definitions/CheckedRegion'
+
+  #
+  # 6. A definition that is only a $ref to an external definition.
+  #
+  Pause:
+    description: a $ref to a primitive external type is an alias (type Pause = time.Duration)
+    $ref: '#/definitions/Interval'
+
+  Spot:
+    description: a geo.Point, with hints.kind object
+    type: object
+    x-go-type:
+      type: Point
+      import:
+        package: github.com/go-swagger/examples/external-types/geo
+      hints:
+        kind: object
+
+  Location:
+    description: a $ref to an external object is a struct that embeds it
+    $ref: '#/definitions/Spot'
+
+  WebPage:
+    description: a url.URL, with no Validate method
+    type: object
+    x-go-type:
+      type: URL
+      import:
+        package: net/url
+      hints:
+        kind: object
+        noValidation: true
+
+  Homepage:
+    description: a struct that embeds url.URL, and does not call its Validate
+    $ref: '#/definitions/WebPage'
+
+  #
+  # 7. allOf members that are external types.
+  #
+  Mast:
+    description: a struct that embeds geo.Point and url.URL, and adds its own property
+    allOf:
+      - $ref: '#/definitions/Spot'
+      - $ref: '#/definitions/WebPage'
+      - type: object
+        properties:
+          height:
+            type: integer
+            x-go-type:
+              type: Altitude
+              import:
+                package: github.com/go-swagger/examples/external-types/geo
+
+  Beacon:
+    description: an inline allOf member that is an external type
+    allOf:
+      - type: object
+        properties:
+          name:
+            type: string
+      - type: object
+        x-go-type:
+          type: Point
+          import:
+            package: github.com/go-swagger/examples/external-types/geo
+
+  #
+  # 8. External types in a base type and its subtypes.
+  #
+  Instrument:
+    type: object
+    discriminator: kind
+    required: [kind]
+    properties:
+      kind:
+        type: string
+      calibratedAt:
+        $ref: '#/definitions/InstalledAt'
+      zone:
+        type: string
+        x-go-type:
+          type: Zone
+          import:
+            package: github.com/go-swagger/examples/external-types/geo
+
+  Thermometer:
+    allOf:
+      - $ref: '#/definitions/Instrument'
+      - type: object
+        properties:
+          temperature:
+            $ref: '#/definitions/Temperature'
+
+  Barometer:
+    allOf:
+      - $ref: '#/definitions/Instrument'
+      - type: object
+        properties:
+          battery:
+            $ref: '#/definitions/Battery'
+          every:
+            $ref: '#/definitions/Interval'
