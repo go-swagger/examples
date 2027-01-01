@@ -1,0 +1,417 @@
+{
+  "consumes": [
+    "application/json"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "schemes": [
+    "http"
+  ],
+  "swagger": "2.0",
+  "info": {
+    "description": "A fleet of assets of many kinds, exchanged as polymorphic values",
+    "title": "Fleet",
+    "version": "1.0.0"
+  },
+  "basePath": "/api",
+  "paths": {
+    "/assets": {
+      "get": {
+        "summary": "List all assets",
+        "operationId": "listAssets",
+        "responses": {
+          "200": {
+            "description": "every asset, whatever its kind",
+            "schema": {
+              "$ref": "#/definitions/Fleet"
+            }
+          },
+          "default": {
+            "description": "an error",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Add an asset of any kind",
+        "operationId": "addAsset",
+        "parameters": [
+          {
+            "name": "asset",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/Asset"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "the asset, as stored",
+            "schema": {
+              "$ref": "#/definitions/Asset"
+            }
+          },
+          "409": {
+            "description": "an asset with this id exists",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          },
+          "default": {
+            "description": "an error",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          }
+        }
+      }
+    },
+    "/assets/{id}": {
+      "get": {
+        "summary": "Get one asset",
+        "operationId": "getAsset",
+        "parameters": [
+          {
+            "type": "string",
+            "name": "id",
+            "in": "path",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "the asset",
+            "schema": {
+              "$ref": "#/definitions/Asset"
+            }
+          },
+          "404": {
+            "description": "no asset with this id",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          },
+          "default": {
+            "description": "an error",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          }
+        }
+      }
+    },
+    "/sensors": {
+      "get": {
+        "summary": "List the sensors only",
+        "operationId": "listSensors",
+        "responses": {
+          "200": {
+            "description": "the assets that are sensors",
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/Sensor"
+              }
+            }
+          },
+          "default": {
+            "description": "an error",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          }
+        }
+      }
+    },
+    "/yards/{name}": {
+      "get": {
+        "summary": "Get a yard",
+        "operationId": "getYard",
+        "responses": {
+          "200": {
+            "description": "the yard",
+            "schema": {
+              "$ref": "#/definitions/Yard"
+            }
+          },
+          "404": {
+            "description": "no yard with this name",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          },
+          "default": {
+            "description": "an error",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          }
+        }
+      },
+      "put": {
+        "summary": "Create or replace a yard",
+        "operationId": "putYard",
+        "parameters": [
+          {
+            "name": "yard",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/Yard"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "the yard, as stored",
+            "schema": {
+              "$ref": "#/definitions/Yard"
+            }
+          },
+          "default": {
+            "description": "an error",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          }
+        }
+      },
+      "parameters": [
+        {
+          "type": "string",
+          "name": "name",
+          "in": "path",
+          "required": true
+        }
+      ]
+    }
+  },
+  "definitions": {
+    "Asset": {
+      "type": "object",
+      "required": [
+        "kind",
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string",
+          "x-go-name": "Label"
+        }
+      },
+      "discriminator": "kind"
+    },
+    "Camera": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/Sensor"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "resolution": {
+              "type": "string"
+            }
+          }
+        }
+      ]
+    },
+    "Depot": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/Asset"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "city": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      ]
+    },
+    "Error": {
+      "type": "object",
+      "required": [
+        "message"
+      ],
+      "properties": {
+        "code": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "message": {
+          "type": "string"
+        }
+      }
+    },
+    "Fleet": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/Asset"
+      }
+    },
+    "Sensor": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/Asset"
+        },
+        {
+          "type": "object",
+          "required": [
+            "sensorType"
+          ],
+          "properties": {
+            "sensorType": {
+              "type": "string"
+            },
+            "unit": {
+              "type": "string"
+            }
+          }
+        }
+      ],
+      "discriminator": "sensorType"
+    },
+    "Thermometer": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/Sensor"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "maxC": {
+              "type": "number"
+            },
+            "minC": {
+              "type": "number"
+            }
+          }
+        }
+      ]
+    },
+    "Truck": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/Vehicle"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "payloadKg": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        }
+      ]
+    },
+    "Van": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/Vehicle"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "seats": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        }
+      ],
+      "x-discriminator-value": "van"
+    },
+    "Vehicle": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/Asset"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "wheels": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 2
+            }
+          }
+        }
+      ]
+    },
+    "Yard": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "assets": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/Asset"
+          }
+        },
+        "escort": {
+          "$ref": "#/definitions/Truck"
+        },
+        "flagship": {
+          "$ref": "#/definitions/Asset"
+        },
+        "name": {
+          "type": "string"
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/Asset"
+            }
+          }
+        },
+        "zones": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/Asset"
+            }
+          }
+        }
+      }
+    }
+  },
+  "parameters": {
+    "id": {
+      "type": "string",
+      "name": "id",
+      "in": "path",
+      "required": true
+    }
+  },
+  "responses": {
+    "error": {
+      "description": "an error",
+      "schema": {
+        "$ref": "#/definitions/Error"
+      }
+    }
+  }
+}

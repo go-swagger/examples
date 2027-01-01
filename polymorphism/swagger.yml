@@ -1,0 +1,253 @@
+swagger: '2.0'
+info:
+  title: Fleet
+  description: A fleet of assets of many kinds, exchanged as polymorphic values
+  version: 1.0.0
+basePath: /api
+schemes: [http]
+consumes: [application/json]
+produces: [application/json]
+
+paths:
+  /assets:
+    get:
+      operationId: listAssets
+      summary: List all assets
+      responses:
+        200:
+          description: every asset, whatever its kind
+          schema:
+            $ref: '#/definitions/Fleet'
+        default:
+          $ref: '#/responses/error'
+    post:
+      operationId: addAsset
+      summary: Add an asset of any kind
+      parameters:
+        - name: asset
+          in: body
+          required: true
+          schema:
+            $ref: '#/definitions/Asset'
+      responses:
+        201:
+          description: the asset, as stored
+          schema:
+            $ref: '#/definitions/Asset'
+        409:
+          description: an asset with this id exists
+          schema:
+            $ref: '#/definitions/Error'
+        default:
+          $ref: '#/responses/error'
+  /assets/{id}:
+    get:
+      operationId: getAsset
+      summary: Get one asset
+      parameters:
+        - $ref: '#/parameters/id'
+      responses:
+        200:
+          description: the asset
+          schema:
+            $ref: '#/definitions/Asset'
+        404:
+          description: no asset with this id
+          schema:
+            $ref: '#/definitions/Error'
+        default:
+          $ref: '#/responses/error'
+  /sensors:
+    get:
+      operationId: listSensors
+      summary: List the sensors only
+      responses:
+        200:
+          description: the assets that are sensors
+          schema:
+            type: array
+            items:
+              $ref: '#/definitions/Sensor'
+        default:
+          $ref: '#/responses/error'
+  /yards/{name}:
+    parameters:
+      - name: name
+        in: path
+        required: true
+        type: string
+    get:
+      operationId: getYard
+      summary: Get a yard
+      responses:
+        200:
+          description: the yard
+          schema:
+            $ref: '#/definitions/Yard'
+        404:
+          description: no yard with this name
+          schema:
+            $ref: '#/definitions/Error'
+        default:
+          $ref: '#/responses/error'
+    put:
+      operationId: putYard
+      summary: Create or replace a yard
+      parameters:
+        - name: yard
+          in: body
+          required: true
+          schema:
+            $ref: '#/definitions/Yard'
+      responses:
+        200:
+          description: the yard, as stored
+          schema:
+            $ref: '#/definitions/Yard'
+        default:
+          $ref: '#/responses/error'
+
+parameters:
+  id:
+    name: id
+    in: path
+    required: true
+    type: string
+
+responses:
+  error:
+    description: an error
+    schema:
+      $ref: '#/definitions/Error'
+
+definitions:
+  Error:
+    type: object
+    required: [message]
+    properties:
+      code:
+        type: integer
+        format: int32
+      message:
+        type: string
+
+  # The base type. Its discriminator, kind, tells which type a value is.
+  Asset:
+    type: object
+    discriminator: kind
+    required: [kind, id]
+    properties:
+      kind:
+        type: string
+      id:
+        type: string
+        minLength: 1
+      name:
+        type: string
+        x-go-name: Label
+
+  # An intermediate type that inherits the discriminator of Asset.
+  Vehicle:
+    allOf:
+      - $ref: '#/definitions/Asset'
+      - type: object
+        properties:
+          wheels:
+            type: integer
+            format: int32
+            minimum: 2
+
+  Truck:
+    allOf:
+      - $ref: '#/definitions/Vehicle'
+      - type: object
+        properties:
+          payloadKg:
+            type: integer
+            format: int32
+
+  Van:
+    x-discriminator-value: van
+    allOf:
+      - $ref: '#/definitions/Vehicle'
+      - type: object
+        properties:
+          seats:
+            type: integer
+            format: int32
+
+  # An intermediate type with a discriminator of its own, for its subtree.
+  Sensor:
+    discriminator: sensorType
+    allOf:
+      - $ref: '#/definitions/Asset'
+      - type: object
+        required: [sensorType]
+        properties:
+          sensorType:
+            type: string
+          unit:
+            type: string
+
+  Thermometer:
+    allOf:
+      - $ref: '#/definitions/Sensor'
+      - type: object
+        properties:
+          minC:
+            type: number
+          maxC:
+            type: number
+
+  Camera:
+    allOf:
+      - $ref: '#/definitions/Sensor'
+      - type: object
+        properties:
+          resolution:
+            type: string
+
+  # A subtype that keeps the keys it does not declare.
+  Depot:
+    allOf:
+      - $ref: '#/definitions/Asset'
+      - type: object
+        properties:
+          city:
+            type: string
+        additionalProperties:
+          type: string
+
+  # A named container of the base type.
+  Fleet:
+    type: array
+    items:
+      $ref: '#/definitions/Asset'
+
+  # An object that holds the base type in every position.
+  Yard:
+    type: object
+    required: [name]
+    properties:
+      name:
+        type: string
+      flagship:
+        $ref: '#/definitions/Asset'
+      assets:
+        type: object
+        additionalProperties:
+          $ref: '#/definitions/Asset'
+      zones:
+        type: object
+        additionalProperties:
+          type: array
+          items:
+            $ref: '#/definitions/Asset'
+      rows:
+        type: array
+        items:
+          type: array
+          items:
+            $ref: '#/definitions/Asset'
+      escort:
+        $ref: '#/definitions/Truck'
