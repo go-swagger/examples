@@ -63,6 +63,8 @@ func (s *Store) Assets() models.Fleet {
 	return append(models.Fleet{}, s.assets...)
 }
 
+// snippet:sensors
+
 // Sensors returns the assets that are sensors, whatever their kind of sensor.
 func (s *Store) Sensors() []models.Sensor {
 	s.mu.Lock()
@@ -77,6 +79,8 @@ func (s *Store) Sensors() []models.Sensor {
 
 	return sensors
 }
+
+// endsnippet:sensors
 
 // PutYard creates or replaces a yard.
 func (s *Store) PutYard(yard *models.Yard) {
