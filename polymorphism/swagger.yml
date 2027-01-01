@@ -131,6 +131,7 @@ definitions:
       message:
         type: string
 
+  # snippet:hierarchy
   # The base type. Its discriminator, kind, tells which type a value is.
   Asset:
     type: object
@@ -175,7 +176,9 @@ definitions:
           seats:
             type: integer
             format: int32
+  # endsnippet:hierarchy
 
+  # snippet:switched
   # An intermediate type with a discriminator of its own, for its subtree.
   Sensor:
     discriminator: sensorType
@@ -188,6 +191,7 @@ definitions:
             type: string
           unit:
             type: string
+  # endsnippet:switched
 
   Thermometer:
     allOf:
@@ -224,6 +228,7 @@ definitions:
     items:
       $ref: '#/definitions/Asset'
 
+  # snippet:yard
   # An object that holds the base type in every position.
   Yard:
     type: object
@@ -251,3 +256,4 @@ definitions:
             $ref: '#/definitions/Asset'
       escort:
         $ref: '#/definitions/Truck'
+  # endsnippet:yard
