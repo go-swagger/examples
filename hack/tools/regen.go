@@ -173,6 +173,15 @@ var steps = []regenStep{
 		},
 	},
 	{
+		dir:      "polymorphism",
+		preserve: []string{"restapi/configure_fleet.go"},
+		clean:    []string{"client", "cmd", "models", "restapi"},
+		commands: [][]string{
+			{"swagger", "generate", "server", "-A", "Fleet", "-f", "./swagger.yml"},
+			{"swagger", "generate", "client", "-A", "Fleet", "-f", "./swagger.yml"},
+		},
+	},
+	{
 		dir:   "stream-client",
 		clean: []string{"client"},
 		commands: [][]string{
