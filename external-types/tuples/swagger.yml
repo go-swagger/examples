@@ -1,0 +1,79 @@
+---
+swagger: "2.0"
+info:
+  version: "1.0"
+  title: Weather station tuples
+  description: |
+    Tuples of external types. A tuple (items as an array, additionalItems) is not valid in Swagger 2.0: generate these
+    models with --skip-validation.
+paths: {}
+
+definitions:
+  Site:
+    type: object
+    x-go-type:
+      type: Point
+      import:
+        package: github.com/go-swagger/examples/external-types/geo
+
+  Probe:
+    type: object
+    x-go-type:
+      type: Request
+      import:
+        package: net/http
+      hints:
+        noValidation: true
+
+  Labels:
+    type: object
+    x-go-type:
+      type: Labels
+      import:
+        package: github.com/go-swagger/examples/external-types/geo
+      hints:
+        kind: map
+
+  Shape:
+    x-go-type:
+      type: Shape
+      import:
+        package: github.com/go-swagger/examples/external-types/geo
+      hints:
+        kind: interface
+
+  Reading:
+    description: |
+      A site and a temperature. Each additional item maps a name to a climate zone.
+    type: array
+    items:
+      - $ref: '#/definitions/Site'
+      - type: number
+        x-go-type:
+          type: Celsius
+          import:
+            package: github.com/go-swagger/examples/external-types/go-units
+    additionalItems:
+      type: object
+      additionalProperties:
+        type: string
+        x-go-type:
+          type: Zone
+          import:
+            package: github.com/go-swagger/examples/external-types/geo
+
+  ProbeTuple:
+    description: a tuple of types without a Validate method, with noValidation
+    type: array
+    items:
+      - $ref: '#/definitions/Probe'
+      - $ref: '#/definitions/Probe'
+    additionalItems:
+      $ref: '#/definitions/Probe'
+
+  Track:
+    description: a tuple of a map kind and an interface kind, by $ref
+    type: array
+    items:
+      - $ref: '#/definitions/Labels'
+      - $ref: '#/definitions/Shape'

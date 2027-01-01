@@ -43,8 +43,8 @@ func init() {
 	}
 }
 
-// NewServer creates a new api external types demo server but does not configure it
-func NewServer(api *operations.ExternalTypesDemoAPI) *Server {
+// NewServer creates a new api weather server but does not configure it
+func NewServer(api *operations.WeatherAPI) *Server {
 	s := new(Server)
 
 	s.shutdown = make(chan struct{})
@@ -67,14 +67,14 @@ func (s *Server) ConfigureFlags() {
 	}
 }
 
-// Server for the external types demo API
+// Server for the weather API
 type Server struct {
 	EnabledListeners []string         `long:"scheme" description:"the listeners to enable, this can be repeated and defaults to the schemes in the swagger spec"`
 	CleanupTimeout   time.Duration    `long:"cleanup-timeout" description:"grace period for which to wait before killing idle connections" default:"10s"`
 	GracefulTimeout  time.Duration    `long:"graceful-timeout" description:"grace period for which to wait before shutting down the server" default:"15s"`
 	MaxHeaderSize    flagext.ByteSize `long:"max-header-size" description:"controls the maximum number of bytes the server will read parsing the request header's keys and values, including the request line. It does not limit the size of the request body." default:"1MiB"`
 
-	SocketPath    flags.Filename `long:"socket-path" description:"the unix socket to listen on" default:"/var/run/external-types-demo.sock"`
+	SocketPath    flags.Filename `long:"socket-path" description:"the unix socket to listen on" default:"/var/run/weather.sock"`
 	domainSocketL net.Listener
 
 	Host         string        `long:"host" description:"the IP to listen on" default:"localhost" env:"HOST"`
@@ -97,7 +97,7 @@ type Server struct {
 	TLSWriteTimeout      time.Duration  `long:"tls-write-timeout" description:"maximum duration before timing out write of the response"`
 	httpsServerL         net.Listener
 
-	api          *operations.ExternalTypesDemoAPI
+	api          *operations.WeatherAPI
 	handler      http.Handler
 	hasListeners bool
 	shutdown     chan struct{}
@@ -127,7 +127,7 @@ func (s *Server) Fatalf(f string, args ...any) {
 }
 
 // SetAPI configures the server with the specified API. Needs to be called before Serve
-func (s *Server) SetAPI(api *operations.ExternalTypesDemoAPI) {
+func (s *Server) SetAPI(api *operations.WeatherAPI) {
 	if api == nil {
 		s.api = nil
 		s.handler = nil
@@ -188,13 +188,13 @@ func (s *Server) Serve() (err error) {
 
 		servers = append(servers, domainSocket)
 		wg.Add(1)
-		s.Logf("Serving external types demo at unix://%s", s.SocketPath)
+		s.Logf("Serving weather at unix://%s", s.SocketPath)
 		go func(l net.Listener) {
 			defer wg.Done()
 			if errServe := domainSocket.Serve(l); errServe != nil && !stderrors.Is(errServe, http.ErrServerClosed) {
 				s.Fatalf("%v", errServe)
 			}
-			s.Logf("Stopped serving external types demo at unix://%s", s.SocketPath)
+			s.Logf("Stopped serving weather at unix://%s", s.SocketPath)
 		}(s.domainSocketL)
 	}
 
@@ -218,13 +218,13 @@ func (s *Server) Serve() (err error) {
 
 		servers = append(servers, httpServer)
 		wg.Add(1)
-		s.Logf("Serving external types demo at http://%s", s.httpServerL.Addr())
+		s.Logf("Serving weather at http://%s", s.httpServerL.Addr())
 		go func(l net.Listener) {
 			defer wg.Done()
 			if errServe := httpServer.Serve(l); errServe != nil && !stderrors.Is(errServe, http.ErrServerClosed) {
 				s.Fatalf("%v", errServe)
 			}
-			s.Logf("Stopped serving external types demo at http://%s", l.Addr())
+			s.Logf("Stopped serving weather at http://%s", l.Addr())
 		}(s.httpServerL)
 	}
 
@@ -314,13 +314,13 @@ func (s *Server) Serve() (err error) {
 
 		servers = append(servers, httpsServer)
 		wg.Add(1)
-		s.Logf("Serving external types demo at https://%s", s.httpsServerL.Addr())
+		s.Logf("Serving weather at https://%s", s.httpsServerL.Addr())
 		go func(l net.Listener) {
 			defer wg.Done()
 			if errServe := httpsServer.Serve(l); errServe != nil && !stderrors.Is(errServe, http.ErrServerClosed) {
 				s.Fatalf("%v", errServe)
 			}
-			s.Logf("Stopped serving external types demo at https://%s", l.Addr())
+			s.Logf("Stopped serving weather at https://%s", l.Addr())
 		}(tls.NewListener(s.httpsServerL, httpsServer.TLSConfig))
 	}
 
